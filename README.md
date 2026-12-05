@@ -1,5 +1,7 @@
 # Oficina Virtual de Izumi Cárdenas 🐾
 
+![Vista previa de la oficina](oficina-vista-previa.png)
+
 Firma independiente de consultoría y gestión: **Recursos Humanos, Marketing, Diseño, Analítica de Datos y Legal/Comercial**.
 
 - **Reglamento interno:** [`CLAUDE.md`](CLAUDE.md) (aislamiento de clientes y protocolo de estado vivo).
