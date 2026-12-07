@@ -18,12 +18,12 @@ RUTA = Path(__file__).resolve().parent.parent / "docs" / "estado_oficina.json"
 ESTADOS = ("trabajando", "reunion", "descansando", "cafeteria")
 NOMBRES = {
     "maki-directora": "Maki",
-    "especialista-planillas": "Siamés",
-    "especialista-talento": "Calicó",
-    "especialista-legal-comercial": "British Shorthair",
-    "especialista-marketing": "Ragdoll",
-    "especialista-diseno": "Persa Blanco",
-    "analista-datos": "Azul Ruso",
+    "especialista-planillas": "Kira",
+    "especialista-talento": "Teru",
+    "especialista-legal-comercial": "Hisaki",
+    "especialista-marketing": "Neko",
+    "especialista-diseno": "Shiro",
+    "analista-datos": "Kuro",
 }
 MAX_HISTORIAL = 30
 

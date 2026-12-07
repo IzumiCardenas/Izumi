@@ -1,17 +1,71 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-05T18:00:00-05:00",
-  "cliente_activo": "oficina-interna",
+  "actualizado": "2026-12-07T09:18:57-05:00",
+  "cliente_activo": "corporacion-aji",
   "agentes": [
-    { "id": "maki-directora", "nombre": "Maki", "estado": "trabajando", "tarea": "Puesta en marcha de la Oficina Virtual", "cliente": "oficina-interna" },
-    { "id": "especialista-planillas", "nombre": "Siamés", "estado": "cafeteria", "tarea": "Sin tarea asignada", "cliente": "" },
-    { "id": "especialista-talento", "nombre": "Calicó", "estado": "descansando", "tarea": "Sin tarea asignada", "cliente": "" },
-    { "id": "especialista-legal-comercial", "nombre": "British Shorthair", "estado": "cafeteria", "tarea": "Sin tarea asignada", "cliente": "" },
-    { "id": "especialista-marketing", "nombre": "Ragdoll", "estado": "descansando", "tarea": "Sin tarea asignada", "cliente": "" },
-    { "id": "especialista-diseno", "nombre": "Persa Blanco", "estado": "descansando", "tarea": "Sin tarea asignada", "cliente": "" },
-    { "id": "analista-datos", "nombre": "Azul Ruso", "estado": "descansando", "tarea": "Sin tarea asignada", "cliente": "" }
+    {
+      "id": "maki-directora",
+      "nombre": "Maki",
+      "estado": "trabajando",
+      "tarea": "Coordinando equipo: Corporación AJI",
+      "cliente": "corporacion-aji",
+      "desde": "2026-12-07T09:18:57-05:00"
+    },
+    {
+      "id": "especialista-planillas",
+      "nombre": "Kira",
+      "estado": "trabajando",
+      "tarea": "Preparando procesador de tareo (.dat) mientras llega la PC",
+      "cliente": "corporacion-aji",
+      "desde": "2026-12-07T09:18:57-05:00"
+    },
+    {
+      "id": "especialista-talento",
+      "nombre": "Teru",
+      "estado": "trabajando",
+      "tarea": "Documentación de Talento y Cultura",
+      "cliente": "corporacion-aji",
+      "desde": "2026-12-07T09:17:59-05:00"
+    },
+    {
+      "id": "especialista-legal-comercial",
+      "nombre": "Hisaki",
+      "estado": "trabajando",
+      "tarea": "Documentación legal laboral y políticas",
+      "cliente": "corporacion-aji",
+      "desde": "2026-12-07T09:17:59-05:00"
+    },
+    {
+      "id": "especialista-marketing",
+      "nombre": "Neko",
+      "estado": "trabajando",
+      "tarea": "Conceptos creativos: convocatoria ventas y almacén",
+      "cliente": "corporacion-aji",
+      "desde": "2026-12-07T09:17:59-05:00"
+    },
+    {
+      "id": "especialista-diseno",
+      "nombre": "Shiro",
+      "estado": "reunion",
+      "tarea": "Junta con Neko: línea gráfica de la convocatoria",
+      "cliente": "corporacion-aji",
+      "desde": "2026-12-07T09:17:59-05:00"
+    },
+    {
+      "id": "analista-datos",
+      "nombre": "Kuro",
+      "estado": "descansando",
+      "tarea": "Durmiendo (siesta autorizada)",
+      "cliente": "",
+      "desde": "2026-12-07T09:17:59-05:00"
+    }
   ],
   "historial": [
-    { "fecha": "2026-12-05T18:00:00-05:00", "agente": "maki-directora", "cliente": "oficina-interna", "entrega": "Reglamento interno (CLAUDE.md) y 7 agentes especialistas configurados" }
+    {
+      "fecha": "2026-12-05T18:00:00-05:00",
+      "agente": "maki-directora",
+      "cliente": "oficina-interna",
+      "entrega": "Reglamento interno (CLAUDE.md) y 7 agentes especialistas configurados"
+    }
   ]
 }

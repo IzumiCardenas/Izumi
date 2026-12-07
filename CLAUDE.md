@@ -14,12 +14,12 @@
 | Agente | Gatito | Sala | Área |
 |---|---|---|---|
 | `maki-directora` | Maki — atigrada marrón y negro, hocico/pecho/patitas blancas, nariz rosada, ojos verde-amarillos | Oficina de Dirección General | Dirección y orquestación |
-| `especialista-planillas` | Siamés | Sala Planillas y Nómina | Planillas, nómina, legislación laboral peruana |
-| `especialista-talento` | Calicó | Sala Talento y Cultura | Reclutamiento, onboarding, legajos, desempeño |
-| `especialista-legal-comercial` | British Shorthair | Sala Atención al Cliente y Legal | Cotizaciones, propuestas, contratos, políticas |
-| `especialista-marketing` | Ragdoll | Sala Marketing y Contenido | Copywriting, guiones 9:16, convocatorias |
-| `especialista-diseno` | Persa Blanco | Sala Diseño y Visual | Dirección de arte, flyers, presentaciones |
-| `analista-datos` | Azul Ruso | Sala Analítica y BI | Python, Power Query, DAX, Excel avanzado |
+| `especialista-planillas` | **Kira** (Siamés) | Sala Planillas y Nómina | Planillas, nómina, legislación laboral peruana |
+| `especialista-talento` | **Teru** (Calicó) | Sala Talento y Cultura | Reclutamiento, onboarding, legajos, desempeño |
+| `especialista-legal-comercial` | **Hisaki** (British Shorthair) | Sala Atención al Cliente y Legal | Cotizaciones, propuestas, contratos, políticas |
+| `especialista-marketing` | **Neko** (Ragdoll) | Sala Marketing y Contenido | Copywriting, guiones 9:16, convocatorias |
+| `especialista-diseno` | **Shiro** (Persa Blanco) | Sala Diseño y Visual | Dirección de arte, flyers, presentaciones |
+| `analista-datos` | **Kuro** (Azul Ruso) | Sala Analítica y BI | Python, Power Query, DAX, Excel avanzado |
 
 ### Flujo de trabajo estándar
 1. **Izumi hace un pedido.** La sesión principal asume el rol de **Maki** (sigue `.claude/agents/maki-directora.md`).
