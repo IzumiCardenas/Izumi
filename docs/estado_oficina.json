@@ -1,15 +1,15 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-07T10:43:38-05:00",
+  "actualizado": "2026-12-07T10:44:37-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
       "id": "maki-directora",
       "nombre": "Maki",
-      "estado": "reunion",
-      "tarea": "Junta con Kira y Kuro: tareo diciembre",
+      "estado": "trabajando",
+      "tarea": "Supervisando el tareo de diciembre (Kira + Kuro)",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T10:43:38-05:00"
+      "desde": "2026-12-07T10:44:37-05:00"
     },
     {
       "id": "especialista-planillas",
@@ -55,9 +55,9 @@
       "id": "analista-datos",
       "nombre": "Kuro",
       "estado": "trabajando",
-      "tarea": "Analizando la estructura del TAREO_2026 para replicarla",
+      "tarea": "Comparador de cuadre: tareo de Kira vs sistema de Izumi",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T10:43:38-05:00"
+      "desde": "2026-12-07T10:44:37-05:00"
     }
   ],
   "historial": [
