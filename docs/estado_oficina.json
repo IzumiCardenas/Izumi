@@ -1,6 +1,6 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-07T11:06:36-05:00",
+  "actualizado": "2026-12-07T11:11:08-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
@@ -14,10 +14,10 @@
     {
       "id": "especialista-planillas",
       "nombre": "Kira",
-      "estado": "trabajando",
-      "tarea": "Tareo v2 con CONTROL_ASISTENCIA (reglas de Izumi)",
+      "estado": "descansando",
+      "tarea": "Sin tarea asignada",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T11:01:34-05:00"
+      "desde": "2026-12-07T11:11:08-05:00"
     },
     {
       "id": "especialista-talento",
@@ -30,10 +30,10 @@
     {
       "id": "especialista-legal-comercial",
       "nombre": "Hisaki",
-      "estado": "trabajando",
-      "tarea": "Reporte legal de jornada y horas laboradas",
+      "estado": "descansando",
+      "tarea": "Sin tarea asignada",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T11:06:36-05:00"
+      "desde": "2026-12-07T11:11:08-05:00"
     },
     {
       "id": "especialista-marketing",
@@ -69,6 +69,18 @@
     }
   ],
   "historial": [
+    {
+      "fecha": "2026-12-07T11:11:08-05:00",
+      "agente": "especialista-legal-comercial",
+      "cliente": "corporacion-aji",
+      "entrega": "Reporte legal de jornada y horas laboradas"
+    },
+    {
+      "fecha": "2026-12-07T11:11:08-05:00",
+      "agente": "especialista-planillas",
+      "cliente": "corporacion-aji",
+      "entrega": "Tareo v2 + reporte para jefes v2 (100 % de cuadre con el sistema actual)"
+    },
     {
       "fecha": "2026-12-07T11:05:43-05:00",
       "agente": "especialista-diseno",

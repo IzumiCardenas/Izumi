@@ -306,7 +306,7 @@ def depurar_marcas(marcas):
     for m in marcas:
         prev = ultimo.get(m["id"])
         if prev and (m["ts"] - prev).total_seconds() < DUPLICADO_SEG:
-            m["descartada"], m["motivo"] = "SI", "Marca repetida (< 2 min de la anterior)"
+            m["descartada"], m["motivo"] = "SI", f"Marca repetida (< {DUPLICADO_SEG // 60} min de la anterior)"
         else:
             m["descartada"], m["motivo"] = "NO", None
             ultimo[m["id"]] = m["ts"]
@@ -722,8 +722,6 @@ def calcular_dia_v2(p, d, marcas_dia, corte, ctrl):
     r["presente"] = True
     if not laborable:
         r["obs"].append("Registro marca en dia de descanso")
-        if fer:
-            pass
     if fer and laborable and fer["decision"] in ("NO SE LABORA", "SE LABORA"):
         r["obs"].append(f"Trabajo en feriado ({fer['nombre']}): ver CONTROL_FERIADOS")
     if d in ctrl["canjes"]:
@@ -797,8 +795,7 @@ def calcular_dia_v2(p, d, marcas_dia, corte, ctrl):
         r["codigo"] = "TARD." if r["min_tard"] else "ASIST"
         r["celda_i"] = hhmm(r["entrada"])
         r["celda_s"] = "en curso" if r["provisional"] else hhmm(r["salida"])
-        if r["provisional"]:
-            r["origen"] = "MARCA (PROVISIONAL)" if r["origen"] == "MARCA" else r["origen"]
+        # Día provisional: ORIGEN se mantiene (MARCA), como Izumi; la observación dice PROVISIONAL
         if len(ts) == 3 and d != corte:
             r["obs"].append(f"3 marcas ({', '.join(hhmm(t) for t in ts)}): se usan la primera y "
                             "la ultima; refrigerio no descontado")
@@ -1167,7 +1164,10 @@ def main():
             causas.append("ID del biometrico sin ficha ni marcas: no entra al tareo")
         if p and b:
             if (k_tc, k_tm) != (b["tard_cant"], b["tard_min"]):
-                causas.append("Tardanzas distintas: revisar")
+                corr_d = [r for r in dias if r.get("origen") == "CORRECCION"]
+                causas.append("Tardanzas distintas: " + (
+                    "entrada corregida por RR. HH. (BASE_CORRECCIONES); el equipo no tiene esa marca"
+                    if corr_d else "revisar"))
             if (k_sc, k_sm) != (b["st_cant"], b["st_min"]):
                 causas.append("Salidas tempranas distintas con horario 19:30: revisar")
             if k_da != b["dias_real"]:
@@ -1298,6 +1298,49 @@ def main():
         (None, "CUADRE_IZUMI: diferencias con TAREO_2026 (por persona y por dia)"),
         (None, "SUPUESTOS: reglas y supuestos [VALIDAR]"),
     ]
+    if v2:
+        regla_txt = "; ".join(
+            f"desde {t['desde']:%d/%m/%Y}: {t['tol']} min {t['forma']} ({t['aplica']})"
+            for t in ctrl["tardanzas"] if t["desde"] >= date(anio, mes, 1) - timedelta(days=31))
+        leeme = [
+            (f"TAREO {mes_txt} {anio} - elaborado por Kira (Sala Planillas y Nomina) - v2", None),
+            (None, None),
+            ("Fecha de proceso", proceso.strftime("%d/%m/%Y %H:%M")),
+            ("Script", f"clientes/{CLIENTE}/trabajo/kira_tareo_diciembre.py ({VERSION}, --modo v2)"),
+            ("Libro de RR. HH.", f"{os.path.basename(args.control)} (fuente de verdad, solo lectura)"),
+            ("Archivo .dat", f"{os.path.basename(args.dat)}: {len(marcas)} marcas, "
+                             f"{len(invalidas)} lineas no reconocidas, "
+                             f"{sum(1 for m in marcas if m['descartada'] == 'SI')} repetidas "
+                             f"(< {DUPLICADO_SEG // 60} min, SEPARACION_MIN_MARCAS)"),
+            ("Reporte del biometrico", f"{os.path.basename(args.xls)} (periodo {periodo_bio}): solo para el cuadre"),
+            ("Personal", f"{len(personas)} periodos de PERIODOS_LABORALES vigentes en el mes "
+                         f"({sum(1 for p in personas if p['condicion'] == 'PLANILLA')} planilla / "
+                         f"{sum(1 for p in personas if p['condicion'] == 'RXH')} RxH)"),
+            ("Ultima marca del huellero", max(m["ts"] for m in marcas).strftime("%d/%m/%Y %H:%M")),
+            ("Dias cerrados hasta", (corte - timedelta(days=1)).strftime("%d/%m/%Y")),
+            ("Dia en curso", f"{corte:%d/%m/%Y}: quien marco entrada queda PROVISIONAL (salida asumida = fin "
+                             "del horario, 'en curso' en la cuadricula, horas provisionales); quien aun no "
+                             "marca queda PEND (celda vacia, no es falta)."),
+            ("Horarios", "; ".join(f"{k}: {v['desc']} (descanso {v['descanso'].lower()}, refrigerio "
+                                   f"{v['ref_max']} min)" for k, v in ctrl["horarios"].items())),
+            ("Tolerancias", regla_txt),
+            ("HORAS", "Horas brutas (ultima - primera marca), igual que la columna HORAS de Izumi. "
+                      "HORAS NETAS (descuenta el refrigerio marcado) va en columna aparte."),
+            ("Alertas", len(alertas)),
+            (None, None),
+            ("Importante", "Los cambios se registran en CONTROL_ASISTENCIA y se vuelve a procesar. "
+                           "Verificar la vigencia de la normativa citada."),
+            (None, None),
+            ("Hojas", None),
+            (None, f"{mes_txt}: tareo mensual (I = ingreso, S = salida, o codigo del dia)"),
+            (None, "RESUMEN_JEFES: resumen por trabajador"),
+            (None, "ALERTAS: lo que RR. HH. debe revisar"),
+            (None, "BASE_DIARIA: un dia por fila (base de todo)"),
+            (None, "BASE_MARCACIONES: todas las marcas del .dat, sin cambios"),
+            (None, "CUADRE_BIOMETRICO: control contra el 'Reporte Estadistico' del equipo"),
+            (None, "CUADRE_IZUMI: diferencias con TAREO_2026 (por persona y por dia)"),
+            (None, "SUPUESTOS: reglas y supuestos [VALIDAR]"),
+        ]
     for i, (a, b) in enumerate(leeme, 1):
         ws.cell(i, 1, a).font = Font(bold=True, size=10 if i > 1 else 12, color=AZUL if i == 1 else None)
         ws.cell(i, 2, b).alignment = Alignment(wrap_text=True, vertical="top")
@@ -1406,6 +1449,8 @@ def main():
         celda(ws, 5, j, v, "tot", font(True))
     cab = ["N", "APELLIDOS Y NOMBRES", "CONDICION", "DIAS ASISTIDOS", "FALTAS", "TARDANZAS",
            "HORAS TOTALES", "MINUTOS DE RETARDO", "OTRAS AUSENCIAS", "OBSERVACIONES"]
+    if v2:
+        cab.append("HORAS NETAS")   # HORAS TOTALES = brutas (criterio de Izumi)
     for j, h in enumerate(cab, 1):
         celda(ws, 7, j, h, "azul", font(True, "FFFFFF"))
     fila = 8
@@ -1425,12 +1470,16 @@ def main():
             obs.append("Dias con una sola marca: sin horas")
         vals = [n, p["nombre"], p["condicion"], t["DIAS ASISTIDOS"], t["FALTA"], t["TARD."],
                 round(t["HORAS"], 1), t["MIN TARD."], otras, "; ".join(obs) or None]
+        if v2:
+            vals.append(round(t["HORAS NETAS"], 1))
         for j, v in enumerate(vals, 1):
             celda(ws, fila, j, v, align=Alignment(vertical="center", horizontal="left" if j in (2, 9, 10) else "center"))
         fila += 1
     for etiqueta, cond in (("SUBTOTAL PLANILLA", "PLANILLA"), ("SUBTOTAL RXH", "RXH"), ("TOTAL", None)):
         vals = [None, etiqueta, None, T("DIAS ASISTIDOS", cond), T("FALTA", cond), T("TARD.", cond),
                 round(T("HORAS", cond), 1), T("MIN TARD.", cond), None, None]
+        if v2:
+            vals.append(round(T("HORAS NETAS", cond), 1))
         for j, v in enumerate(vals, 1):
             celda(ws, fila, j, v, "tot", font(True))
         fila += 1
@@ -1468,6 +1517,8 @@ def main():
            "HORAS_NETAS", "MIN_TARDANZA_REAL", "MIN_JUSTIFICADOS", "MIN_INJUSTIFICADOS",
            "SALIDA_ANTICIPADA_MIN", "SALIDA_ANTIC_MIN_HORARIO_BIOMETRICO", "ORIGEN", "OBSERVACION",
            "NOTAS"]
+    if v2:
+        cab += ["ID_PERIODO", "PERMISO_MIN_CON_GOCE", "PERMISO_MIN_SIN_GOCE", "IMPORTE_REFERENCIAL"]
     filas = []
     for d in dias_periodo:
         for p in personas:
@@ -1483,16 +1534,29 @@ def main():
                           r["min_tard"], r["min_just"], r["min_injust"], r["sal_ant"],
                           r["sal_ant_bio"], r["origen"], "; ".join(r["obs"]) or None,
                           " | ".join(r["nota"]) or None])
+            if v2:
+                filas[-1] += [p["id_periodo"], r["perm_cg"], r["perm_sg"], round(r["importe"], 2)]
     tabla(ws, 4, cab, filas, [11, 8, 8, 5, 9, 10, 36, 10, 16, 8, 9, 9, 9, 9, 7, 8, 8, 8, 8, 8, 8, 8,
-                              8, 10, 18, 60, 60], {1: "dd/mm/yyyy"})
+                              8, 10, 18, 60, 60, 10, 9, 9, 10], {1: "dd/mm/yyyy"})
 
     # ---- BASE_MARCACIONES
     ws = wb.create_sheet("BASE_MARCACIONES")
     titulo(ws, f"Marcaciones del huellero ({os.path.basename(args.dat)}, sin cambios)",
-           "DESCARTADA = SI cuando es una marca repetida. ID_PERIODO lo asigna el libro de RR. HH. "
-           "de Izumi (no disponible).")
-    filas = [[int(m["id"]), datetime.combine(m["ts"].date(), time()), m["ts"].time(), None,
-              m["nombre"], os.path.basename(args.dat), m["descartada"], m["motivo"], m["verif"],
+           f"DESCARTADA = SI cuando es una marca repetida (< {DUPLICADO_SEG // 60} min). " +
+           ("ID_PERIODO = periodo de PERIODOS_LABORALES vigente en la fecha de la marca." if v2 else
+            "ID_PERIODO lo asigna el libro de RR. HH. de Izumi (no disponible)."))
+
+    def periodo_de(m):
+        if not v2:
+            return None, m["nombre"]
+        d = m["ts"].date()
+        for x in ctrl["periodos"]:
+            if x["id"] == m["id"] and (not x["ingreso"] or x["ingreso"] <= d) and \
+                    (not x["cese"] or d <= x["cese"]):
+                return x["id_periodo"], x["nombre"]
+        return None, None
+    filas = [[int(m["id"]), datetime.combine(m["ts"].date(), time()), m["ts"].time(), *periodo_de(m),
+              os.path.basename(args.dat), m["descartada"], m["motivo"], m["verif"],
               m["estado"], m["codigo"], m["otro"], m["linea"]]
              for m in sorted(marcas, key=lambda m: (m["ts"], int(m["id"])))]
     tabla(ws, 4, ["ID_HUELLERO", "FECHA", "HORA", "ID_PERIODO", "APELLIDOS_Y_NOMBRES", "ARCHIVO",
@@ -1523,7 +1587,10 @@ def main():
     # ---- CUADRE_IZUMI
     ws = wb.create_sheet("CUADRE_IZUMI")
     titulo(ws, "Cuadre contra TAREO_2026 de Izumi (hoja del mes y BASE_DIARIA)",
-           "IZ = Izumi, K = Kira, DIF = Kira - Izumi. HORAS BRUTAS IZ = columna HORAS de Izumi. Abajo, el detalle por dia y su causa.")
+           ("IZ = Izumi, K = Kira, DIF = Kira - Izumi. HORAS = horas brutas en ambos (criterio de Izumi); "
+            "HORAS NETAS IZ = suma de HORAS_NETAS de su BASE_DIARIA. Abajo, el detalle por dia (solo si hay "
+            "diferencia) y su causa." if v2 else
+            "IZ = Izumi, K = Kira, DIF = Kira - Izumi. HORAS BRUTAS IZ = columna HORAS de Izumi. Abajo, el detalle por dia y su causa."))
     cab = ["ID", "CONDICION"]
     for c in ("ASIST", "TARD", "MIN TARD", "MIN INJUST", "FALTA", "INC", "SING", "HORAS",
               "EXC REF", "DIAS ASIST", "TOTAL DIAS", "HORAS NETAS" if v2 else "HORAS BRUTAS"):
@@ -1576,6 +1643,43 @@ def main():
         "sobretiempo +25 % / +35 % (D.S. 007-2002-TR, art. 10). Verificar vigencia.",
         "14. Redondeo a 2 decimales solo en totales (Izumi redondea cada dia: puede haber +/-0.01 h).",
     ]
+    if v2:
+        sup = [
+            "1. Periodo: 01/12 al 07/12/2026. Dias cerrados: 01-06/12. 07/12 en curso (descarga de la manana).",
+            "2. Fuente de verdad: CONTROL_ASISTENCIA_2026.xlsx (libro de RR. HH.). El .dat aporta las marcas; "
+            "el report.xls solo se usa para el cuadre.",
+            "3. Personal = PERIODOS_LABORALES que se cruzan con el mes (un periodo = una fila, orden alfabetico). "
+            "Antes del ingreso = SING; despues del cese = CESADO (nunca FALTA). CONTROLA_ASISTENCIA = NO -> NC.",
+            "4. Horario por COD_HORARIO (CONFIGURACION_HORARIOS): entrada/salida L-V y sabado; DIA_DESCANSO = DSO. "
+            "[VALIDAR] el sabado con el contrato (el biometrico exige 19:30).",
+            "5. Tardanza = minuto de entrada - entrada del horario (sin segundos). Regla del dia = fila de "
+            "CONFIGURACION_TARDANZAS con la VIGENTE_DESDE mas reciente. DESDE_ENTRADA: dentro de la tolerancia "
+            "no hay tardanza; si se pasa, cuentan todos los minutos. SOLO_EXCESO: cuentan los minutos sobre la "
+            "tolerancia. APLICA_A define si alcanza a RxH.",
+            "6. Codigo TARD. = hubo minutos de tardanza (aunque esten justificados), igual que Izumi. "
+            "BASE_JUSTIFICANTES: MINUTOS_JUSTIFICADOS vacio = todos; MIN INJUST. = tardanza - justificados.",
+            "7. 02-04/12: se aplico la tolerancia general de 15 min (CONFIGURACION_TARDANZAS), aunque "
+            "BASE_JUSTIFICANTES dice 'solo para quienes la solicitaron'. [VALIDAR]",
+            "8. BASE_CORRECCIONES reemplaza solo la marca corregida (ORIGEN = CORRECCION); la marca original "
+            "queda en BASE_MARCACIONES.",
+            "9. SIN_MARCA_SALIDA = SI: con una sola marca, la salida es el fin del horario del dia "
+            "(salida por defecto). Sin ese indicador, una sola marca = INC (0 h).",
+            "10. Dia de corte: entrada + salida asumida al fin del horario (PROVISIONAL), igual que Izumi.",
+            "11. HORAS = brutas (salida - entrada), criterio de la columna HORAS de Izumi; HORAS NETAS descuenta "
+            "el refrigerio marcado (4 marcas). El refrigerio no forma parte de la jornada salvo pacto "
+            "(D.S. 007-2002-TR, art. 7) [VALIDAR cual se usa para pagos].",
+            "12. Redondeo: horas del dia a 2 decimales y total = suma de los dias (igual que Izumi, para que el "
+            "total cuadre con BASE_DIARIA).",
+            "13. Feriados (CALENDARIO_FERIADOS): NO SE LABORA = FER (con marcas = FERL); SE CANJEA = dia normal "
+            "(sin marcas = REV) y FECHA_DESCANSO_CANJE = DSC; SE ACOGE = DNL. 08/12 y 09/12 se canjean por 24/12 y "
+            "26/12; 25/12 FER (D. Leg. 713; verificar calendario oficial).",
+            "14. BASE_INCIDENCIAS (ESTADO distinto de ANULADO) pone el codigo de dia completo. BASE_PERMISOS se "
+            "informa en minutos con/sin goce y no anula la tardanza (asi esta en las notas de RR. HH.). [VALIDAR]",
+            "15. IMPORTE_REFERENCIAL = minutos injustificados x IMPORTE_POR_MINUTO (S/ referencial; lo valida "
+            "el contador).",
+            "16. Normativa: jornada maxima 8 h diarias / 48 h semanales (Const. art. 25; D.S. 007-2002-TR); "
+            "sobretiempo +25 % / +35 % (D.S. 007-2002-TR, art. 10). Verificar vigencia.",
+        ]
     ws["A1"] = "SUPUESTOS Y CRITERIOS"
     ws["A1"].font = Font(bold=True, color=AZUL, size=12)
     for i, s in enumerate(sup, 3):

@@ -66,3 +66,44 @@ Totales: ASIST 72 frente a 118; TARD. 53 frente a 13; minutos de tardanza 636 fr
 6. Completar fichas: DNI del ID 1; empresa empleadora del ID 14 y del trabajador NC (ambos en planilla).
 7. El horario supera las 48 h semanales y 15 personas son RXH con horario y control de asistencia, lo que es un indicio de subordinación. Sugiero que Legal (Hisaki) lo revise.
 8. Al ID 10 se le aplicaron 3 marcas el 02/12 (sin refrigerio descontado). ¿Se registra la marca faltante?
+
+---
+
+# v2: tareo con el libro CONTROL_ASISTENCIA de RR. HH. (07/12/2026)
+
+> Script: `kira_tareo_diciembre.py --modo v2` (por defecto). `--modo v1` vuelve a generar la v1 sin cambios; la verifiqué hoja por hoja y solo cambian la fecha y hora de proceso.
+> Salidas: `entregables/2026-12-07_corporacion-aji_tareo-diciembre-kira_v2.xlsx` y `..._reporte-asistencia-jefes-kira_v2.xlsx` (misma estructura que la v1). Cuadre de Kuro: `..._cuadre-tareo-kuro_v2.xlsx`.
+
+## Resumen ejecutivo
+- **Coincidencia con el TAREO_2026 de Izumi: 75,7 % (v1) → 100 % (v2)** en código y en celdas I/S (189 celdas, 27 trabajadores, del 01 al 07/12). No queda ninguna diferencia.
+- Las sumas de control cuadran al 100 %: días asistidos 131, ASIST 118, TARD. 13, minutos de tardanza 151 (69 injustificados), faltas 1, SING 1, exceso de refrigerio 41 min, total de días 133 y HORAS 1 262,43 h. También cuadra por trabajador.
+- El reporte para jefes v2 coincide al 100 % con el reporte de Izumi en PERSONAL, PLANILLA y RXH (Asist. 131, Tard. injustificadas 10, Min. tard. 69, Just. 3).
+- BASE_DIARIA campo por campo (entrada, refrigerio, salida, n.º de marcas, horas brutas y netas, tardanza real, justificada e injustificada, salida anticipada, permisos, importe, origen): coincide en las 189 filas. Solo cambian las OBSERVACIONES, porque Kira agrega textos informativos (PEND, 3 marcas, salida por defecto, provisional).
+- Al cuadre con el biométrico ya no le quedan diferencias sin explicar: la entrada corregida del ID 9 y la salida por defecto del ID 18 se identifican como datos de RR. HH. que el equipo no tiene.
+
+## Reglas tomadas del CONTROL_ASISTENCIA
+| Hoja | Regla aplicada |
+|---|---|
+| PERIODOS_LABORALES | Una fila por periodo que se cruza con el mes (27), ordenadas por nombre como en Izumi. Antes del ingreso: SING (ID 10, 01/12, que tiene un periodo nuevo desde el 02/12). Después del cese: CESADO, nunca FALTA. `CONTROLA_ASISTENCIA = NO`: NC. `SIN_MARCA_SALIDA = SI`: salida por defecto al fin del horario del día (ID 18: 19:30 de L-V y 18:00 el sábado). |
+| CONFIGURACION_HORARIOS | Horario según el COD_HORARIO de cada persona. H1: L-V 09:30-19:30 y sábado 09:30-18:00. H2: L-V 09:30-18:00 y sábado 09:30-13:00. Descanso el domingo. Refrigerio máximo de 30 min. |
+| CONFIGURACION_TARDANZAS | Se aplica la fila con la VIGENTE_DESDE más reciente. 01/12: 30 min, DESDE_ENTRADA (dentro de la tolerancia no hay tardanza). 02 al 04/12: 15 min, SOLO_EXCESO (solo cuentan los minutos que pasan de 15). Desde el 05/12: 0 min. Aplica a planilla y RxH. El importe referencial es de S/ 1 por minuto injustificado. |
+| CONFIGURACION_GENERAL | Marcas repetidas: menos de 3 min (la v1 usaba 2). Alerta si hay 6 días laborables seguidos sin marcar. |
+| BASE_JUSTIFICANTES | Si los minutos están vacíos, se justifican todos. El código sigue siendo TARD. aunque la tardanza esté justificada (ID 28: 82 min reales, 0 injustificados). |
+| BASE_CORRECCIONES | Reemplaza solo la marca corregida, con ORIGEN = CORRECCION (ID 9, entrada del 01/12). La marca original se conserva en BASE_MARCACIONES. |
+| BASE_INCIDENCIAS / BASE_PERMISOS | Las incidencias ANULADAS no se aplican; las vigentes ponen el código de día completo. Los permisos se informan en minutos con o sin goce y no anulan la tardanza. No hubo ninguna vigente del 01 al 07/12. |
+| CALENDARIO_FERIADOS | NO SE LABORA = FER (si trabajó, FERL). SE CANJEA = día normal (sin marcas, REV) y en la fecha de canje, DSC. SE ACOGE = DNL. El 08 y el 09/12 se canjean por el 24 y el 26/12; el 25/12 es FER. |
+| Día de corte (07/12) | Quien marcó entrada queda PROVISIONAL, con salida asumida al fin del horario, «en curso» en la cuadrícula y horas provisionales (como Izumi). Quien no marcó queda PEND, con la celda vacía. |
+| HORAS | Igual que la columna HORAS de Izumi: horas **brutas** (salida − entrada), redondeadas por día y sumadas. Las **HORAS NETAS** (sin el refrigerio marcado) van en una columna aparte en la hoja del mes, en RESUMEN_JEFES y en BASE_DIARIA. Con 1 262,43 h brutas, las netas suman 1 239,74 h. |
+
+## Diferencias que quedan
+- **Frente al TAREO de Izumi: ninguna.** Las seis causas de la v1 quedaron resueltas con datos del CONTROL: tolerancias del 01 al 04/12, justificantes del ID 28, corrección del ID 9, salida por defecto del ID 18, día provisional del 07/12 y HORAS brutas.
+- **Frente al biométrico (solo informativo, no es un error):** el equipo cuenta como falta el 07/12, que aquí es PEND, y el día SING del ID 10. Además, exige salida a las 19:30 también el sábado y al ID 14 (H2). Las tardanzas del equipo son brutas (sin tolerancia) y cuadran con la tardanza real de las marcas.
+
+## Preguntas abiertas para Izumi
+1. **Tolerancia del 02 al 04/12:** CONFIGURACION_TARDANZAS la aplica a todos, pero BASE_JUSTIFICANTES registra 4 tolerancias individuales del 02/12 «solo para quienes la solicitaron». Apliqué la regla general, como su TAREO. ¿Es general o individual?
+2. **ID 19:** sale entre las 18:04 y las 18:12 (86 y 78 min de salida anticipada) y la ficha dice «con permiso del jefe», pero no hay ningún registro en BASE_PERMISOS. ¿Se registra el permiso?
+3. **HORAS brutas o netas** para el pago por horas (RxH): ahora se informan las dos. El refrigerio no forma parte de la jornada salvo pacto (D.S. 007-2002-TR, art. 7).
+4. **ID 17, 25 y 27:** tienen periodos cesados (18/11, 09/11 y 31/08) y siguen activos en el huellero. Hay que darlos de baja (y verificar la baja en T-Registro si eran de planilla).
+5. **Fichas:** falta el DNI del periodo P036 (ID 1) y la empresa empleadora de P015 (ID 14) y P026 (NC), ambos en planilla.
+6. **ID 10, 02/12:** tiene 3 marcas y se toman la primera y la última, sin descontar refrigerio. ¿Se registra la marca que falta?
+7. Siguen vigentes las preguntas de la v1 sobre el sábado del biométrico (19:30 frente a 18:00 del horario), el horario de más de 48 h y los 15 RxH con control de asistencia (que revise Legal).
