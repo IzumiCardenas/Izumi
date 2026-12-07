@@ -3,7 +3,7 @@
 **Convoca:** Itachi (Maine Coon, Sala Idiomas y Coordinación) por encargo de Maki / Izumi Cárdenas
 **Cliente:** corporacion-aji · **Fecha:** 2026-12-07 · **Versión:** v1 (ampliada con Tanda 2)
 **Áreas consultadas:** Legal y Atención al Cliente (Hisaki), Talento y Cultura (Teru), Marketing (Neko), Diseño (Shiro), Analítica y BI (Kuro), Planillas (Kira)
-**Glosario asociado:** `trabajo/glosario_es-zh_corporacion-aji.md` (147 términos; bloque H para el reporte legal de jornada; bloque I para la Tanda 2)
+**Glosario asociado:** `trabajo/glosario_es-zh_corporacion-aji.md` (167 términos; bloque H para el reporte legal de jornada; bloque I para la Tanda 2; bloque J para los rótulos Excel de tareo y cuadre)
 
 ---
 
@@ -278,6 +278,7 @@
 ### 6.6 Rótulos bilingües de Kira (Excel de tareo y asistencia)
 
 - **Estado al cierre de la Tanda 2: PENDIENTE.** `trabajo/kira_rotulos_es-zh.md` **no existe todavía**; no se creó `trabajo/itachi_revision-rotulos-kira.md`.
+- **Actualización (mismo día):** Kira entregó el archivo y quedó revisado. Ver la sección 6.9.
 - Cuando Kira lo entregue, Itachi revisará: (1) coherencia con el glosario (n.º 18–31 y propuesta preliminar de la sección 2.6); (2) que cada código conserve su sigla en la celda y el chino vaya solo en encabezado/leyenda; (3) significados de FJ, DSO, FERL, DSC, DNL, LCG, LSG, LPM, LPP, DC, SUSP, REV, NC, SING confirmados por Kira (no se traducen por intuición); (4) longitud de rótulos (ancho de columna) y fuente CJK en el Excel; (5) que el archivo de rótulos no contenga datos personales.
 
 ### 6.7 Quién hace qué (Tanda 2)
@@ -294,8 +295,36 @@
 ### 6.8 Devolución a cada área
 - **Hisaki:** resumen de contratos traducido (secciones traducidas y omitidas en 6.2); términos 121–128; dudas 6.2. Reporte de jornada zh-CN en reserva.
 - **Teru:** cultura y perfiles traducidos completos; términos 129–147; dudas 6.3–6.4.
-- **Kira:** revisión de rótulos pendiente de su archivo.
+- **Kira:** revisión de rótulos **hecha** (sección 6.9). Tiene que generar la v4 con los 8 cambios de `trabajo/itachi_revision-rotulos-kira.md`, sección 4.
 - **Neko:** v2 de conceptos no se traduce hasta su cierre.
+
+
+### 6.9 Rótulos Excel: revisado (Kira y Kuro) — 2026-12-07
+
+**Documentos:** `trabajo/kira_rotulos_es-zh.md` (Kira, tareo y reporte para jefes) y `trabajo/kuro_rotulos-cuadre_es.md` (Kuro, cuadre de tareos). Revisión: `trabajo/itachi_revision-rotulos-kira.md`. Traducción del cuadre: `trabajo/kuro_rotulos-cuadre_es-zh.md`. Ninguno contiene datos personales, y no se abrieron `insumos/` ni archivos `.xlsx`.
+
+| Punto de control (de 6.6) | Resultado |
+|---|---|
+| (1) Coherencia con el glosario y con la propuesta 2.6 | Se aprueban las correcciones de Kira: FALTA = 旷工 (no 缺勤), FER = 节假日休息, LCG / LSG = 带薪事假 / 无薪事假 y VAC = 带薪年假. Se agregaron notas cruzadas en los n.º 24 y 29 del glosario. |
+| (2) Código en la celda y chino solo en el encabezado y la leyenda | Cumple, en Kira y en Kuro. En el cuadre de Kuro se conservan además OK / REVISAR / MARCA / SIN BASE / SIN COLUMNA. |
+| (3) Significado de FJ, DSO, FERL, DSC, DNL, LCG, LSG, LPM, LPP, DC, SUSP, REV, NC y SING | Kira los confirmó con la hoja LISTAS del libro de RR. HH. Se aprobaron 24/24 códigos y 7 convenciones de la cuadrícula. Hay ajustes de leyenda en LCG, LSG, DSO y DNL. |
+| (4) Longitud y fuente CJK | Se aprueba Microsoft YaHei con sustitución automática. Hay que revisar el ancho de las leyendas de LCG y LSG, que serán más largas en la v4. Sigue el `[VALIDAR]` de Kira (abrir en una PC de la gerencia). |
+| (5) Sin datos personales | Cumple (los dos archivos de rótulos). |
+
+**Decisiones de fondo:** TOTAL DIAS cambia de 计入天数 a **统计天数**, porque son «días evaluados», incluyen SING y no son días computables para pago. Se unifican 旷工天数 y 毛工时 / 总毛工时. 考勤号 = ID del huellero (no 工号). 用工类型 = condición. REVISAR (cuadre de Kuro) = 需复核, para que no se confunda con el código REV = 待核查.
+
+**¿v4 de Kira?** **Sí.** Son 8 cambios en el diccionario `CODIGOS_ZH` / `ROTULOS_ZH`: 3 obligatorios (TOTAL DIAS, leyenda LCG, leyenda LSG) y 5 de coherencia o estilo. Detalle en la revisión, sección 4. No se sobrescribe la v3.
+
+**Cuadre de Kuro:** se tradujeron los textos fijos de las tablas 1 a 8 y del anexo J (tablero de jornada). Kuro carga el chino en su `ROTULOS_ZH` **después** del cambio de Kira en `kuro_comparar_tareos.py`, coordinado con ella. Sigue `[VALIDAR con Izumi]` el alcance: libro bilingüe completo o solo la hoja *Resumen*.
+
+**Glosario:** bloque J, n.º 148-167 (20 términos).
+
+**Pendientes:**
+- `[CONSULTAR IZUMI]` ¿La gerencia ya tiene términos propios para «planilla», «tareo» y «RXH»? Afecta los n.º 1, 6, 18 y 161. No bloquea la v4.
+- `[CONSULTAR IZUMI]` ¿Se traduce SUPUESTOS (16 criterios)? Recomendación de Itachi: no por ahora.
+- `[CONSULTAR IZUMI]` Alcance del cuadre bilingüe (Kuro).
+
+**Devolución:** Kira recibe la revisión y la lista de cambios para la v4. Kuro recibe la columna 中文 completa, que usa los mismos términos que Kira.
 
 
 *Itachi — Sala Idiomas y Coordinación. Acta de trabajo interno; no se envía al cliente.*

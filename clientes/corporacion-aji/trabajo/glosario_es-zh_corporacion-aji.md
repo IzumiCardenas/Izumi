@@ -1,10 +1,10 @@
 # Glosario terminológico ES → 中文 (zh-CN) — Corporación AJI
 
-**Elaborado por:** Itachi (Sala Idiomas y Coordinación) · **Fecha:** 2026-12-07 · **Versión:** v1 (actualizado con bloque I)
+**Elaborado por:** Itachi (Sala Idiomas y Coordinación) · **Fecha:** 2026-12-07 · **Versión:** v1 (actualizado con bloques I y J)
 **Uso:** obligatorio para toda traducción al chino de documentos de Corporación AJI (todas las áreas). Glosario **exclusivo de este cliente**; no se reutiliza en otros clientes.
 
 ## Resumen ejecutivo
-1. 147 términos fijados en 9 bloques: laboral/planillas, legal/contratos, políticas y SST, comercial/almacén, talento, marketing/diseño, datos/BI, reporte legal de jornada y tanda 2 (contratos, cultura, perfiles).
+1. 167 términos fijados en 10 bloques: laboral/planillas, legal/contratos, políticas y SST, comercial/almacén, talento, marketing/diseño, datos/BI, reporte legal de jornada, tanda 2 (contratos, cultura, perfiles) y rótulos Excel de tareo y cuadre (bloque J).
 2. Variante: **chino mandarín simplificado (zh-CN)** — **confirmado por Izumi el 2026-12-07**. Inglés no requerido por ahora.
 3. Regla general: en la **primera aparición** de cada término peruano se escribe `中文（Español）`; en adelante solo el chino. Siglas oficiales (RMV, UIT, CTS, SUNAFIL, PLAME…) se conservan en mayúsculas latinas.
 4. Términos marcados **(provisional)** deben confirmarse con el área dueña (ver acta de coordinación, columna «[CONSULTAR]»).
@@ -52,12 +52,12 @@
 | 21 | Archivo .dat | 考勤机导出文件（.dat） | kǎoqínjī dǎochū wénjiàn | — |
 | 22 | Tardanza | 迟到 | chídào | — |
 | 23 | Tolerancia de ingreso | 迟到宽限时间 | chídào kuānxiàn shíjiān | — |
-| 24 | Inasistencia / falta (ausencia) | 缺勤 | quēqín | No confundir con «falta grave» (n.º 40) |
+| 24 | Inasistencia / falta (ausencia) | 缺勤 | quēqín | Término genérico (cualquier inasistencia). No confundir con «falta grave» (n.º 40). Para el código FALTA (injustificada) usar 旷工 (n.º 148) |
 | 25 | Horas extras / sobretiempo | 加班（sobretiempo） | jiābān | +25 % las 2 primeras horas, +35 % las siguientes (D.S. 007-2002-TR) |
 | 26 | Jornada máxima (8 h diarias / 48 h semanales) | 最长工作时间（每日8小时/每周48小时） | zuìcháng gōngzuò shíjiān | Constitución art. 25; D.S. 007-2002-TR — **para reporte legal de jornada** |
 | 27 | Refrigerio | 用餐休息时间（refrigerio） | yòngcān xiūxi shíjiān | Mín. 45 min; no forma parte de la jornada salvo pacto — **para reporte legal** |
 | 28 | Descanso semanal obligatorio | 每周法定休息日 | měizhōu fǎdìng xiūxirì | 24 h consecutivas — **para reporte legal** |
-| 29 | Feriado | 法定节假日 | fǎdìng jiéjiàrì | — |
+| 29 | Feriado | 法定节假日 | fǎdìng jiéjiàrì | Feriado legal en textos jurídicos. En el tareo, el código FER = 节假日休息 (n.º 150), porque el calendario de AJI también incluye feriados de empresa y regionales |
 | 30 | Descanso médico | 病假（医疗休假） | bìngjià | — |
 | 31 | Registro de control de asistencia | 法定考勤登记 | fǎdìng kǎoqín dēngjì | D.S. 004-2006-TR — **para reporte legal** |
 | 32 | Régimen laboral general / MYPE | 一般劳动制度 / 微型和小型企业劳动制度（MYPE） | yìbān láodòng zhìdù / wēixíng hé xiǎoxíng qǐyè láodòng zhìdù | — |
@@ -221,9 +221,37 @@
 | 146 | «Buena presencia» (criterio prohibido) | "形象好"（秘鲁招聘广告常见的歧视性要求） | xíngxiàng hǎo | Se cita como ejemplo de lo que **no** se pide |
 | 147 | Lenguaje inclusivo | 包容性语言（性别中立） | bāoróngxìng yǔyán | [N. del T.] en chino los nombres de puesto ya son neutros; «(a)» no se reproduce |
 
+
+## J. Rótulos Excel de tareo y cuadre (Kira / Kuro) — incorporado el 2026-12-07
+
+> Fijados en la revisión `trabajo/itachi_revision-rotulos-kira.md` (códigos confirmados por Kira con la hoja LISTAS del libro de RR. HH.). En las celdas del Excel **se conserva el código** (FALTA, FJ, PEND…); el chino va en el encabezado y en la leyenda. Se reutilizan: tardanza (22), inasistencia genérica (24), descanso semanal (28), descanso médico (30), vacaciones (14), suspensión sin goce (43), descanso sustitutorio (107), horario (102).
+
+| N.º | Español | 中文 | Pinyin | Nota |
+|---|---|---|---|---|
+| 148 | Falta injustificada (código FALTA; «F» en el reporte para jefes) | 旷工 | kuànggōng | Leyenda: 旷工（无正当理由缺勤）. Columna de totales: 旷工天数. No equivale por sí solo a falta grave (n.º 40) |
+| 149 | Falta justificada (FJ) | 有理由缺勤 | yǒu lǐyóu quēqín | Leyenda: 有正当理由的缺勤（已获准） |
+| 150 | Feriado no laborado (FER) / feriado laborado sin canje (FERL) | 节假日休息 / 节假日上班 | jiéjiàrì xiūxi / jiéjiàrì shàngbān | Ver n.º 29 |
+| 151 | Descanso por canje de feriado (DSC) | 调换休息日 | tiáohuàn xiūxirì | No usar 调休 (reservado al n.º 106). Distinto de DC (n.º 155) |
+| 152 | Día no laborable adoptado por la empresa (DNL) | 公司非工作日 | gōngsī fēi gōngzuòrì | Leyenda: 政府宣布、公司决定适用的非工作日 |
+| 153 | Licencia con goce / sin goce (LCG / LSG) | 带薪事假 / 无薪事假 | dàixīn shìjià / wúxīn shìjià | Día completo. Leyenda: 经公司批准的带薪准假；非年假、非病假 / 经公司批准的无薪准假，当日不计工资. No usar 带薪假 a secas (se confunde con 带薪年假) |
+| 154 | Licencia por maternidad / paternidad (LPM / LPP) | 产假 / 陪产假 | chǎnjià / péichǎnjià | — |
+| 155 | Descanso compensatorio por feriado trabajado (DC) | 补休 | bǔxiū | Coherente con n.º 107 |
+| 156 | Suspensión (código SUSP, sin precisar goce) | 停职 | tíngzhí | Si consta «sin goce», n.º 43 (无薪停职) |
+| 157 | Sin ingreso (SING) / cesado (CESADO, «CES») | 尚未入职 / 已离职 | shàngwèi rùzhí / yǐ lízhí | Ninguno es falta |
+| 158 | No controla asistencia (NC) | 免考勤 | miǎn kǎoqín | No marca en el biométrico |
+| 159 | Pendiente de carga (PEND) / marca incompleta (INC) / revisar (REV) | 待导入 / 打卡不完整 / 待核查 | dài dǎorù / dǎkǎ bù wánzhěng / dài héchá | PEND no es falta (非缺勤). REV = no vino en feriado canjeado |
+| 160 | ID del huellero | 考勤号 | kǎoqínhào | No usar 工号 (número de empleado de RR. HH.) |
+| 161 | Condición (planilla / RXH) | 用工类型（在册员工 / 劳务费人员） | yònggōng lèixíng | Provisional hasta saber si la gerencia usa términos propios (n.º 1, 6, 18) |
+| 162 | Horas brutas / horas netas | 毛工时 / 净工时 | máo gōngshí / jìng gōngshí | Horas totales = 总毛工时. Netas = sin exceso de refrigerio |
+| 163 | Días asistidos / días evaluados (TOTAL DIAS) | 出勤天数 / 统计天数 | chūqín tiānshù / tǒngjì tiānshù | No usar 计入天数. TOTAL DIAS incluye SING; excluye DSO, PEND y NC |
+| 164 | Tardanza justificada / injustificada (minutos) | 获批迟到 / 未获批迟到（分钟） | huòpī chídào / wèi huòpī chídào | «Tard.» del reporte para jefes = 未获批迟到次数 |
+| 165 | Ingreso / salida (1.ª y última marca del día) | 上班打卡 / 下班打卡 | shàngbān dǎkǎ / xiàbān dǎkǎ | Celdas I / S de la cuadrícula |
+| 166 | Cuadre (de tareos) / suma de control | 核对 / 核对合计 | héduì / héduì héjì | Referencia = 参照文件; candidato = 待核对文件 (cuadre de Kuro) |
+| 167 | Semáforo verde / ámbar / rojo; estados OK / REVISAR | 红绿灯标识：绿色 / 琥珀色 / 红色；一致 / 需复核 | hónglǜdēng biāoshí | REVISAR = 需复核 (no 待核查, que es el código REV). En la celda se conservan «OK» y «REVISAR» |
+
 ---
 
 ### Control
-- Total de términos: **147** (A: 34 · B: 22 · C: 17 · D: 11 · E: 5 · F: 7 · G: 4 · H: 20 · I: 27). El bloque H se agregó tras la ronda de coordinación con Hisaki sobre el reporte legal de jornada; el bloque I, tras la ronda «Tanda 2» (Hisaki y Teru), el 2026-12-07.
+- Total de términos: **167** (A: 34 · B: 22 · C: 17 · D: 11 · E: 5 · F: 7 · G: 4 · H: 20 · I: 27 · J: 20). El bloque H se agregó tras la ronda de coordinación con Hisaki sobre el reporte legal de jornada; el bloque I, tras la ronda «Tanda 2» (Hisaki y Teru); el bloque J, tras la revisión de los rótulos Excel de Kira y Kuro, todos el 2026-12-07.
 - Términos reservados para el **reporte legal de jornada** (Hisaki): n.º 25, 26, 27, 28, 31, 46, 47 (y 6, 45, 48 por el tema RXH/subordinación).
-- Pendientes de confirmar con áreas: n.º 1 y 18 (Kira: ¿la gerencia ya usa palabras propias en chino para «planilla» y «tareo»?), n.º 77 (Teru), n.º 91 (Neko).
+- Pendientes de confirmar con áreas: n.º 1, 6, 18 y 161 (Izumi/gerencia: ¿ya usan palabras propias en chino para «planilla», «RXH» y «tareo»? Kira no lo sabe; se mantienen los actuales), n.º 77 (Teru), n.º 91 (Neko).
