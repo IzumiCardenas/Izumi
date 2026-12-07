@@ -1,15 +1,15 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-07T14:39:03-05:00",
+  "actualizado": "2026-12-07T14:40:41-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
       "id": "maki-directora",
       "nombre": "Maki",
       "estado": "trabajando",
-      "tarea": "Supervisando tareo v2 y bocetos v2",
+      "tarea": "Acta de la junta de mejora y seguimiento de Marketing y Diseño",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T11:01:34-05:00"
+      "desde": "2026-12-07T14:40:41-05:00"
     },
     {
       "id": "especialista-planillas",
@@ -22,18 +22,18 @@
     {
       "id": "especialista-talento",
       "nombre": "Teru",
-      "estado": "cafeteria",
-      "tarea": "Esperando acta de la junta",
+      "estado": "descansando",
+      "tarea": "Sin tarea asignada",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T14:37:22-05:00"
+      "desde": "2026-12-07T14:40:41-05:00"
     },
     {
       "id": "especialista-legal-comercial",
       "nombre": "Hisaki",
-      "estado": "cafeteria",
-      "tarea": "Esperando acta de la junta",
+      "estado": "descansando",
+      "tarea": "Sin tarea asignada",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T14:39:03-05:00"
+      "desde": "2026-12-07T14:40:41-05:00"
     },
     {
       "id": "especialista-marketing",
@@ -54,10 +54,10 @@
     {
       "id": "analista-datos",
       "nombre": "Kuro",
-      "estado": "reunion",
-      "tarea": "Junta de mejora continua: Analítica, Legal y Talento",
+      "estado": "descansando",
+      "tarea": "Sin tarea asignada",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T14:32:51-05:00"
+      "desde": "2026-12-07T14:40:41-05:00"
     },
     {
       "id": "coordinador-idiomas",
@@ -69,6 +69,18 @@
     }
   ],
   "historial": [
+    {
+      "fecha": "2026-12-07T14:40:41-05:00",
+      "agente": "maki-directora",
+      "cliente": "corporacion-aji",
+      "entrega": "Acta de junta de mejora (Analítica, Legal, Talento)"
+    },
+    {
+      "fecha": "2026-12-07T14:40:41-05:00",
+      "agente": "analista-datos",
+      "cliente": "corporacion-aji",
+      "entrega": "Tablero de jornada vs. 48 h + rótulos del cuadre"
+    },
     {
       "fecha": "2026-12-07T14:39:03-05:00",
       "agente": "especialista-legal-comercial",
