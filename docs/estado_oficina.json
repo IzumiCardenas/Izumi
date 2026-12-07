@@ -1,6 +1,6 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-07T09:19:17-05:00",
+  "actualizado": "2026-12-07T09:21:56-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
@@ -14,10 +14,10 @@
     {
       "id": "especialista-planillas",
       "nombre": "Kira",
-      "estado": "trabajando",
-      "tarea": "Preparando procesador de tareo (.dat) mientras llega la PC",
+      "estado": "cafeteria",
+      "tarea": "En espera del .dat de hoy (USB) para correr el tareo",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T09:18:57-05:00"
+      "desde": "2026-12-07T09:21:19-05:00"
     },
     {
       "id": "especialista-talento",
@@ -38,18 +38,18 @@
     {
       "id": "especialista-marketing",
       "nombre": "Neko",
-      "estado": "trabajando",
-      "tarea": "Conceptos creativos: convocatoria ventas y almacén",
+      "estado": "reunion",
+      "tarea": "Junta con Shiro: bajada visual de los 3 conceptos",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T09:17:59-05:00"
+      "desde": "2026-12-07T09:21:56-05:00"
     },
     {
       "id": "especialista-diseno",
       "nombre": "Shiro",
-      "estado": "reunion",
-      "tarea": "Junta con Neko: línea gráfica de la convocatoria",
+      "estado": "trabajando",
+      "tarea": "Bocetos: flyers, posts, historias y storyboard de Reel",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T09:17:59-05:00"
+      "desde": "2026-12-07T09:21:56-05:00"
     },
     {
       "id": "analista-datos",
@@ -61,6 +61,18 @@
     }
   ],
   "historial": [
+    {
+      "fecha": "2026-12-07T09:21:56-05:00",
+      "agente": "especialista-marketing",
+      "cliente": "corporacion-aji",
+      "entrega": "3 conceptos creativos de convocatoria (ventas y almacén)"
+    },
+    {
+      "fecha": "2026-12-07T09:21:19-05:00",
+      "agente": "especialista-planillas",
+      "cliente": "corporacion-aji",
+      "entrega": "Procesador de tareo .dat listo y probado"
+    },
     {
       "fecha": "2026-12-07T09:19:17-05:00",
       "agente": "analista-datos",
