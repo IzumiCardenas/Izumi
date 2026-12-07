@@ -88,7 +88,7 @@
     <div class="logo"><canvas id="logoCat" width="19" height="17"></canvas></div>
     <div>
       <h1>Oficina de Izumi Cárdenas</h1>
-      <div class="sub">Consultoría y gestión · RR. HH. · Marketing · Diseño · Analítica de Datos · Legal/Comercial</div>
+      <div class="sub">Consultoría y gestión · RR. HH. · Marketing · Diseño · Analítica de Datos · Legal/Comercial · Idiomas</div>
     </div>
   </div>
   <div class="controls">
@@ -149,6 +149,7 @@ const AGENTS = [
   { id: "especialista-marketing", nombre: "Neko", raza: "Ragdoll", breed: "ragdoll", room: "marketing", sala: "Marketing y Contenido" },
   { id: "especialista-diseno", nombre: "Shiro", raza: "Persa Blanco", breed: "persa", room: "diseno", sala: "Diseño y Visual" },
   { id: "analista-datos", nombre: "Kuro", raza: "Azul Ruso", breed: "azul", room: "analitica", sala: "Analítica y BI" },
+  { id: "coordinador-idiomas", nombre: "Itachi", raza: "Maine Coon", breed: "mainecoon", room: "idiomas", sala: "Idiomas y Coordinación" },
 ];
 
 const FRASES = {
@@ -159,6 +160,7 @@ const FRASES = {
   "especialista-marketing": ["¡Gancho en 3 segundos!", "Propongo un Reel 9:16", "El aviso va a brillar"],
   "especialista-diseno": ["Paleta lista", "El flyer respira", "Contraste AA ok"],
   "analista-datos": ["Base limpia y cuadrada", "Dashboard actualizado", "Medida DAX lista"],
+  "coordinador-idiomas": ["你好！Coordinemos primero", "Glosario ES⇄中文 listo", "¿Cada área sabe qué hacer?", "Traducción revisada"],
 };
 
 /* =========================================================
@@ -173,6 +175,7 @@ const BREEDS = {
   persa:   { fur: "#fdfdff", shade: "#dedfea", nose: "#f2a7b4", eye: "#d9822b", pupil: "#3a1d08", ear: "#f6c3cc" },
   azul:    { fur: "#7f90a8", shade: "#6b7c95", light: "#98a8be", nose: "#7a6676", eye: "#55d16f", pupil: "#0f3317", ear: "#9a8da0" },
   british: { fur: "#8b96a5", shade: "#77818f", light: "#a4aebb", nose: "#5f6470", eye: "#f0a23a", pupil: "#3a2205", ear: "#a3929c" },
+  mainecoon: { fur: "#8a5a32", dark: "#4a2e18", cream: "#f1dfc0", nose: "#c9827a", eye: "#e0a02a", pupil: "#2b1a05", ear: "#e8b7a0" },
 };
 // Plantilla 15x16 (vista frontal sentada). O contorno, E oreja, e oreja interna, F pelaje cabeza,
 // Y ojo, K pupila, M hocico, N nariz, B cuerpo, C pecho, P patitas.
@@ -279,6 +282,25 @@ const FUR = {
     if ((ch === "F" || ch === "B") && (x === 1 || x === 13 || x === 3 && ch === "B" || x === 11 && ch === "B")) return P.shade;
     return P.fur;
   },
+  mainecoon(ch, x, y, P) { // atigrado marrón grande: melena y pecho crema, rayas oscuras
+    if (ch === "M" || ch === "C" || ch === "P") return P.cream;
+    if (ch === "E") return P.dark;
+    if (ch === "F") {
+      if (y === 3 && (x === 5 || x === 7 || x === 9)) return P.dark;            // la "M" de la frente
+      if (y === 4 && (x === 4 || x === 6 || x === 8 || x === 10)) return P.dark;
+      if (y === 5 && x === 7) return P.dark;
+      if ((y === 7 || y === 8) && (x <= 2 || x >= 12)) return P.cream;          // melena de mejillas
+      if (y === 6 && (x === 1 || x === 13)) return P.dark;
+      return P.fur;
+    }
+    if (ch === "B") {
+      if (x === 3 || x === 11) return P.dark;
+      if ((y === 11 || y === 13) && (x === 5 || x === 9)) return P.dark;
+      return P.fur;
+    }
+    if (ch === "T") return (x + y) % 3 === 0 ? P.dark : P.fur;
+    return P.fur;
+  },
   british(ch, x, y, P) { // gris afelpado, mejillas redondas
     if (ch === "E" || ch === "P") return P.shade;
     if (ch === "M" || ch === "C") return P.light;
@@ -308,9 +330,10 @@ function drawCatSprite(g, breed, ox, oy, o = {}) {
   if (!o.noTail) {
     const s = Math.round(Math.sin(t * 2.6 + (o.seed || 0)) * 1.4);
     const pts = [[12, 12], [14, 11], [15, 9], [15 + s, 7], [14 + s, 5]];
+    const k = breed === "mainecoon" ? 3 : 2;   // el Maine Coon tiene una cola enorme y esponjosa
     g.fillStyle = OUT;
-    for (const [px, py] of pts) g.fillRect(ox + (flip ? 13 - px : px) - 1, oy + py - 1, 4, 4);
-    for (const [px, py] of pts) { g.fillStyle = catColor(breed, "T", px, py); g.fillRect(ox + (flip ? 13 - px : px), oy + py, 2, 2); }
+    for (const [px, py] of pts) g.fillRect(ox + (flip ? 15 - k - px : px) - 1, oy + py - 1, k + 2, k + 2);
+    for (const [px, py] of pts) { g.fillStyle = catColor(breed, "T", px, py); g.fillRect(ox + (flip ? 15 - k - px : px), oy + py, k, k); }
   }
   const rows = o.rows || 16;
   for (let y = 0; y < rows; y++) {
@@ -331,6 +354,14 @@ function drawCatSprite(g, breed, ox, oy, o = {}) {
     g.fillRect(ox + 6, oy + 2, 3, 1);
     g.fillStyle = BREEDS.persa.shade;
     g.fillRect(ox - 1, oy + 7, 1, 2); g.fillRect(ox + 15, oy + 7, 1, 2);
+  }
+  if (breed === "mainecoon") { // penachos en las orejas y melena de león (silueta más grande)
+    const P = BREEDS.mainecoon, px = (x, y, c) => { g.fillStyle = c; g.fillRect(ox + x, oy + y, 1, 1); };
+    for (const x of [2, 12]) { px(x, -1, OUT); px(x, -2, OUT); }
+    px(1, -3, OUT); px(13, -3, OUT);
+    for (const [x, y] of [[0, 7], [0, 8], [-1, 8], [1, 9], [0, 9]]) { px(x, y, OUT); px(14 - x, y, OUT); }
+    for (const [x, y] of [[1, 8], [2, 9], [3, 9], [2, 10]]) { px(x, y, P.cream); px(14 - x, y, P.cream); }
+    if (rows >= 10) { px(1, 10, OUT); px(13, 10, OUT); }
   }
   if (breed === "british") { // cara más redonda
     g.fillStyle = OUT;
@@ -367,7 +398,8 @@ const ROOMS = {
   marketing: { x: 362, y: 0, w: 150, h: 107, wing: "R", name: "Sala Marketing y Contenido", floor: ["#f0d7a8", "#e6cb98"], kind: "wood", accent: "#e0703a" },
   diseno:    { x: 362, y: 107, w: 150, h: 106, wing: "R", name: "Sala Diseño y Visual", floor: ["#d4e8d2", "#c8dec5"], kind: "tile", accent: "#4f9a83" },
   analitica: { x: 362, y: 213, w: 150, h: 107, wing: "R", name: "Sala Analítica y BI", floor: ["#c6cde3", "#bac2da"], kind: "tile", accent: "#4a5bb5" },
-  direccion: { x: 170, y: 0, w: 172, h: 90, name: "Dirección General", floor: ["#a77a55", "#9c704c"], kind: "wood", accent: "#b8862f" },
+  direccion: { x: 170, y: 0, w: 90, h: 90, name: "Dirección General", floor: ["#a77a55", "#9c704c"], kind: "wood", accent: "#b8862f" },
+  idiomas:   { x: 260, y: 0, w: 82, h: 90, name: "Idiomas y Coordinación", floor: ["#e6d3a6", "#dbc795"], kind: "wood", accent: "#b5452f" },
   juntas:    { x: 170, y: 90, w: 172, h: 115, name: "Sala de Juntas", floor: ["#d8cfbf", "#cec4b3"], kind: "wood", accent: "#6b5a8e" },
   lounge:    { x: 170, y: 205, w: 86, h: 115, name: "Cat Lounge", floor: ["#ecc8d6", "#e2bccb"], kind: "tile", accent: "#c25a86" },
   cafe:      { x: 256, y: 205, w: 86, h: 115, name: "Cafetería", floor: ["#f3f0e9", "#e0dbd0"], kind: "tile", accent: "#8b5a3c" },
@@ -397,11 +429,12 @@ for (const k of ["marketing", "diseno", "analitica"]) {
   const r = ROOMS[k], y = r.y + 84;
   node("hub_" + k, r.x + 22, y); node("d_" + k, 364, y); link("hub_" + k, "d_" + k); link("d_" + k, corridor("R", y));
 }
-for (const [k, y, hy] of [["direccion", 74, 74], ["juntas", 194, 194]]) {
-  node("hub_" + k, 256, hy);
-  node("dL_" + k, 172, y); link("hub_" + k, "dL_" + k); link("dL_" + k, corridor("L", y));
-  node("dR_" + k, 344, y); link("hub_" + k, "dR_" + k); link("dR_" + k, corridor("R", y));
-}
+node("hub_juntas", 256, 194);
+node("dL_juntas", 172, 194); link("hub_juntas", "dL_juntas"); link("dL_juntas", corridor("L", 194));
+node("dR_juntas", 344, 194); link("hub_juntas", "dR_juntas"); link("dR_juntas", corridor("R", 194));
+// Dirección (puerta al pasillo izquierdo) e Idiomas y Coordinación (puerta al pasillo derecho)
+node("hub_direccion", 214, 74); node("dL_direccion", 172, 74); link("hub_direccion", "dL_direccion"); link("dL_direccion", corridor("L", 74));
+node("hub_idiomas", 318, 74); node("dR_idiomas", 344, 74); link("hub_idiomas", "dR_idiomas"); link("dR_idiomas", corridor("R", 74));
 node("hub_lounge", 208, 262); node("dL_lounge", 172, 234); link("hub_lounge", "dL_lounge"); link("dL_lounge", corridor("L", 234));
 node("hub_cafe", 300, 262); node("dR_cafe", 344, 234); link("hub_cafe", "dR_cafe"); link("dR_cafe", corridor("R", 234));
 node("d_lc", 258, 300); link("hub_lounge", "d_lc"); link("hub_cafe", "d_lc");
@@ -436,15 +469,17 @@ const MEET = {
   "especialista-talento": { x: 232, y: 180, via: [[232, 194]] },
   "analista-datos": { x: 256, y: 180, via: [[256, 194]] },
   "especialista-diseno": { x: 280, y: 180, via: [[280, 194]] },
+  "coordinador-idiomas": { x: 308, y: 158, via: [[308, 194]] },
 };
-const CAFE = [[272, 246], [298, 246], [324, 246], [284, 287], [324, 287], [270, 313], [312, 313]];
+const CAFE = [[272, 246], [298, 246], [324, 246], [284, 287], [324, 287], [270, 313], [312, 313], [268, 270]];
 const REST = [
   { x: 245, y: 228, tree: true }, { x: 194, y: 262 }, { x: 226, y: 264 }, { x: 192, y: 292 },
-  { x: 222, y: 294 }, { x: 196, y: 314 }, { x: 232, y: 314 },
+  { x: 222, y: 294 }, { x: 196, y: 314 }, { x: 232, y: 314 }, { x: 244, y: 280 },
 ];
 AGENTS.forEach((a, i) => {
   const r = ROOMS[a.room];
-  if (a.room === "direccion") SPOTS["trabajando:" + a.id] = { x: 256, y: 50, room: "direccion", via: [[300, 58]] };
+  if (a.room === "direccion") SPOTS["trabajando:" + a.id] = { x: 224, y: 50, room: "direccion", via: [[192, 60]] };
+  else if (a.room === "idiomas") SPOTS["trabajando:" + a.id] = { x: 301, y: 50, room: "idiomas", via: [[332, 60]] };
   else {
     const sx = r.x + 75, sy = r.y + 50;
     SPOTS["trabajando:" + a.id] = { x: sx, y: sy, room: a.room, via: [[r.wing === "L" ? r.x + 112 : r.x + 38, sy]] };
@@ -564,12 +599,44 @@ function buildBackground() {
   for (const k of ["planillas", "talento", "legal", "marketing", "diseno", "analitica"]) officeDecor(g, k, ROOMS[k]);
 
   // Dirección General
-  rug(g, 204, 24, 104, 52, "#9e3a45", "#6d2430"); rug(g, 208, 28, 96, 44, "#b84d58", "#e8c25a");
+  rug(g, 190, 24, 66, 52, "#9e3a45", "#6d2430"); rug(g, 194, 28, 58, 44, "#b84d58", "#e8c25a");
   rect(g, 178, 10, 22, 34, OUT); rect(g, 179, 11, 20, 32, "#6b4530");
   for (let s = 0; s < 3; s++) for (let i = 0; i < 6; i++) rect(g, 180 + i * 3, 12 + s * 10, 2, 8, ["#e8c25a", "#3f5f9a", "#b23b3b", "#2f7a55"][(i + s) % 4]);
-  plant(g, 318, 10, true); plant(g, 320, 66);
-  chairBack(g, 256, 50, "#7a2b36"); rect(g, 247, 30, 18, 3, "#7a2b36");
+  plant(g, 242, 10, true); plant(g, 244, 64);
+  chairBack(g, 224, 50, "#7a2b36"); rect(g, 215, 30, 18, 3, "#7a2b36");
   rect(g, 216, 9, 14, 12, OUT); rect(g, 217, 10, 12, 10, "#f6ead2"); g.font = "bold 5px 'Trebuchet MS',sans-serif"; g.fillStyle = "#9b6436"; g.fillText("IC", 219, 17);
+
+  // Sala Idiomas y Coordinación (Itachi)
+  { const A = "#b5452f";
+    rug(g, 274, 26, 56, 48, "#f3dccb", A); rug(g, 277, 29, 50, 42, "#f6e6d8", "#e2b49e");
+    chairBack(g, 301, 50, A); rect(g, 292, 30, 18, 3, A);
+    // pizarrita bilingüe «ES ⇄ 中文»
+    rect(g, 280, 9, 42, 15, OUT); rect(g, 281, 10, 40, 13, "#fbfbff"); rect(g, 281, 22, 40, 1, "#c9c9d6");
+    rect(g, 300, 24, 2, 4, OUT); rect(g, 290, 28, 22, 1, "#7a5236");
+    g.textBaseline = "middle"; g.font = "bold 6px 'Trebuchet MS', Verdana, sans-serif";
+    g.fillStyle = A; g.fillText("ES", 283, 16.8);
+    g.fillStyle = "#3f5f9a"; g.fillText("⇄", 294.5, 16.6);
+    // «中文» dibujado en pixel-art (no depende de fuentes CJK instaladas)
+    const glyph = (gx, rows) => rows.forEach((row, yy) => [...row].forEach((ch, xx) => { if (ch === "#") rect(g, gx + xx, 13 + yy, 1, 1, "#2b2433"); }));
+    glyph(304, ["..#..", "#####", "#.#.#", "#####", "..#..", "..#.."]);
+    glyph(311, ["..#..", "#####", ".#.#.", "..#..", ".#.#.", "#...#"]);
+    // banderitas del Perú y de China
+    rect(g, 265, 10, 1, 22, "#7a5236"); rect(g, 271, 10, 1, 22, "#7a5236");
+    rect(g, 266, 11, 11, 7, OUT); rect(g, 267, 12, 3, 5, "#d91023"); rect(g, 270, 12, 3, 5, "#ffffff"); rect(g, 273, 12, 3, 5, "#d91023");
+    rect(g, 266, 21, 11, 7, OUT); rect(g, 267, 22, 9, 5, "#de2910");
+    rect(g, 268, 23, 2, 2, "#ffde00"); rect(g, 271, 22, 1, 1, "#ffde00"); rect(g, 272, 24, 1, 1, "#ffde00"); rect(g, 271, 26, 1, 1, "#ffde00");
+    // globo terráqueo
+    rect(g, 266, 36, 10, 10, OUT); rect(g, 267, 37, 8, 8, "#4f8fd6"); rect(g, 266, 38, 1, 6, OUT); rect(g, 275, 38, 1, 6, OUT);
+    rect(g, 268, 38, 3, 2, "#58b062"); rect(g, 269, 40, 2, 3, "#58b062"); rect(g, 272, 39, 2, 2, "#58b062"); rect(g, 273, 42, 2, 2, "#58b062");
+    rect(g, 268, 37, 2, 1, "#9fd0ff");
+    rect(g, 264, 39, 1, 6, "#d6a43a"); rect(g, 265, 45, 3, 1, "#d6a43a"); rect(g, 270, 46, 2, 5, "#7a5236"); rect(g, 266, 51, 10, 2, "#4a2f1f");
+    // estante de diccionarios
+    rect(g, 326, 10, 15, 38, OUT); rect(g, 327, 11, 13, 36, "#7a5236");
+    const dic = ["#b5452f", "#3f5f9a", "#d6a43a", "#2f7a55", "#5b3a7a", "#de2910"];
+    for (let sh = 0; sh < 3; sh++) { rect(g, 327, 22 + sh * 12, 13, 1, "#5b3a26");
+      for (let i = 0; i < 4; i++) { const c = dic[(i + sh * 2) % dic.length]; rect(g, 328 + i * 3, 12 + sh * 12, 2, 10, c); rect(g, 328 + i * 3, 15 + sh * 12, 2, 1, "#f1dfc0"); } }
+    plant(g, 266, 64);
+  }
 
   // Sala de Juntas
   rug(g, 196, 112, 120, 76, "#cdbfe0", "#a796c4");
@@ -578,7 +645,7 @@ function buildBackground() {
   for (let i = 0; i < 5; i++) rect(g, 256 + i * 6, 104 - (i * 2 + 2), 4, i * 2 + 2, ["#6fa8ff", "#5fcf8a", "#f2b880", "#e8869a", "#b896ee"][i]);
   for (const x of [232, 256, 280]) chairBack(g, x, 136, "#6b5a8e");
   for (const x of [232, 256, 280]) { rect(g, x - 7, 172, 14, 9, OUT); rect(g, x - 6, 173, 12, 7, "#6b5a8e"); }
-  chairBack(g, 204, 158, "#4e3f73");
+  chairBack(g, 204, 158, "#4e3f73"); chairBack(g, 308, 158, "#4e3f73");
   plant(g, 316, 98); plant(g, 176, 98);
 
   // Cat Lounge
@@ -649,11 +716,16 @@ function buildProps() {
     });
   }
   // Escritorio de Maki
-  desk(256, 50, 34, (g) => {
-    rect(g, 246, 57, 20, 5, "#e8c25a"); rect(g, 247, 58, 18, 3, "#f6dc8a");
-    g.font = "bold 3px 'Trebuchet MS',sans-serif"; g.fillStyle = "#5b3a26"; g.textBaseline = "middle"; g.fillText("MAKI", 251.5, 59.8);
-    rect(g, 276, 41, 8, 6, "#fff"); rect(g, 277, 40, 8, 6, "#f4f4fb");
-    rect(g, 282, 38, 1, 8, "#2f7a55"); rect(g, 280, 36, 5, 3, "#58b062");
+  desk(224, 50, 24, (g) => {
+    rect(g, 214, 57, 20, 5, "#e8c25a"); rect(g, 215, 58, 18, 3, "#f6dc8a");
+    g.font = "bold 3px 'Trebuchet MS',sans-serif"; g.fillStyle = "#5b3a26"; g.textBaseline = "middle"; g.fillText("MAKI", 219.5, 59.8);
+    rect(g, 241, 38, 1, 8, "#2f7a55"); rect(g, 239, 36, 5, 3, "#58b062");
+  });
+  // Escritorio de Itachi (Idiomas y Coordinación)
+  desk(301, 50, 22, (g) => {
+    rect(g, 316, 42, 6, 3, "#b5452f"); rect(g, 316, 39, 6, 3, "#3f5f9a"); rect(g, 317, 40, 4, 1, "#f1dfc0");
+    rect(g, 291, 57, 20, 5, "#b5452f"); rect(g, 292, 58, 18, 3, "#f0b3a3");
+    g.font = "bold 3px 'Trebuchet MS',sans-serif"; g.fillStyle = "#5b2418"; g.textBaseline = "middle"; g.fillText("ITACHI", 294, 59.8);
   });
   // Mesa de la Sala de Juntas
   PROPS.push({ key: 162, draw(g) {
@@ -794,8 +866,9 @@ function drawOverlay(g, t) {
       rect(g, Math.min(bx, x), by + 2, Math.abs(bx - x), 1, col);
     }
     // etiqueta de nombre o burbuja
-    if (c === speaker) bubble(g, x, y - 20, FRASES[c.id][Math.floor(t / 3 / Math.max(1, meeting.length)) % FRASES[c.id].length]);
-    else nameTag(g, x, pose === "sleep" ? y - 16 : y - 19, c.nombre, ESTADO_COLOR[c.state]);
+    const lift = c.breed === "mainecoon" ? 3 : 0;   // deja ver los penachos del Maine Coon
+    if (c === speaker) bubble(g, x, y - 20 - lift, FRASES[c.id][Math.floor(t / 3 / Math.max(1, meeting.length)) % FRASES[c.id].length]);
+    else nameTag(g, x, (pose === "sleep" ? y - 16 : y - 19) - lift, c.nombre, ESTADO_COLOR[c.state]);
     if (selected === c.id) { const pulse = 2 + Math.round((Math.sin(t * 6) + 1) * 1.5); g.strokeStyle = "#f2b880"; g.lineWidth = 0.7;
       g.strokeRect(x - 10 - pulse, y - 20 - pulse, 20 + pulse * 2, 22 + pulse * 2); }
     void P;
@@ -840,7 +913,7 @@ function drawAnimatedDecor(g, t) {
   // ventanas de Dirección (cielo según hora de Lima)
   const h = limaHour();
   const sky = h >= 19 || h < 6 ? "#2b3a6b" : h >= 17 ? "#f2a07a" : "#8fd3ff";
-  for (const wx of [238, 262, 286]) { rect(g, wx, 1, 18, 5, "#e8e2f2"); rect(g, wx + 1, 2, 16, 3, sky); }
+  for (const wx of [236]) { rect(g, wx, 1, 18, 5, "#e8e2f2"); rect(g, wx + 1, 2, 16, 3, sky); }
 }
 
 /* =========================================================
@@ -936,7 +1009,7 @@ function renderPanel(s) {
   document.getElementById("stats").innerHTML = ESTADOS.map((e) =>
     `<div class="stat" style="box-shadow:inset 0 -2px 0 ${ESTADO_COLOR[e]}"><b>${counts[e]}</b><small>${ESTADO_LABEL[e]}</small></div>`).join("");
   const activos = counts.trabajando + counts.reunion;
-  document.getElementById("resumenEquipo").textContent = `${activos}/7 en acción`;
+  document.getElementById("resumenEquipo").textContent = `${activos}/${AGENTS.length} en acción`;
 
   const ul = document.getElementById("equipo"); ul.innerHTML = "";
   for (const a of AGENTS) {
@@ -979,6 +1052,7 @@ const DEMO_TAREAS = {
   "especialista-legal-comercial": ["Cotización de servicios de consultoría", "Propuesta comercial", "Contrato sujeto a modalidad", "Política de teletrabajo", "Carta formal al cliente"],
   "especialista-marketing": ["Guion de Reel 9:16 de convocatoria", "Aviso de convocatoria de alto impacto", "Calendario de contenidos", "Copies para LinkedIn", "Estrategia de marca empleadora"],
   "especialista-diseno": ["Flyer de convocatoria", "Paleta de color de campaña", "Prompts de generación visual", "Presentación ejecutiva", "Comunicado gráfico interno"],
+  "coordinador-idiomas": ["Ronda de coordinación entre áreas", "Glosario bilingüe ES⇄中文", "Traducción de propuesta al chino", "Acta de coordinación: quién hace qué", "Revisión de traducción ES→EN"],
   "analista-datos": ["Limpieza de base de personal", "Dashboard de rotación y ausentismo", "Medidas DAX de costo de planilla", "Consulta Power Query de tareos", "Automatización Python de reportes"],
 };
 const DEMO_JUNTAS = ["Junta: campaña de reclutamiento", "Junta: cierre de planilla mensual", "Junta: propuesta para nuevo cliente", "Junta: tablero de indicadores"];
