@@ -63,7 +63,12 @@ RR. HH. insumos/referencia_izumi/CONTROL_ASISTENCIA_2026.xlsx (solo lectura):
 
 Uso (desde la raíz del repo):
   python3 clientes/corporacion-aji/trabajo/kira_tareo_diciembre.py \
-      [--modo v2|v1] [--corte 2026-12-07] [--anio 2026 --mes 12]
+      [--modo v2|v1] [--bilingue] [--corte 2026-12-07] [--anio 2026 --mes 12]
+
+MODO --bilingue (v3, 07/12/2026): mismos datos y cálculos que v2; solo cambian
+los rótulos (títulos, nombres de hoja, encabezados «ES\n中文», leyenda y notas
+fijas) y se agrega la hoja CODIGOS. Diccionario único: bloque ROTULOS_ZH /
+CODIGOS_ZH. Salidas con sufijo _v3. Sin --bilingue la salida es idéntica a v2.
 """
 
 import argparse
@@ -1152,6 +1157,39 @@ def titulo(ws, t1, t2=None):
         ws["A2"].font = Font(bold=True, color=VERDE, size=10)
 
 
+def hoja_codigos(wb):
+    """Hoja CODIGOS: leyenda bilingüe de códigos del día y convenciones (solo --bilingue)."""
+    ws = wb.create_sheet(HOJA("CODIGOS"))
+    titulo(ws, "LEYENDA DE CODIGOS DEL DIA  |  当日代码说明",
+           "Los codigos se conservan tal cual en las celdas; aqui esta su significado.  |  "
+           "单元格中保留原代码，此处为其含义。")
+    filas = [[cod, es, zl, None] for cod, (es, zc, zl) in CODIGOS_ZH.items()]
+    filas += [[cod, es, zh, "Convencion de la cuadricula / 表格标记"] for cod, es, zh in CONVENCIONES_ZH]
+    notas_cod = {
+        "ASIST": "TARD. aparte; DIAS ASISTIDOS = ASIST + TARD. + INC / 出勤天数 = 按时出勤 + 迟到 + 打卡不完整",
+        "TARD.": "Se mantiene TARD. aunque la tardanza este justificada / 迟到即使获批仍记为 TARD.",
+        "FALTA": "En el reporte para jefes se ve como F / 主管报告中显示为 F",
+        "DSO": "Dia de descanso segun el horario (H1/H2: domingo) / 按排班的休息日（H1/H2：周日）",
+        "DSC": "Fecha de descanso por un feriado canjeado / 节假日调换后的休息日期",
+        "DC": "Compensa un feriado trabajado (distinto de DSC) / 补偿节假日上班（不同于 DSC）",
+        "REV": "Dia normal por canje de feriado sin marcas: revisar / 因节假日调换而上班的日子无打卡，需核查",
+        "PEND": "No es falta / 非缺勤",
+        "SING": "Fecha anterior al ingreso del periodo / 早于该任职期的入职日期",
+    }
+    for f in filas:
+        f[3] = f[3] or notas_cod.get(f[0])
+    tabla(ws, 4, [B("CODIGO"), B("SIGNIFICADO"), B("SIGNIFICADO EN CHINO"), B("NOTA")], filas,
+          [16, 52, 40, 70])
+    for i, f in enumerate(filas, 5):
+        c = ws.cell(i, 1)
+        c.font = font(True)
+        if f[0] in CODIGO_FILL:
+            c.fill = F[CODIGO_FILL[f[0]]]
+        elif f[0] == "TARD.":
+            c.fill = F["tard"]
+    return ws
+
+
 # ---------------------------------------------------------------------------
 # Principal
 # ---------------------------------------------------------------------------
@@ -1978,6 +2016,9 @@ def main():
         ws.cell(i, 1, s).alignment = Alignment(wrap_text=True, vertical="top")
     ws.column_dimensions["A"].width = 150
 
+    if BILINGUE:
+        hoja_codigos(wb)
+        ajustar_bilingue(wb)
     os.makedirs(args.salida_dir, exist_ok=True)
     wb.save(ruta_tareo)
 
@@ -1989,19 +2030,31 @@ def main():
     leyenda_j = ("Amarillo = tardanza, rojo = falta, naranja = marca incompleta (INC), gris = sin ingreso / "
                  "no controla / descanso, 'curso' = jornada de hoy en curso, en blanco = dias que aun no "
                  "ocurren o PEND (sin marca todavia hoy), * = tiene nota (ver abajo)")
+    leyenda_j_zh = ("黄色 = 迟到（未获批），红色 = 旷工（F），橙色 = 打卡不完整（INC），灰色 = 尚未入职／免考勤／休息日，"
+                    "'curso' = 当日上班中，空白 = 尚未到来的日期或 PEND（今日尚无打卡），* = 有备注（见下方）。"
+                    "Tard. 和 Min. tard. 仅统计未获批的迟到；Just. = 获批迟到次数。代码说明见“CODIGOS 代码说明”工作表。")
+    sub_zh = {"PLANILLA": "在册员工", "RXH": "劳务费（RXH）人员", "PERSONAL": "全体人员"}
     for hoja, cond in (("PLANILLA", "PLANILLA"), ("RXH", "RXH"), ("PERSONAL", None)):
-        ws = wbj.create_sheet(hoja)
+        ws = wbj.create_sheet(HOJA(hoja))
         sub = {"PLANILLA": "PERSONAL EN PLANILLA", "RXH": "PERSONAL POR RECIBO POR HONORARIOS",
                "PERSONAL": "TODO EL PERSONAL"}[hoja]
         ncol = 2 + len(dias_mes) + 9
-        ws.cell(1, 1, f"REPORTE DE ASISTENCIA - {mes_txt} {anio} - {sub}").font = Font(bold=True, color=AZUL, size=12)
+        ws.cell(1, 1, BT(f"REPORTE DE ASISTENCIA - {mes_txt} {anio} - {sub}",
+                         f"{anio}年{MESES_ZH[mes - 1]}考勤报告 - {sub_zh[hoja]}")).font = Font(bold=True, color=AZUL, size=12)
         ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=ncol)
         ws.cell(2, 1, f"Datos hasta: {corte:%d/%m/%Y}   |   CARGA PARCIAL (hasta {corte:%d/%m}) (PRELIMINAR)"
                       f"   |   Generado: {proceso:%d/%m/%Y %H:%M} (Kira)   |   {leyenda_j}").font = font(sz=8)
         ws.merge_cells(start_row=2, start_column=1, end_row=2, end_column=ncol)
+        if BILINGUE:
+            ws.cell(3, 1, f"数据截至：{corte:%d/%m/%Y}   |   部分导入（截至 {corte:%d/%m}）（初步）   |   "
+                          f"生成：{proceso:%d/%m/%Y %H:%M}（Kira）   |   {leyenda_j_zh}").font = font(sz=8)
+            ws.merge_cells(start_row=3, start_column=1, end_row=3, end_column=ncol)
         cab = ["ID", "APELLIDOS Y NOMBRES"] + [f"{d.day}\n{DIAS_CORTO[d.weekday()]}" for d in dias_mes] + \
               ["Asist.", "Faltas\n1-15", "Faltas\n16-fin", "Faltas\nMES", "Tard.", "Min. tard.\n1-15",
                "Min. tard.\n16-fin", "Min. tard.\nMES", "Just."]
+        if BILINGUE:
+            cab = [B(h) for h in cab[:2]] + [f"{h}\n{DIAS_CORTO_ZH[d.weekday()]}" for h, d in zip(cab[2:], dias_mes)] + \
+                  [B(h) for h in cab[2 + len(dias_mes):]]
         for j, h in enumerate(cab, 1):
             celda(ws, 4, j, h, "azul", font(True, "FFFFFF", 7))
         notas = []
@@ -2047,7 +2100,7 @@ def main():
             ws.row_dimensions[fila].height = 21
             fila += 1
         fila += 1
-        ws.cell(fila, 1, "NOTAS DEL MES").font = font(True, sz=9)
+        ws.cell(fila, 1, B("NOTAS DEL MES", " ")).font = font(True, sz=9)
         for t_ in notas:
             fila += 1
             ws.cell(fila, 1, t_).font = font(sz=8)
@@ -2061,6 +2114,15 @@ def main():
         ws.page_setup.orientation = "landscape"
         ws.page_setup.fitToWidth = 1
         ws.print_options.horizontalCentered = True
+        if BILINGUE:
+            for j in range(3 + len(dias_mes), ncol + 1):   # totales: que el chino no se corte
+                ws.column_dimensions[L(j)].width = 7.5
+            ws.row_dimensions[2].height = 24
+            ws.row_dimensions[3].height = 24
+            ws.cell(2, 1).alignment = ws.cell(3, 1).alignment = Alignment(wrap_text=True, vertical="top")
+    if BILINGUE:
+        hoja_codigos(wbj)
+        ajustar_bilingue(wbj)
     wbj.save(ruta_jefes)
 
     # ---- Control de calidad en consola (sin nombres)
@@ -2083,6 +2145,8 @@ def main():
         if f[-1] != "OK":
             print("  ", f[0], "->", f[-1])
     print(f"Alertas: {len(alertas)}")
+    if BILINGUE:
+        print("Rotulos sin traduccion:", sorted(SIN_TRADUCCION) or "ninguno")
     print("Salidas:", ruta_tareo, ruta_jefes, sep="\n  ")
 
 
