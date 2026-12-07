@@ -1,6 +1,6 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-07T10:49:07-05:00",
+  "actualizado": "2026-12-07T10:56:25-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
@@ -14,10 +14,10 @@
     {
       "id": "especialista-planillas",
       "nombre": "Kira",
-      "estado": "trabajando",
-      "tarea": "Procesando tareo con el .dat y el reporte del biométrico",
+      "estado": "descansando",
+      "tarea": "Sin tarea asignada",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T10:43:38-05:00"
+      "desde": "2026-12-07T10:56:24-05:00"
     },
     {
       "id": "especialista-talento",
@@ -54,13 +54,25 @@
     {
       "id": "analista-datos",
       "nombre": "Kuro",
-      "estado": "cafeteria",
-      "tarea": "Comparador listo; espera el tareo de Kira",
+      "estado": "descansando",
+      "tarea": "Siesta",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T10:49:07-05:00"
+      "desde": "2026-12-07T10:56:25-05:00"
     }
   ],
   "historial": [
+    {
+      "fecha": "2026-12-07T10:56:25-05:00",
+      "agente": "analista-datos",
+      "cliente": "corporacion-aji",
+      "entrega": "Cuadre del tareo de Kira vs sistema de Izumi"
+    },
+    {
+      "fecha": "2026-12-07T10:56:24-05:00",
+      "agente": "especialista-planillas",
+      "cliente": "corporacion-aji",
+      "entrega": "Tareo diciembre (01-07) y reporte para jefes, con cuadre al biométrico"
+    },
     {
       "fecha": "2026-12-07T10:49:07-05:00",
       "agente": "analista-datos",
