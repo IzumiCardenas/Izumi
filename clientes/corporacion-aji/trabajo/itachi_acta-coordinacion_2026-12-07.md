@@ -3,7 +3,7 @@
 **Convoca:** Itachi (Maine Coon, Sala Idiomas y Coordinación) por encargo de Maki / Izumi Cárdenas
 **Cliente:** corporacion-aji · **Fecha:** 2026-12-07 · **Versión:** v1
 **Áreas consultadas:** Legal y Atención al Cliente (Hisaki), Talento y Cultura (Teru), Marketing (Neko), Diseño (Shiro), Analítica y BI (Kuro), Planillas (Kira)
-**Glosario asociado:** `trabajo/glosario_es-zh_corporacion-aji.md` (100 términos)
+**Glosario asociado:** `trabajo/glosario_es-zh_corporacion-aji.md` (120 términos; bloque H agregado para el reporte legal de jornada)
 
 ---
 
@@ -11,7 +11,7 @@
 1. Izumi necesita los reportes de AJI en otros idiomas, **prioritariamente en chino**, porque los dueños/gerencia son de origen chino. Esta acta fija **qué se traduce, para quién, con qué términos y en qué orden**, antes de traducir.
 2. **Supuesto de idioma:** chino mandarín **simplificado (zh-CN)** `[VALIDAR con Izumi si los dueños leen chino tradicional (zh-TW, Taiwán/Hong Kong)]`. **Inglés solo a pedido** (no se produce por defecto).
 3. **Regla de validez:** en todas las traducciones va la nota «La versión en español es la única válida para efectos legales en el Perú; esta traducción es referencial» (en chino y en español). Ningún documento en chino se firma ni sustituye al original.
-4. **Traducido hoy (FASE 2):** carta de inicio, índice de Talento y Cultura, conceptos de convocatoria (copys públicos en español + traducción al lado), propuesta de analítica y políticas internas. **Reservado:** reporte legal de jornada de Hisaki (en redacción, no se traduce aún).
+4. **Actualización (misma fecha):** Hisaki cerró el **reporte legal de jornada v1**. Por instrucción de Maki pasa a **prioridad alta, inmediatamente después de la carta de inicio**, porque los dueños de AJI deben leerlo. Se hizo su ronda de coordinación (sección 2.1-bis) y sus 25 términos se incorporaron al glosario (bloque H). Orden de traducción vigente: carta → reporte legal de jornada → índice de Talento → conceptos de convocatoria → propuesta de analítica → políticas internas (estado real en la sección 5).
 5. **Lo que cada área debe hacer ahora** está en la tabla «Quién hace qué» (sección 4). Lo más urgente: Izumi confirma variante de chino y si la gerencia necesita también los Excel de tareo en chino; Kira y Kuro confirman el significado de los códigos de asistencia para rotular los Excel en bilingüe.
 
 ---
@@ -39,15 +39,30 @@
 
 | Campo | Detalle |
 |---|---|
-| Documentos | (1) `2026-12-07_corporacion-aji_carta-inicio-servicio_v1.md` · (2) `2026-12-07_corporacion-aji_politicas-internas_v1.md` · (3) `2026-12-07_corporacion-aji_contratos-modelo_v1.md` · (4) **reporte-legal-jornada** (en redacción) |
+| Documentos | (1) `2026-12-07_corporacion-aji_carta-inicio-servicio_v1.md` · (2) `2026-12-07_corporacion-aji_politicas-internas_v1.md` · (3) `2026-12-07_corporacion-aji_contratos-modelo_v1.md` · (4) `2026-12-07_corporacion-aji_reporte-legal-jornada_v1.md` (cerrado el 07/12; ver 2.1-bis) |
 | Lector en chino | Gerente General y dueños de AJI: deben entender obligaciones, riesgos y lo que se les pide enviar. |
 | Se traduce | Carta completa (incluida la lista de información a enviar); políticas completas como **versión de cortesía** (la propia política 1.9 lo prevé); de contratos, solo **resumen ejecutivo, cuadro guía y riesgos** (propuesta, ver dudas). |
 | No se traduce | Texto contractual cláusula por cláusula (los contratos se firman en español con cada trabajador); números de normas; firmas; montos. |
 | Términos fijados | Contrato a plazo indeterminado / sujeto a modalidad / tiempo parcial (35–38), causa objetiva (37), periodo de prueba (39), falta grave (40), descargos (44), hostigamiento sexual (57), datos sensibles (60), SST/IPERC/EPP (65–68), arqueo, faltante, merma (78–79), abogado colegiado (52). |
 | Dudas | `[CONSULTAR LEGAL]` ¿Los contratos modelo se traducen completos o basta resumen + cuadro guía? (recomiendo resumen: menor riesgo de que se use la traducción como contrato). `[CONSULTAR LEGAL]` ¿La carta lleva firma de Izumi también en la versión china o solo en la española? (recomiendo solo en la española; la china va como anexo «traducción de cortesía»). `[CONSULTAR LEGAL]` Política 2.7 (transferencia a casa matriz): ¿quiere resaltarla en la versión china con una nota, dado que es probable que la gerencia comparta datos con China? |
-| Turno reservado | **Reporte legal de jornada** (en redacción). **No se traduce hasta que Hisaki lo cierre como v1.** Turno de traducción reservado: inmediatamente después de recibirlo (prioridad 1 de la siguiente tanda, por ser el tema más sensible: jornada que supera 48 h y personal RXH con horario). |
+| Turno reservado | **Reporte legal de jornada**: el turno reservado se activó el mismo 07/12 al cerrarse la v1 → prioridad alta, justo después de la carta. |
 | Términos ya fijados para el reporte de jornada | Jornada máxima = 最长工作时间（每日8小时/每周48小时）· Sobretiempo / horas extras = 加班（sobretiempo）· Desnaturalización = 合同性质被重新认定（desnaturalización）· Primacía de la realidad = 事实优先原则 · Registro de control de asistencia = 法定考勤登记 · Refrigerio = 用餐休息时间（refrigerio）· Descanso semanal = 每周法定休息日 · además: recibo por honorarios (RXH) = 劳务费电子收据（RXH）, locación de servicios = 民事服务合同, subordinación = 从属关系（受指挥管理）. |
 | Pedido a Hisaki para ese reporte | Entregarlo con resumen ejecutivo en frases cortas, sin nombres de trabajadores (solo IDs o conteos), con las normas citadas en formato uniforme («D.S. 007-2002-TR, art. 10») y marcando qué conclusiones son firmes y cuáles `[REVISIÓN LEGAL]`. |
+
+### 2.1-bis Ronda de coordinación — Reporte legal de jornada (Hisaki), v1 cerrada el 2026-12-07
+
+| Campo | Detalle |
+|---|---|
+| Documento | `entregables/2026-12-07_corporacion-aji_reporte-legal-jornada_v1.md` (9 secciones, 15 tablas, glosario propio de 25 términos) |
+| Propósito | Explicar a los dueños el **riesgo ALTO** por jornada de ~58 h semanales, sobretiempo no pagado y 15 personas RXH con indicios de subordinación; proponer 4 opciones y un cronograma. |
+| Lector en chino | **Dueños y gerencia general de AJI** (decisores). Es el documento más sensible del paquete: decide costos y regularización del personal. |
+| Se traduce | **Todo**: definiciones, marco normativo, diagnóstico, cálculos ilustrativos, riesgos, opciones, matriz, preguntas y el glosario de Hisaki (se agrega columna 中文). |
+| No se traduce | Números y artículos de normas (se agrega nombre en chino entre paréntesis la 1.ª vez), montos `S/`, horas y porcentajes, códigos R1–R10, ruta del archivo de contratos, `[VALIDAR]` / `[REVISIÓN LEGAL]` (con su traducción al lado). |
+| Términos fijados | Los 25 del glosario de Hisaki: 17 ya existían (n.º 1, 6, 8, 9, 16, 25–29, 31–33, 45–49) y 8 nuevos + 12 complementarios se agregaron como n.º 101–120 (jornada de trabajo, sobretasa, valor hora, jornada atípica, compensación con descanso, contrato de trabajo, beneficios sociales, contingencia, prescripción, descanso sustitutorio, sobretiempo impuesto, autorización tácita, trabajo nocturno, personal de dirección, indemnización por despido arbitrario, subsanar, turnos escalonados, caso fortuito, relación laboral encubierta). |
+| Tono acordado | Directo y sin alarmismo, frases cortas (el original ya está escrito para traducir). Se conserva la **advertencia ética** (no borrar marcas ni sacar a los RXH del biométrico) sin suavizarla. |
+| Control de cifras (segunda pasada de Itachi) | Recalculé las cifras del punto 4.3: valor hora 1 130 ÷ 30 ÷ 8 = 4.708 → S/ 4.71 ✔; 25 % → 5.885 → S/ 5.89 ✔; 35 % → 6.356 → S/ 6.36 ✔; semana A 7,5 × 5.885 = S/ 44.14 ✔; mes A S/ 191.28 ✔; año A S/ 2 295.31 ✔; semana B S/ 36.78 ✔; mes B S/ 159.40 ✔; año B S/ 1 912.76 ✔; 27 × 2 295.31 ≈ S/ 61 973 → «unos S/ 62 000» ✔; tramo 35 %: con valores redondeados 2 × 5.89 + 6.36 = S/ 18.14 ✔ (sin redondear daría 18.13; diferencia de redondeo, sin efecto). |
+| Dudas | `[CONSULTAR LEGAL]` (a) El resumen dice «09:30 a 19:30 de lunes a sábado… unas **58 h** semanales»; 6 días × 10 h serían **60 h** (horario del biométrico), mientras que 58,5 h corresponde a la ficha (sábado hasta 18:00). Se tradujo literal; sugiero precisar «58,5 h según la ficha (60 h según el biométrico)». (b) ¿Se mantiene la RMV de **S/ 1 130** como ejemplo o se actualiza antes del envío? (se tradujo igual, con su `[VALIDAR]`). (c) ¿Ley **32353** (nueva ley MYPE) debe citarse con nombre oficial completo? Se tradujo como «新MYPE法» con el número. (d) El documento se enviará a los dueños **antes** de la revisión del abogado colegiado: ¿quiere Hisaki una nota de portada en chino que lo destaque? (se mantuvo el aviso original, traducido). (e) Sección 4.1 menciona «una excepción de horario reducido» sin identificar: correcto para privacidad; se tradujo igual. |
+| Datos personales | El reporte no contiene nombres, DNI ni sueldos reales (solo conteos e IDs genéricos). Verificado antes de traducir. |
 
 ### 2.2 Talento y Cultura — Teru (Calicó)
 
@@ -140,9 +155,10 @@
 |---|---|---|---|---|
 | Izumi | Confirmar variante de chino (simplificado / tradicional) y si se necesita inglés | Respuesta de la gerencia de AJI (pregunta 7 del cuestionario / punto 17 de la carta) | Gerencia AJI | ES |
 | Izumi | Decidir si los Excel de tareo/asistencia se entregan con rótulos bilingües | Preferencia de la gerencia y de los jefes | Gerencia AJI | ES |
-| Legal (Hisaki) | Terminar reporte legal de jornada v1 y avisar a Maki | Notas de Kira (jornada > 48 h, RXH con horario) | Kira | ES → luego zh-CN (Itachi) |
+| Legal (Hisaki) | Responder dudas (a)–(e) del reporte legal de jornada (2.1-bis); emitir v2 si cambia el dato de 58 h | Esta acta | Itachi | ES |
 | Legal (Hisaki) | Responder dudas: alcance de traducción de contratos, firma de la carta, nota sobre transferencia de datos | Esta acta | Itachi | ES |
-| Itachi | Traducir reporte legal de jornada (turno reservado) | Reporte v1 cerrado | Hisaki | zh-CN |
+| Itachi | Traducir reporte legal de jornada v1 (prioridad alta) — ver estado en sección 5 | Reporte v1 cerrado | Hisaki | zh-CN |
+| Planillas (Kira) | Calcular la contingencia real (archivo interno) que pide el reporte de jornada; Itachi traduce solo el resumen si la gerencia lo pide | Sueldos reales, régimen | Gerencia AJI vía Izumi | ES → zh-CN (resumen) |
 | Itachi | Traducir resumen + cuadro guía + riesgos de contratos modelo | Confirmación de alcance | Hisaki | zh-CN |
 | Talento (Teru) | Confirmar nombres de puesto en chino y si la gerencia puede responder el cuestionario en chino | Glosario n.º 76–77 | Itachi | ES |
 | Itachi | Traducir cultura organizacional y perfiles de puesto | Confirmación de Teru | Teru | zh-CN |

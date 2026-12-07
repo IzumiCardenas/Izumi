@@ -4,7 +4,7 @@
 **Uso:** obligatorio para toda traducción al chino de documentos de Corporación AJI (todas las áreas). Glosario **exclusivo de este cliente**; no se reutiliza en otros clientes.
 
 ## Resumen ejecutivo
-1. 96 términos fijados en 7 bloques: laboral/planillas, legal/contratos, políticas y SST, comercial/almacén, talento, marketing/diseño y datos/BI.
+1. 120 términos fijados en 8 bloques: laboral/planillas, legal/contratos, políticas y SST, comercial/almacén, talento, marketing/diseño, datos/BI y reporte legal de jornada.
 2. Variante: **chino mandarín simplificado (zh-CN)** `[VALIDAR 待确认 con Izumi si la gerencia lee chino tradicional; en ese caso se convierte el glosario completo a zh-TW]`.
 3. Regla general: en la **primera aparición** de cada término peruano se escribe `中文（Español）`; en adelante solo el chino. Siglas oficiales (RMV, UIT, CTS, SUNAFIL, PLAME…) se conservan en mayúsculas latinas.
 4. Términos marcados **(provisional)** deben confirmarse con el área dueña (ver acta de coordinación, columna «[CONSULTAR]»).
@@ -160,9 +160,36 @@
 | 99 | Quiebre de stock / rotación de inventario / punto de reorden | 断货 / 库存周转 / 再订货点 | duànhuò / kùcún zhōuzhuǎn / zàidìnghuòdiǎn | — |
 | 100 | Embudo de reclutamiento / tiempo de cobertura | 招聘漏斗 / 岗位填补周期 | zhāopìn lòudǒu / gǎngwèi tiánbǔ zhōuqī | — |
 
+## H. Reporte legal de jornada (Hisaki) — incorporado el 2026-12-07 a partir del glosario de 25 términos del reporte
+
+> Los términos 1–25 del glosario de Hisaki que ya existían arriba se mantienen con el mismo número: jornada máxima (26), sobretiempo (25), refrigerio (27), descanso semanal (28), feriado (29), registro de control de asistencia (31), planilla (1), RXH (6), locación de servicios (45), subordinación (48), desnaturalización (46), primacía de la realidad (47), EsSalud (16), SUNAFIL (49), UIT (9), RMV (8), régimen MYPE / REMYPE (32–33). Los nuevos van a continuación.
+
+| N.º | Español | 中文 | Pinyin | Nota |
+|---|---|---|---|---|
+| 101 | Jornada de trabajo | 工作时间（jornada） | gōngzuò shíjiān | Tiempo a disposición del empleador |
+| 102 | Horario de trabajo | 上下班时间 | shàngxiàbān shíjiān | Hora de entrada y de salida; distinto de «jornada» |
+| 103 | Sobretasa | 加班费加成比例 | jiābānfèi jiāchéng bǐlì | 25 %, 35 % o 100 % sobre el valor hora |
+| 104 | Valor hora (ordinaria) | 正常小时工资 | zhèngcháng xiǎoshí gōngzī | Sueldo mensual ÷ 30 ÷ 8 |
+| 105 | Jornada atípica o acumulativa / jornada redistribuida | 非标准（累计）工时制 / 重新分配工时 | fēi biāozhǔn (lěijì) gōngshízhì / chóngxīn fēnpèi gōngshí | Promedio ≤ 48 h semanales |
+| 106 | Compensación con descanso | 以调休补偿加班 | yǐ tiáoxiū bǔcháng jiābān | Requiere acuerdo escrito |
+| 107 | Descanso sustitutorio | 补休日 | bǔxiūrì | Por trabajo en feriado o día de descanso |
+| 108 | Sobretiempo impuesto / voluntariedad | 强制加班 / 自愿原则 | qiángzhì jiābān / zìyuàn yuánzé | Indemnización del 100 % (TUO de Jornada, art. 9) |
+| 109 | Autorización tácita (del sobretiempo) | 默示批准 | mòshì pīzhǔn | Se paga aunque no haya autorización escrita |
+| 110 | Trabajo nocturno | 夜班工作 | yèbān gōngzuò | 22:00–06:00 |
+| 111 | Personal de dirección / no sujeto a fiscalización inmediata | 管理层人员 / 不受直接监督的人员 | guǎnlǐcéng rényuán / bú shòu zhíjiē jiāndū de rényuán | Excluidos de la jornada máxima |
+| 112 | Contrato de trabajo | 劳动合同 | láodòng hétong | Prestación personal + remuneración + subordinación |
+| 113 | Beneficios sociales | 法定劳动福利 | fǎdìng láodòng fúlì | Gratificaciones, CTS, vacaciones, asignación familiar… |
+| 114 | Contingencia / pasivo laboral | 潜在劳动债务（或有负债） | qiánzài láodòng zhàiwù (huòyǒu fùzhài) | — |
+| 115 | Prescripción | 诉讼时效 | sùsòng shíxiào | 4 años desde el cese (Ley 27321) |
+| 116 | Indemnización por despido arbitrario | 无理解雇赔偿金 | wúlǐ jiěgù péichángjīn | — |
+| 117 | Subsanar (ante SUNAFIL) / infracción leve, grave, muy grave | 纠正整改 / 轻微、严重、非常严重违法行为 | jiūzhèng zhěnggǎi / qīngwēi, yánzhòng, fēicháng yánzhòng wéifǎ xíngwéi | Descuentos en multas si se subsana |
+| 118 | Turnos escalonados | 错峰轮班 | cuòfēng lúnbān | Opción 1-b del reporte |
+| 119 | Caso fortuito o fuerza mayor | 意外事件或不可抗力 | yìwài shìjiàn huò bùkěkànglì | — |
+| 120 | Relación laboral encubierta | 被掩盖的劳动关系 | bèi yǎngài de láodòng guānxì | Sinónimo práctico de RXH desnaturalizado |
+
 ---
 
 ### Control
-- Total de términos: **100** (A: 34 · B: 22 · C: 17 · D: 11 · E: 5 · F: 7 · G: 4).
+- Total de términos: **120** (A: 34 · B: 22 · C: 17 · D: 11 · E: 5 · F: 7 · G: 4 · H: 20). El bloque H se agregó tras la ronda de coordinación con Hisaki sobre el reporte legal de jornada.
 - Términos reservados para el **reporte legal de jornada** (Hisaki): n.º 25, 26, 27, 28, 31, 46, 47 (y 6, 45, 48 por el tema RXH/subordinación).
 - Pendientes de confirmar con áreas: n.º 1 y 18 (Kira: ¿la gerencia ya usa palabras propias en chino para «planilla» y «tareo»?), n.º 77 (Teru), n.º 91 (Neko).
