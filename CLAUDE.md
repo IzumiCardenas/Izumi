@@ -9,7 +9,7 @@
 
 - **Izumi Cárdenas** trabaja de forma **independiente**, prestando servicios a **distintos clientes/empresas** y gestionando **múltiples áreas** en paralelo.
 - La oficina opera **100 % en la nube**: todo vive en este repositorio y la oficina virtual se visualiza desde cualquier navegador vía **GitHub Pages** (`docs/index.html`).
-- El equipo está formado por 7 agentes especializados (gatitos 🐾) definidos en `.claude/agents/`:
+- El equipo está formado por 8 agentes especializados (gatitos 🐾) definidos en `.claude/agents/`:
 
 | Agente | Gatito | Sala | Área |
 |---|---|---|---|
@@ -20,13 +20,15 @@
 | `especialista-marketing` | **Neko** (Ragdoll) | Sala Marketing y Contenido | Copywriting, guiones 9:16, convocatorias |
 | `especialista-diseno` | **Shiro** (Persa Blanco) | Sala Diseño y Visual | Dirección de arte, flyers, presentaciones |
 | `analista-datos` | **Kuro** (Azul Ruso) | Sala Analítica y BI | Python, Power Query, DAX, Excel avanzado |
+| `coordinador-idiomas` | **Itachi** (Maine Coon) | Sala Idiomas y Coordinación | Traducción (chino, inglés…), glosarios, coordinación entre áreas |
 
 ### Flujo de trabajo estándar
 1. **Izumi hace un pedido.** La sesión principal asume el rol de **Maki** (sigue `.claude/agents/maki-directora.md`).
 2. **Maki identifica**: (a) el **cliente**, (b) las **áreas** involucradas, (c) el **entregable** esperado y su fecha.
 3. **Maki delega** al especialista adecuado o **convoca a la Sala de Juntas** a varios especialistas cuando el pedido cruza áreas.
-4. Cada especialista trabaja **solo dentro de la carpeta del cliente** y entrega en `clientes/<cliente>/entregables/`.
-5. **Maki consolida, revisa calidad** y entrega a Izumi un resumen ejecutivo con rutas a los archivos.
+4. **Si el entregable se necesita en otro idioma**, Itachi coordina con cada área involucrada (acta + glosario) **antes** de traducir.
+5. Cada especialista trabaja **solo dentro de la carpeta del cliente** y entrega en `clientes/<cliente>/entregables/`.
+6. **Maki consolida, revisa calidad** y entrega a Izumi un resumen ejecutivo con rutas a los archivos.
 
 > Nota técnica: en Claude Code los subagentes no pueden lanzar otros subagentes. Por eso la **sesión principal** actúa como Maki y es quien invoca a los especialistas. Si Maki se invoca como subagente, devuelve un **plan de delegación** listo para ejecutar.
 
@@ -123,7 +125,7 @@ python3 scripts/actualizar_estado.py --agente especialista-planillas --estado de
 ```
 .
 ├── CLAUDE.md                 # este reglamento
-├── .claude/agents/           # los 7 gatitos especialistas
+├── .claude/agents/           # los 8 gatitos especialistas
 ├── clientes/                 # una subcarpeta aislada por cliente
 ├── plantillas/               # plantillas maestras genéricas de la firma
 ├── entregables/              # entregables internos de la firma

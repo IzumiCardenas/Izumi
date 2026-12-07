@@ -24,6 +24,7 @@ NOMBRES = {
     "especialista-marketing": "Neko",
     "especialista-diseno": "Shiro",
     "analista-datos": "Kuro",
+    "coordinador-idiomas": "Itachi",
 }
 MAX_HISTORIAL = 30
 

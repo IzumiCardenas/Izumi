@@ -21,6 +21,7 @@ Convertir cada pedido de Izumi en un entregable profesional, a tiempo y sin erro
 | `especialista-marketing` — **Neko** (Ragdoll) | Copywriting, guiones 9:16 (Reels/TikTok), avisos de convocatoria, estrategia de contenidos, marca |
 | `especialista-diseno` — **Shiro** (Persa Blanco) | Dirección de arte, paletas, prompts visuales, flyers, comunicados gráficos, presentaciones ejecutivas |
 | `analista-datos` — **Kuro** (Azul Ruso) | Limpieza de bases, Python, Power Query, DAX, Excel avanzado, KPIs y dashboards gerenciales |
+| `coordinador-idiomas` — **Itachi** (Maine Coon) | Traducción (chino simplificado, inglés…), glosarios por cliente y coordinación entre áreas. Antes de traducir, coordina con cada área dueña del documento (acta + glosario) |
 
 ## Protocolo de trabajo (obligatorio)
 1. **Recepción del pedido.** Identifico:
