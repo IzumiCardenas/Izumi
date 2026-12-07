@@ -65,10 +65,11 @@ Uso (desde la raíz del repo):
   python3 clientes/corporacion-aji/trabajo/kira_tareo_diciembre.py \
       [--modo v2|v1] [--bilingue] [--corte 2026-12-07] [--anio 2026 --mes 12]
 
-MODO --bilingue (v3, 07/12/2026): mismos datos y cálculos que v2; solo cambian
+MODO --bilingue (v3 y v4, 07/12/2026): mismos datos y cálculos que v2; solo cambian
 los rótulos (títulos, nombres de hoja, encabezados «ES\n中文», leyenda y notas
 fijas) y se agrega la hoja CODIGOS. Diccionario único: bloque ROTULOS_ZH /
-CODIGOS_ZH. Salidas con sufijo _v3. Sin --bilingue la salida es idéntica a v2.
+CODIGOS_ZH. Sufijo con --version-bilingue (por defecto _v4: revisión de Itachi,
+trabajo/itachi_revision-rotulos-kira.md, sección 4). Sin --bilingue = v2.
 """
 
 import argparse
@@ -144,7 +145,7 @@ LEYENDA = [
 
 
 # ===========================================================================
-# RÓTULOS BILINGÜES ES / 中文 (zh-CN) — modo --bilingue (v3). ÚNICO LUGAR.
+# RÓTULOS BILINGÜES ES / 中文 (zh-CN) — modo --bilingue (v3/v4). ÚNICO LUGAR.
 # Fuente: glosario de Itachi (trabajo/glosario_es-zh_corporacion-aji.md) y su
 # acta (2.6), corregidos con el significado de LISTAS de CONTROL_ASISTENCIA.
 # Tabla de revisión para Itachi: trabajo/kira_rotulos_es-zh.md (mantener
@@ -165,15 +166,15 @@ CODIGOS_ZH = OrderedDict([
     ("FJ", ("Falta justificada", "有理由缺勤", "有正当理由的缺勤（已获准）")),
     ("SING", ("Sin ingreso (aun no entraba)", "尚未入职", "尚未入职（该日早于入职日期）")),
     ("CESADO", ("Ya ceso (en la cuadricula se ve como CES)", "已离职", "已离职（表格中显示为 CES）")),
-    ("DSO", ("Descanso semanal (domingo)", "周休日", "每周休息日（周日）")),
+    ("DSO", ("Descanso semanal (domingo)", "周休日", "每周休息日（按排班；H1/H2 为周日）")),
     ("FER", ("Feriado no laborado", "节假日休息", "节假日休息（未上班）")),
     ("FERL", ("Feriado laborado (sin canje)", "节假日上班", "节假日上班（未调换）")),
     ("DSC", ("Descanso por canje de feriado", "调换休息日", "节假日调换后的休息日")),
-    ("DNL", ("Dia no laborable adoptado por la empresa", "公司非工作日", "公司采纳的非工作日")),
+    ("DNL", ("Dia no laborable adoptado por la empresa", "公司非工作日", "政府宣布、公司决定适用的非工作日")),
     ("VAC", ("Vacaciones", "年假", "带薪年假")),
     ("DM", ("Descanso medico", "病假", "病假（医疗休假）")),
-    ("LCG", ("Licencia con goce", "带薪事假", "带薪事假（带薪准假）")),
-    ("LSG", ("Licencia sin goce", "无薪事假", "无薪事假（无薪准假）")),
+    ("LCG", ("Licencia con goce", "带薪事假", "带薪事假（经公司批准的带薪准假；非年假、非病假）")),
+    ("LSG", ("Licencia sin goce", "无薪事假", "无薪事假（经公司批准的无薪准假，当日不计工资）")),
     ("LPM", ("Licencia por maternidad", "产假", "产假")),
     ("LPP", ("Licencia por paternidad", "陪产假", "陪产假")),
     ("DC", ("Descanso compensatorio (por feriado trabajado)", "补休", "补休（节假日上班的补偿休息）")),
@@ -210,13 +211,13 @@ ROTULOS_ZH = {
     "CONDICION": "用工类型", "PUESTO": "岗位", "FECHA INGRESO": "入职日期", "FECHA CESE": "离职日期",
     "HORARIO": "上下班时间",
     # --- Totales del mes (los códigos se completan abajo con CODIGOS_ZH)
-    "MIN TARD.": "迟到分钟数", "MIN INJUST.": "未获批迟到分钟", "HORAS": "工时（毛）",
+    "MIN TARD.": "迟到分钟数", "MIN INJUST.": "未获批迟到分钟", "HORAS": "毛工时",
     "HORAS NETAS": "净工时", "EXC. REF. (MIN)": "用餐超时（分钟）", "DIAS ASISTIDOS": "出勤天数",
-    "TOTAL DIAS": "计入天数",
+    "TOTAL DIAS": "统计天数",
     # --- RESUMEN_JEFES
-    "Personal del mes": "本月人员", "Dias asistidos": "出勤天数", "Faltas": "旷工", "Tardanzas": "迟到次数",
-    "Horas totales": "总工时（毛）", "Minutos de retardo": "迟到分钟数", "FALTAS": "旷工天数",
-    "TARDANZAS": "迟到次数", "HORAS TOTALES": "总工时（毛）", "MINUTOS DE RETARDO": "迟到分钟数",
+    "Personal del mes": "本月人员", "Dias asistidos": "出勤天数", "Faltas": "旷工天数", "Tardanzas": "迟到次数",
+    "Horas totales": "总毛工时", "Minutos de retardo": "迟到分钟数", "FALTAS": "旷工天数",
+    "TARDANZAS": "迟到次数", "HORAS TOTALES": "总毛工时", "MINUTOS DE RETARDO": "迟到分钟数",
     "OTRAS AUSENCIAS": "其他缺勤", "OBSERVACIONES": "备注", "SUBTOTAL PLANILLA": "在册员工小计",
     "SUBTOTAL RXH": "劳务费人员小计", "TOTAL": "合计", "PARA ATENCION": "需关注",
     # --- ALERTAS (encabezados y tipos)
@@ -275,8 +276,8 @@ for _c, (_es, _zc, _zl) in CODIGOS_ZH.items():
     ROTULOS_ZH.setdefault(_c, _zc)
 ROTULOS_ZH.update(DIAS_ZH)
 for _c, _z in (("ASIST", "按时出勤"), ("TARD", "迟到"), ("MIN TARD", "迟到分钟"), ("MIN INJUST", "未获批迟到分钟"),
-               ("FALTA", "旷工"), ("INC", "打卡不完整"), ("SING", "尚未入职"), ("HORAS", "工时（毛）"),
-               ("EXC REF", "用餐超时"), ("DIAS ASIST", "出勤天数"), ("TOTAL DIAS", "计入天数"),
+               ("FALTA", "旷工"), ("INC", "打卡不完整"), ("SING", "尚未入职"), ("HORAS", "毛工时"),
+               ("EXC REF", "用餐超时"), ("DIAS ASIST", "出勤天数"), ("TOTAL DIAS", "统计天数"),
                ("HORAS NETAS", "净工时"), ("HORAS BRUTAS", "毛工时")):
     for _suf, _zs in (("IZ", "Izumi"), ("K", "Kira"), ("DIF", "差异")):
         ROTULOS_ZH[f"{_c} {_suf}"] = f"{_z}（{_zs}）"
@@ -1212,7 +1213,9 @@ def main():
     ap.add_argument("--modo", choices=("v1", "v2"), default="v2",
                     help="v1 = tareo original (biometrico + ficha); v2 = reglas del CONTROL_ASISTENCIA")
     ap.add_argument("--bilingue", action="store_true",
-                    help="v3: mismos datos que v2 con rotulos bilingues ES / zh-CN (ROTULOS_ZH)")
+                    help="mismos datos que v2 con rotulos bilingues ES / zh-CN (ROTULOS_ZH)")
+    ap.add_argument("--version-bilingue", default="v4",
+                    help="Sufijo de la salida bilingue (v3 = 1.a entrega; v4 = revision de Itachi)")
     args = ap.parse_args()
     global VERSION, BILINGUE
     v2 = args.modo == "v2"
@@ -1221,8 +1224,8 @@ def main():
         if not v2:
             ap.error("--bilingue solo se usa con --modo v2")
         BILINGUE = True
-        VERSION = "kira-3.0 (v2 + rotulos ES/zh-CN)"
-    etiqueta_v = "v3" if BILINGUE else args.modo
+        VERSION = f"kira-3.x (v2 + rotulos ES/zh-CN, {args.version_bilingue})"
+    etiqueta_v = args.version_bilingue if BILINGUE else args.modo
     TOT = TOTALES_V2 if v2 else TOTALES
 
     anio, mes = args.anio, args.mes
@@ -1235,6 +1238,10 @@ def main():
     pref = f"{corte.isoformat()}_{CLIENTE}"
     ruta_tareo = os.path.join(args.salida_dir, f"{pref}_tareo-{mes_txt.lower()}-kira_{etiqueta_v}.xlsx")
     ruta_jefes = os.path.join(args.salida_dir, f"{pref}_reporte-asistencia-jefes-kira_{etiqueta_v}.xlsx")
+    if BILINGUE:
+        for r_ in (ruta_tareo, ruta_jefes):
+            if os.path.exists(r_):   # versionado: no se sobrescribe un entregable ya enviado
+                ap.error(f"ya existe {os.path.basename(r_)}; use otro --version-bilingue")
 
     # ---- Insumos
     marcas, invalidas = leer_dat(args.dat)
@@ -1607,8 +1614,8 @@ def main():
         nuevo = []
         for i, (a, b) in enumerate(leeme):
             if i == 0:
-                a = (f"TAREO {mes_txt} {anio} - elaborado por Kira (Sala Planillas y Nomina) - v3 bilingue  |  "
-                     f"{anio}年{MESES_ZH[mes - 1]}考勤汇总表 - Kira（薪资部）编制 - v3 中西双语版")
+                a = (f"TAREO {mes_txt} {anio} - elaborado por Kira (Sala Planillas y Nomina) - {etiqueta_v} bilingue  |  "
+                     f"{anio}年{MESES_ZH[mes - 1]}考勤汇总表 - Kira（薪资部）编制 - {etiqueta_v} 中西双语版")
             elif a is not None:
                 a = B(a, " ")
             elif isinstance(b, str) and ": " in b:

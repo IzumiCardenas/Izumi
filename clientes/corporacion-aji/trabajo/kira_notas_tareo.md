@@ -145,3 +145,32 @@ Respondí las dudas `[CONSULTAR PLANILLAS]` del acta (sección 2.6) en `kira_rot
 ## Pendientes
 - Itachi debe revisar los términos marcados `[REVISAR ITACHI]` en `kira_rotulos_es-zh.md` (旷工, 带薪事假 / 无薪事假, 考勤号, 计入天数, 毛工时 / 净工时, 用工类型) y confirmar si la gerencia ya usa sus propios términos para «planilla», «tareo» y «RXH». Si hay cambios, se editan en el diccionario y se genera un v4 (no se sobrescribe el v3 ya enviado).
 - Siguen abiertas las preguntas de la v2 para Izumi (tolerancia general o individual del 02 al 04/12, permiso del ID 19, horas brutas o netas, baja de los ID 17, 25 y 27, fichas de P036, P015 y NC, ID 10 con 3 marcas).
+
+---
+
+# v4: rótulos corregidos por Itachi (07/12/2026)
+
+> Script: `kira_tareo_diciembre.py --bilingue` (sufijo por defecto `--version-bilingue v4`). Si la salida ya existe, el script se detiene y no la sobrescribe; por eso un nuevo intento de generar la v3 se rechazó y la v3 quedó intacta (checksum verificado).
+> Salidas: `entregables/2026-12-07_corporacion-aji_tareo-diciembre-kira_v4.xlsx`, `..._reporte-asistencia-jefes-kira_v4.xlsx` y el cuadre de Kuro `..._cuadre-tareo-kuro_v4.xlsx`.
+
+## Cambios aplicados (itachi_revision-rotulos-kira.md, sección 4)
+1. TOTAL DIAS: 计入天数 → **统计天数** (también en las columnas IZ/K/DIF de CUADRE_IZUMI).
+2. Leyenda LCG → 带薪事假（经公司批准的带薪准假；非年假、非病假）.
+3. Leyenda LSG → 无薪事假（经公司批准的无薪准假，当日不计工资）.
+4. «Faltas» (RESUMEN_JEFES) → 旷工天数.
+5. Leyenda DSO → 每周休息日（按排班；H1/H2 为周日）.
+6. Leyenda DNL → 政府宣布、公司决定适用的非工作日.
+7. HORAS → 毛工时 (también IZ/K/DIF).
+8. Horas totales / HORAS TOTALES → 总毛工时.
+
+Busqué estos valores en los textos fijos del script (leyenda de colores, LEEME, notas): no aparecían en ningún otro lugar. Los datos no cambiaron.
+
+## Control v4
+- Entre la v3 y la v4 solo cambian los 8 rótulos, el número de versión en LEEME y la fecha y hora de proceso. Son 27 celdas en el tareo y 10 en el reporte para jefes.
+- En ninguno de los dos libros aparecen 计入天数, 工时（毛） ni «旷工(». Quedan usos legítimos de 旷工 con paréntesis de ancho completo: leyenda de FALTA 旷工（无正当理由缺勤）, columnas «旷工（Kira）/（Izumi）/（差异）» y la nota «不记为旷工（PEND）».
+- La hoja CODIGOS 代码说明 tiene los 24 códigos en ambos libros, más 7 convenciones.
+- Las leyendas de LCG y LSG caben: la columna C de CODIGOS mide 40,8, y los textos ≈ 40,3 y 38,6. En la hoja del mes, el texto de LCG termina antes de la columna de LSG. Lo verifiqué en una vista PDF.
+- **Cuadre de Kuro (TAREO_2026 vs. tareo v4): 100 % en código y 100 % en total** (189 celdas, 27 ID + NC, 0 diferencias, 0 «REVISAR»). Sumas: días asistidos 131, ASIST 118, TARD. 13, minutos de tardanza 151, injustificados 69, faltas 1, SING 1, exceso de refrigerio 41, total de días 133 y HORAS 1 262,43.
+- Reporte para jefes v4 contra el de Izumi (prueba fuera de entregables): 100 % en PERSONAL, PLANILLA y RXH.
+- Sin `--bilingue` la salida sigue idéntica a la v2: 0 diferencias.
+- Solo se generó un cuadre nuevo, el v4. Las pruebas quedaron en una carpeta temporal.
