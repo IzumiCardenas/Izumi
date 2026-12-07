@@ -1,6 +1,6 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-07T14:37:52-05:00",
+  "actualizado": "2026-12-07T14:39:03-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
@@ -30,10 +30,10 @@
     {
       "id": "especialista-legal-comercial",
       "nombre": "Hisaki",
-      "estado": "reunion",
-      "tarea": "Junta de mejora continua: Analítica, Legal y Talento",
+      "estado": "cafeteria",
+      "tarea": "Esperando acta de la junta",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T14:32:51-05:00"
+      "desde": "2026-12-07T14:39:03-05:00"
     },
     {
       "id": "especialista-marketing",
@@ -69,6 +69,12 @@
     }
   ],
   "historial": [
+    {
+      "fecha": "2026-12-07T14:39:03-05:00",
+      "agente": "especialista-legal-comercial",
+      "cliente": "corporacion-aji",
+      "entrega": "Reporte legal de jornada v2 + notas de mejora"
+    },
     {
       "fecha": "2026-12-07T14:37:52-05:00",
       "agente": "especialista-planillas",
