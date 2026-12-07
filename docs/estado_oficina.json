@@ -1,23 +1,23 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-07T10:56:51-05:00",
+  "actualizado": "2026-12-07T11:01:34-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
       "id": "maki-directora",
       "nombre": "Maki",
       "estado": "trabajando",
-      "tarea": "Supervisando el tareo de diciembre (Kira + Kuro)",
+      "tarea": "Supervisando tareo v2 y bocetos v2",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T10:44:37-05:00"
+      "desde": "2026-12-07T11:01:34-05:00"
     },
     {
       "id": "especialista-planillas",
       "nombre": "Kira",
-      "estado": "descansando",
-      "tarea": "Sin tarea asignada",
+      "estado": "trabajando",
+      "tarea": "Tareo v2 con CONTROL_ASISTENCIA (reglas de Izumi)",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T10:56:24-05:00"
+      "desde": "2026-12-07T11:01:34-05:00"
     },
     {
       "id": "especialista-talento",
