@@ -338,7 +338,9 @@ def ajustar_bilingue(wb):
                 envuelve = bool(c.alignment.wrap_text)
                 if envuelve:
                     # ancho para la línea china más larga (tope 14 car.: el resto envuelve)
-                    nec = min(max(_ancho_txt(x) for x in lineas if RE_CJK.search(x)), 14) * sz + 1.5
+                    # y que ninguna palabra en español se parta (p. ej. «CESADO»)
+                    nec = max(min(max(_ancho_txt(x) for x in lineas if RE_CJK.search(x)), 14),
+                              max(len(w) for w in v.split()) * 1.1) * sz + 1.5
                 else:
                     nec = min(_ancho_txt(v), 70) * sz + 1.5
                 nec /= cols_m
@@ -2117,8 +2119,8 @@ def main():
         if BILINGUE:
             for j in range(3 + len(dias_mes), ncol + 1):   # totales: que el chino no se corte
                 ws.column_dimensions[L(j)].width = 7.5
-            ws.row_dimensions[2].height = 24
-            ws.row_dimensions[3].height = 24
+            ws.row_dimensions[2].height = 26
+            ws.row_dimensions[3].height = 38
             ws.cell(2, 1).alignment = ws.cell(3, 1).alignment = Alignment(wrap_text=True, vertical="top")
     if BILINGUE:
         hoja_codigos(wbj)

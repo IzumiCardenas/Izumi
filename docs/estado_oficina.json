@@ -1,6 +1,6 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-07T14:31:37-05:00",
+  "actualizado": "2026-12-07T14:32:51-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
@@ -22,18 +22,18 @@
     {
       "id": "especialista-talento",
       "nombre": "Teru",
-      "estado": "descansando",
-      "tarea": "Sin tarea asignada",
+      "estado": "reunion",
+      "tarea": "Junta de mejora continua: Analítica, Legal y Talento",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T09:23:46-05:00"
+      "desde": "2026-12-07T14:32:51-05:00"
     },
     {
       "id": "especialista-legal-comercial",
       "nombre": "Hisaki",
-      "estado": "descansando",
-      "tarea": "Sin tarea asignada",
+      "estado": "reunion",
+      "tarea": "Junta de mejora continua: Analítica, Legal y Talento",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T11:11:08-05:00"
+      "desde": "2026-12-07T14:32:51-05:00"
     },
     {
       "id": "especialista-marketing",
@@ -54,10 +54,10 @@
     {
       "id": "analista-datos",
       "nombre": "Kuro",
-      "estado": "descansando",
-      "tarea": "Siesta",
+      "estado": "reunion",
+      "tarea": "Junta de mejora continua: Analítica, Legal y Talento",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T10:56:25-05:00"
+      "desde": "2026-12-07T14:32:51-05:00"
     },
     {
       "id": "coordinador-idiomas",
