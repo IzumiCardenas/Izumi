@@ -1,15 +1,15 @@
 # Acta de coordinación entre áreas — Traducción al chino de los reportes de Corporación AJI
 
 **Convoca:** Itachi (Maine Coon, Sala Idiomas y Coordinación) por encargo de Maki / Izumi Cárdenas
-**Cliente:** corporacion-aji · **Fecha:** 2026-12-07 · **Versión:** v1
+**Cliente:** corporacion-aji · **Fecha:** 2026-12-07 · **Versión:** v1 (ampliada con Tanda 2)
 **Áreas consultadas:** Legal y Atención al Cliente (Hisaki), Talento y Cultura (Teru), Marketing (Neko), Diseño (Shiro), Analítica y BI (Kuro), Planillas (Kira)
-**Glosario asociado:** `trabajo/glosario_es-zh_corporacion-aji.md` (120 términos; bloque H agregado para el reporte legal de jornada)
+**Glosario asociado:** `trabajo/glosario_es-zh_corporacion-aji.md` (147 términos; bloque H para el reporte legal de jornada; bloque I para la Tanda 2)
 
 ---
 
 ## Resumen ejecutivo
 1. Izumi necesita los reportes de AJI en otros idiomas, **prioritariamente en chino**, porque los dueños/gerencia son de origen chino. Esta acta fija **qué se traduce, para quién, con qué términos y en qué orden**, antes de traducir.
-2. **Supuesto de idioma:** chino mandarín **simplificado (zh-CN)** `[VALIDAR con Izumi si los dueños leen chino tradicional (zh-TW, Taiwán/Hong Kong)]`. **Inglés solo a pedido** (no se produce por defecto).
+2. **Idioma:** chino mandarín **simplificado (zh-CN)** — **confirmado por Izumi el 2026-12-07** (ver sección 6, Tanda 2). Inglés **no necesario por ahora**: la gerencia es china y la prioridad es el chino.
 3. **Regla de validez:** en todas las traducciones va la nota «La versión en español es la única válida para efectos legales en el Perú; esta traducción es referencial» (en chino y en español). Ningún documento en chino se firma ni sustituye al original.
 4. **Actualización (misma fecha):** Hisaki cerró el **reporte legal de jornada v1**. Por instrucción de Maki pasa a **prioridad alta, inmediatamente después de la carta de inicio**, porque los dueños de AJI deben leerlo. Se hizo su ronda de coordinación (sección 2.1-bis) y sus 25 términos se incorporaron al glosario (bloque H). Orden de traducción vigente: carta → reporte legal de jornada → índice de Talento → conceptos de convocatoria → propuesta de analítica → políticas internas (estado real en la sección 5).
 5. **Lo que cada área debe hacer ahora** está en la tabla «Quién hace qué» (sección 4). Lo más urgente: Izumi confirma variante de chino y si la gerencia necesita también los Excel de tareo en chino; Kira y Kuro confirman el significado de los códigos de asistencia para rotular los Excel en bilingüe.
@@ -21,7 +21,7 @@
 | Tema | Acuerdo |
 |---|---|
 | Lector destino | Dueños y gerencia general de Corporación AJI (origen chino). No traducimos documentos dirigidos al personal peruano ni al público, salvo como **referencia** para que la gerencia entienda qué se publicará. |
-| Variante | zh-CN (simplificado) `[VALIDAR con Izumi]`. Inglés solo si Izumi lo pide. |
+| Variante | zh-CN (simplificado) — **confirmado por Izumi (07/12)**. Inglés no necesario por ahora. |
 | Nombre de archivo | Mismo nombre del original + `.zh-CN.md` (p. ej. `..._v1.zh-CN.md`). Si el original pasa a v2, la traducción se rehace como `..._v2.zh-CN.md`. |
 | Encabezado | Idioma, documento fuente, fecha, traductor y nota de validez del español (ZH + ES). |
 | Qué **no** se traduce | Nombres y números de normas (se agrega traducción entre paréntesis la 1.ª vez), montos `S/`, códigos (RUC, CIIU, códigos de tareo, AJI-FB…), nombres de archivo, marcas comerciales, siglas oficiales peruanas (RMV, UIT, CTS, SUNAFIL…). |
@@ -177,12 +177,12 @@
 | Orden | Documento | Área | Estado | Archivo |
 |---|---|---|---|---|
 | 1 | Carta de inicio de servicio | Legal | Traducido y controlado | `entregables/2026-12-07_corporacion-aji_carta-inicio-servicio_v1.zh-CN.md` |
-| 2 | Reporte legal de jornada (prioridad alta, instrucción de Maki) | Legal | Traducido y controlado (incluye glosario de Hisaki con columna 中文) | `entregables/2026-12-07_corporacion-aji_reporte-legal-jornada_v1.zh-CN.md` |
+| 2 | Reporte legal de jornada (prioridad alta, instrucción de Maki) | Legal | Traducido y controlado (incluye glosario de Hisaki con columna 中文). **EN RESERVA — NO ENVIAR** a la gerencia hasta la revisión del abogado colegiado (instrucción de Izumi, 07/12; ver 6.1) | `entregables/2026-12-07_corporacion-aji_reporte-legal-jornada_v1.zh-CN.md` |
 | 3 | Índice y cuestionario de Talento y Cultura | Talento | Traducido y controlado | `entregables/2026-12-07_corporacion-aji_indice-talento-cultura_v1.zh-CN.md` |
 | 4 | Conceptos de convocatoria | Marketing | Traducido y controlado (copys públicos en ES + 【中文参考译文，不对外发布】) | `entregables/2026-12-07_corporacion-aji_conceptos-convocatoria_v1.zh-CN.md` |
 | 5 | Propuesta de analítica | Analítica | Traducido y controlado | `entregables/2026-12-07_corporacion-aji_propuesta-analitica-kuro_v1.zh-CN.md` |
 | 6 | Políticas internas | Legal | Traducido y controlado (versión de cortesía) | `entregables/2026-12-07_corporacion-aji_politicas-internas_v1.zh-CN.md` |
-| Siguiente tanda | Contratos modelo (resumen + cuadro guía + riesgos), cultura organizacional, perfiles de puesto | Legal / Talento | Pendiente de confirmar alcance | — |
+| Tanda 2 | Contratos modelo (resumen + cuadro guía + riesgos), cultura organizacional, perfiles de puesto | Legal / Talento | **Traducido y controlado** (ver sección 6) | ver 6.5 |
 | A pedido | Proceso de selección, onboarding, evaluación de desempeño; rótulos bilingües de Excel (Kira/Kuro); leyendas de bocetos (Shiro) | Talento / Planillas / Analítica / Diseño | Según respuestas a `[CONSULTAR]` | — |
 
 ### 5.1 Segunda pasada — conteos de control (script `conteo.py`: encabezados `#`, bloques de tabla y filas de datos, fuera de bloques de código; se excluye la línea de leyenda «标记说明» del encabezado de traducción)
@@ -208,5 +208,94 @@
 - **Kuro:** propuesta traducida; términos G; enviar lista de rótulos del Excel de cuadre.
 - **Kira:** sin documento traducido aún; confirmar códigos de asistencia (2.6) para rótulos bilingües y preparar la contingencia que pide el reporte de jornada.
 - **Shiro:** sin documento traducido; confirmar formato de revisión (HTML/PDF) y fuente CJK.
+
+---
+
+## 6. Tanda 2 — Contratos modelo (resumen), cultura organizacional y perfiles de puesto (2026-12-07)
+
+### 6.1 Respuestas de Izumi a las dudas abiertas (recibidas vía Maki)
+
+| N.º | Duda | Respuesta de Izumi | Efecto |
+|---|---|---|---|
+| 1 | Variante de chino / inglés | **Chino simplificado (zh-CN) confirmado.** Inglés no necesario por ahora (Izumi podría leerlo, pero la gerencia es china: prioridad chino). | Se retira el `[VALIDAR]` de variante en acta y glosario. No se producen `.en.md`. |
+| 2 | Rótulos bilingües en Excel de tareo y asistencia | **Sí.** Kira prepara `trabajo/kira_rotulos_es-zh.md` con los códigos confirmados; Itachi lo revisa y deja correcciones en `trabajo/itachi_revision-rotulos-kira.md`. | Ver 6.6: al cierre de esta tanda el archivo de Kira **aún no existe** → revisión **pendiente**. |
+| 3 | Envío del reporte legal de jornada | **No se envía todavía** a la gerencia: espera revisión de abogado. | La versión `..._reporte-legal-jornada_v1.zh-CN.md` queda **EN RESERVA**. No se entrega ni se adjunta a la gerencia hasta que Hisaki/abogado liberen el original (si el original cambia → v2 y nueva traducción `..._v2.zh-CN.md`). |
+| 4 | Alcance de la Tanda 2 | Contratos modelo: **solo resumen + cuadro guía + riesgos** (no el texto completo), archivo `..._contratos-modelo-resumen_v1.zh-CN.md`. Cultura organizacional y perfiles de puesto: **completos**. | Se traduce según ese alcance. |
+| — | Conceptos de convocatoria v2 (Neko) | Neko está rehaciendo los conceptos (v2): **no se traduce la v2 aún**. | La traducción v1 existente queda vigente solo como referencia de la v1; cuando la v2 se cierre en `entregables/` se abre su ronda de coordinación. |
+
+### 6.2 Ronda de coordinación — Legal (Hisaki): contratos modelo v1
+
+| Campo | Detalle |
+|---|---|
+| Documento | `entregables/2026-12-07_corporacion-aji_contratos-modelo_v1.md` (secciones 1–9; 3 modelos A/B/C + cláusulas comunes C-1 a C-4) |
+| Propósito | Que la gerencia entienda **qué contrato usar en cada caso**, el periodo de prueba por puesto y los riesgos de usar mal cada modalidad. |
+| Lector en chino | Gerente General y dueños de AJI (decisores de contratación). |
+| Se traduce | Encabezado del documento, **resumen ejecutivo** (5 puntos) y advertencia normativa; **sección 3** completa (cuadro guía de 6 situaciones + regla práctica + cuadro de periodo de prueba por puesto); **sección 9** (riesgos y recomendaciones, 7 filas); nota de cierre. Numeración de secciones conservada (3 y 9) para trazabilidad con el original. |
+| No se traduce | Secciones 1 (marco normativo), 2 (definiciones), 4 (instrucciones de uso), 5–7 (texto de los modelos A, B y C) y 8 (cláusulas C-1 a C-4): el contrato se firma en español con cada trabajador; una versión china cláusula por cláusula podría usarse por error como contrato. Se explica en una `[N. del T. 译注]` al inicio. |
+| Términos fijados | Ya existentes: 35–39, 45–47, 78–79, 116. Nuevos (bloque I): AAT (121), modal por inicio/incremento de actividad (122), por necesidad de mercado (123), contrato de temporada / suplencia (124), derecho preferente de recontratación (125), puesto de confianza = 信任职务 (126, coherente con el reporte de jornada), protección contra el despido arbitrario (127), expediente de sustento (128). LPCL = 《劳动生产率与竞争力法》 en la 1.ª aparición. |
+| Marcas | `[VALIDAR]` 4/4 y `[REVISIÓN LEGAL]` 4/4 dentro de las partes traducidas. |
+| Dudas | `[CONSULTAR LEGAL]` (a) El resumen cita varias veces cláusulas no traducidas (C-2(b), C-3): se dejan con su código para que la gerencia pueda pedir la cláusula en español; ¿quiere Hisaki que se añada como anexo la traducción de **solo** C-3 (custodia y descuentos), que es la que más preguntará la gerencia? (b) El punto 6 de la sección 4 del original pide indicar que «prevalece la versión en castellano»: la nota de validez del encabezado lo cubre. (c) La sección 1 (marco normativo) no estaba en el alcance; si la gerencia la pide, es una tabla corta y sin riesgo — se puede añadir en v2 del resumen. |
+| Datos personales | El documento no contiene nombres, DNI ni sueldos reales (solo campos `[VALIDAR]` y `[ ]`). Verificado. |
+
+### 6.3 Ronda de coordinación — Talento y Cultura (Teru): cultura organizacional v1
+
+| Campo | Detalle |
+|---|---|
+| Documento | `entregables/2026-12-07_corporacion-aji_cultura-organizacional_v1.md` (borrador para validar) |
+| Propósito | Que la gerencia **valide o reescriba** misión, visión, valores, principios interculturales y organigrama. |
+| Lector en chino | Gerencia General (alta sensibilidad: el texto habla de la propia gerencia y de la convivencia con el equipo peruano). |
+| Se traduce | Todo. |
+| Formato especial | El organigrama en cajas ASCII no se puede alinear con caracteres chinos (doble ancho): se **redibujó como árbol** con la misma jerarquía y el nombre original del área entre paréntesis; se explica con `[N. del T. 译注]`. |
+| Tono acordado | Respetuoso y no estereotipante; «gerencia de origen chino» = 中国籍背景的管理层 (mismo término que en el índice). «Fiestas Patrias» se conserva con explicación (秘鲁国庆节). Año Nuevo Chino = 春节. |
+| Términos fijados | 129–134 (misión/visión/valores, convivencia intercultural, organigrama, mejora continua, línea de mando, nombres de áreas del organigrama). |
+| Dudas | `[CONSULTAR TALENTO]` (a) Los nombres de áreas en chino (n.º 134, p. ej. 仓储与发货部, 行政部) deben coincidir con los que la gerencia ya use internamente: si tiene los suyos, se adoptan. (b) Misión y visión: la gerencia probablemente responderá en chino; Itachi las traducirá al español para que Teru emita la v2 (`itachi_respuesta-gerencia_cultura_<fecha>.md`). |
+
+### 6.4 Ronda de coordinación — Talento y Cultura (Teru): perfiles de puesto v1
+
+| Campo | Detalle |
+|---|---|
+| Documento | `entregables/2026-12-07_corporacion-aji_perfiles-de-puesto_v1.md` (4 perfiles) |
+| Propósito | Aprobación de perfiles por la Gerencia General y llenado de los `[VALIDAR]` (vacantes, sueldo, horario, sede, años de experiencia). |
+| Lector en chino | Gerencia General. Los avisos al público se publicarán en español (Marketing). |
+| Se traduce | Todo (pautas de no discriminación, 4 perfiles con tablas, KPI, condiciones, advertencia normativa y próximos pasos). |
+| No se traduce | Normas (número original + nombre chino la 1.ª vez); fórmulas se traducen pero los símbolos (× 100, /) se conservan; ejemplos de lenguaje inclusivo «Asesor(a)», «Vendedor(a)», «Encargado(a)» se conservan en español con explicación. |
+| Términos fijados | Nombres de puesto 76–77 (ya fijados); nuevos 135–147: requisitos excluyentes/deseables, competencia y niveles (高/中高/中), secundaria completa (con nota: 5 años en Perú), ajustes razonables, cuota de ventas, ticket promedio = 客单价 (igual que la propuesta de Kuro), pedido perfecto, línea base, transpaleta, layout, jefe comercial / jefe de tienda, «buena presencia», lenguaje inclusivo. |
+| Dudas | `[CONSULTAR TALENTO]` (a) «Secundaria completa» se tradujo como 完成中学教育; ¿Teru prefiere la equivalencia explícita 高中毕业? (la secundaria peruana dura 5 años; se dejó la nota en el glosario, no en el texto, para no añadir contenido). (b) Ley N.° 26772: en el índice se tradujo con «经 Ley N.° 27270 修订»; en cultura organizacional el original **no** cita la 27270, así que no se añadió (fidelidad). (c) El idioma chino como requisito **deseable** se tradujo tal cual con su `[VALIDAR]`; la gerencia podría querer subirlo a excluyente: la pauta del propio documento (solo si la función lo exige) queda traducida y visible. |
+
+### 6.5 Entregas de la Tanda 2 y segunda pasada (conteos)
+
+| Documento | Archivo zh-CN | Encabezados ES/ZH | Tablas ES/ZH | Filas ES/ZH | Bloques de código ES/ZH | `[VALIDAR]` ES/ZH | `[REVISIÓN LEGAL]` ES/ZH | Listas numeradas ES/ZH | Viñetas ES/ZH |
+|---|---|---|---|---|---|---|---|---|---|
+| Contratos modelo — **solo partes traducidas** (encabezado + resumen, sec. 3, sec. 9) | `entregables/2026-12-07_corporacion-aji_contratos-modelo-resumen_v1.zh-CN.md` | 5/5 | 3/3 | 21/21 | 0/0 | 4/4 | 4/4 | — | — |
+| Cultura organizacional | `entregables/2026-12-07_corporacion-aji_cultura-organizacional_v1.zh-CN.md` | 9/9 | 2/2 | 13/13 | 1/1 | 16/16 | 0/0 | 15/15 | 0/0 |
+| Perfiles de puesto | `entregables/2026-12-07_corporacion-aji_perfiles-de-puesto_v1.zh-CN.md` | 8/8 | 13/13 | 81/81 | 0/0 | 69/69 | 0/0 | 37/37 | 38/38 |
+
+- Montos `S/`: 0 en las partes traducidas de los tres documentos (los montos de contratos están en las cláusulas no traducidas).
+- Normas: todas las normas citadas en las partes traducidas aparecen con su número original (verificado por script): contratos D.S. 003-97-TR, D.S. 001-96-TR, Código Civil arts. 1764 y ss., LPCL arts. 4, 10, 57, 58, 61, 67, 77; cultura Ley 26772; perfiles Leyes 26772, 27270, 29783, 29973, D.S. 002-98-TR, 003-97-TR (art. 10), 007-2002-TR, R.M. 375-2008-TR, Constitución art. 25.
+- En la primera pasada, la versión china de cultura incluía «经 Ley N.° 27270 修订» (arrastrado del índice); **se retiró** en el control por no estar en el original.
+- Notas del traductor `[N. del T. 译注]`: contratos (alcance del resumen y secciones omitidas), cultura (organigrama redibujado como árbol), perfiles (lenguaje inclusivo y publicación en español).
+
+### 6.6 Rótulos bilingües de Kira (Excel de tareo y asistencia)
+
+- **Estado al cierre de la Tanda 2: PENDIENTE.** `trabajo/kira_rotulos_es-zh.md` **no existe todavía**; no se creó `trabajo/itachi_revision-rotulos-kira.md`.
+- Cuando Kira lo entregue, Itachi revisará: (1) coherencia con el glosario (n.º 18–31 y propuesta preliminar de la sección 2.6); (2) que cada código conserve su sigla en la celda y el chino vaya solo en encabezado/leyenda; (3) significados de FJ, DSO, FERL, DSC, DNL, LCG, LSG, LPM, LPP, DC, SUSP, REV, NC, SING confirmados por Kira (no se traducen por intuición); (4) longitud de rótulos (ancho de columna) y fuente CJK en el Excel; (5) que el archivo de rótulos no contenga datos personales.
+
+### 6.7 Quién hace qué (Tanda 2)
+
+| Área | Tarea pendiente | Insumo | De quién | Idioma |
+|---|---|---|---|---|
+| Legal (Hisaki) | Responder dudas 6.2 (a)–(c); avisar cuando el abogado libere el reporte de jornada | Esta acta | Itachi | ES |
+| Talento (Teru) | Responder dudas 6.3 y 6.4; emitir v2 de cultura y perfiles tras la validación de la gerencia | Respuestas de la gerencia (traducidas por Itachi si llegan en chino) | Gerencia AJI vía Izumi | ES |
+| Planillas (Kira) | Entregar `trabajo/kira_rotulos_es-zh.md` con los códigos confirmados | Propuesta preliminar 2.6 + glosario | Itachi | ES/中文 |
+| Itachi | Revisar rótulos de Kira → `trabajo/itachi_revision-rotulos-kira.md` | Archivo de Kira | Kira | ES |
+| Marketing (Neko) | Cerrar conceptos de convocatoria v2; Itachi la traduce solo cuando esté en `entregables/` | — | — | ES → zh-CN |
+| Izumi | Enviar a la gerencia la Tanda 2 (contratos-resumen, cultura, perfiles) junto con los originales en español; **no** adjuntar el reporte de jornada | Archivos de 6.5 | Itachi | zh-CN + ES |
+
+### 6.8 Devolución a cada área
+- **Hisaki:** resumen de contratos traducido (secciones traducidas y omitidas en 6.2); términos 121–128; dudas 6.2. Reporte de jornada zh-CN en reserva.
+- **Teru:** cultura y perfiles traducidos completos; términos 129–147; dudas 6.3–6.4.
+- **Kira:** revisión de rótulos pendiente de su archivo.
+- **Neko:** v2 de conceptos no se traduce hasta su cierre.
+
 
 *Itachi — Sala Idiomas y Coordinación. Acta de trabajo interno; no se envía al cliente.*
