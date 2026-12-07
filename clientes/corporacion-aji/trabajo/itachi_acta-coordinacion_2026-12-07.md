@@ -172,17 +172,41 @@
 
 ---
 
-## 5. Estado de las traducciones (FASE 2)
+## 5. Estado de las traducciones (FASE 2) — actualizado al cierre del 2026-12-07
 
-| Prioridad | Documento | Área | Estado | Archivo |
+| Orden | Documento | Área | Estado | Archivo |
 |---|---|---|---|---|
-| 1 | Carta de inicio de servicio | Legal | Traducido | `entregables/2026-12-07_corporacion-aji_carta-inicio-servicio_v1.zh-CN.md` |
-| 2 | Índice y cuestionario de Talento y Cultura | Talento | Traducido | `entregables/2026-12-07_corporacion-aji_indice-talento-cultura_v1.zh-CN.md` |
-| 3 | Conceptos de convocatoria | Marketing | Traducido (copys públicos en ES + 中文 al lado) | `entregables/2026-12-07_corporacion-aji_conceptos-convocatoria_v1.zh-CN.md` |
-| 4 | Propuesta de analítica | Analítica | Traducido | `entregables/2026-12-07_corporacion-aji_propuesta-analitica-kuro_v1.zh-CN.md` |
-| 5 | Políticas internas | Legal | Traducido (versión de cortesía) | `entregables/2026-12-07_corporacion-aji_politicas-internas_v1.zh-CN.md` |
-| Reservado | Reporte legal de jornada | Legal | En redacción por Hisaki — **no traducir aún** | — |
-| Siguiente tanda | Contratos modelo (resumen), cultura organizacional, perfiles de puesto | Legal / Talento | Pendiente de confirmar alcance | — |
-| A pedido | Proceso de selección, onboarding, evaluación de desempeño | Talento | Solo si la gerencia participa directamente | — |
+| 1 | Carta de inicio de servicio | Legal | Traducido y controlado | `entregables/2026-12-07_corporacion-aji_carta-inicio-servicio_v1.zh-CN.md` |
+| 2 | Reporte legal de jornada (prioridad alta, instrucción de Maki) | Legal | Traducido y controlado (incluye glosario de Hisaki con columna 中文) | `entregables/2026-12-07_corporacion-aji_reporte-legal-jornada_v1.zh-CN.md` |
+| 3 | Índice y cuestionario de Talento y Cultura | Talento | Traducido y controlado | `entregables/2026-12-07_corporacion-aji_indice-talento-cultura_v1.zh-CN.md` |
+| 4 | Conceptos de convocatoria | Marketing | Traducido y controlado (copys públicos en ES + 【中文参考译文，不对外发布】) | `entregables/2026-12-07_corporacion-aji_conceptos-convocatoria_v1.zh-CN.md` |
+| 5 | Propuesta de analítica | Analítica | Traducido y controlado | `entregables/2026-12-07_corporacion-aji_propuesta-analitica-kuro_v1.zh-CN.md` |
+| 6 | Políticas internas | Legal | Traducido y controlado (versión de cortesía) | `entregables/2026-12-07_corporacion-aji_politicas-internas_v1.zh-CN.md` |
+| Siguiente tanda | Contratos modelo (resumen + cuadro guía + riesgos), cultura organizacional, perfiles de puesto | Legal / Talento | Pendiente de confirmar alcance | — |
+| A pedido | Proceso de selección, onboarding, evaluación de desempeño; rótulos bilingües de Excel (Kira/Kuro); leyendas de bocetos (Shiro) | Talento / Planillas / Analítica / Diseño | Según respuestas a `[CONSULTAR]` | — |
+
+### 5.1 Segunda pasada — conteos de control (script `conteo.py`: encabezados `#`, bloques de tabla y filas de datos, fuera de bloques de código; se excluye la línea de leyenda «标记说明» del encabezado de traducción)
+
+| Documento | Encabezados ES/ZH | Tablas ES/ZH | Filas ES/ZH | Bloques de código ES/ZH | `[VALIDAR]` ES/ZH | `[REVISIÓN LEGAL]` ES/ZH | Montos `S/` ES/ZH |
+|---|---|---|---|---|---|---|---|
+| Carta de inicio | 5/5 | 1/1 | 7/7 | 0/0 | 17/17 | 1/1 | 0/0 |
+| Reporte legal de jornada | 30/30 | 17/17 | 131/131 | 0/0 | 33/33 | 16/16 | 11/11 |
+| Índice Talento y Cultura | 14/14 | 8/8 | 61/61 | 0/0 | 8/8 | 0/0 | 0/0 |
+| Conceptos de convocatoria | 41/41 | 14/14 | 109/109 | 19/19 | 74/89 (*) | 0/0 | 0/0 |
+| Propuesta de analítica | 4/4 | 1/1 | 7/7 | 0/0 | 4/4 | 0/0 | 0/0 |
+| Políticas internas | 9/9 | 6/6 | 46/46 | 0/0 | 48/48 | 8/8 | 0/0 |
+
+(*) Conceptos: la diferencia es esperada. 49 `[VALIDAR]` están dentro de los textos públicos que se conservan en español; los otros 25 se tradujeron como `[VALIDAR 待确认]`; y 15 `[VALIDAR 待确认]` adicionales son la repetición dentro de la traducción de referencia al lado del texto público (49 + 25 = 74 originales, todos presentes). En políticas, `[VERIFICAR]` 8/8.
+- Normas: todas las normas citadas en cada original aparecen en su traducción con su número original (verificado por script; D. Leg. 728 se conserva con su sigla).
+- Cifras del reporte de jornada recalculadas a mano (ver 2.1-bis): sin errores; solo una observación de redacción (58 h frente a 58,5 h / 60 h).
+- Notas del traductor `[N. del T. 译注]` añadidas (no alteran el contenido): carta (firma solo en original), índice (enlaces apuntan al original; posibilidad de responder en chino), conceptos (juegos de palabras, «chamba», color rojo ya confirmado, alias «Calicó»), reporte (decimales con coma; columna 中文 en el glosario), políticas (relevancia del art. 2.7 para la casa matriz).
+
+### 5.2 Devolución a cada área (resumen de lo traducido y términos fijados)
+- **Hisaki:** carta, reporte de jornada y políticas traducidas; términos B, C y H del glosario; responder dudas 2.1 y 2.1-bis (a)–(e). Revisar la `[N. del T.]` añadida en política 2.7.
+- **Teru:** índice traducido; términos E y n.º 76–77; responder dudas de 2.2.
+- **Neko:** conceptos traducidos con formato bilingüe; revisar las notas sobre juegos de palabras y emitir v2 con el rojo confirmado.
+- **Kuro:** propuesta traducida; términos G; enviar lista de rótulos del Excel de cuadre.
+- **Kira:** sin documento traducido aún; confirmar códigos de asistencia (2.6) para rótulos bilingües y preparar la contingencia que pide el reporte de jornada.
+- **Shiro:** sin documento traducido; confirmar formato de revisión (HTML/PDF) y fuente CJK.
 
 *Itachi — Sala Idiomas y Coordinación. Acta de trabajo interno; no se envía al cliente.*

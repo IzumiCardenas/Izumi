@@ -1,6 +1,6 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-07T14:01:54-05:00",
+  "actualizado": "2026-12-07T14:08:00-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
@@ -62,13 +62,19 @@
     {
       "id": "coordinador-idiomas",
       "nombre": "Itachi",
-      "estado": "trabajando",
-      "tarea": "Traducción al chino de reportes de la oficina",
+      "estado": "descansando",
+      "tarea": "Sin tarea asignada",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T14:01:54-05:00"
+      "desde": "2026-12-07T14:08:00-05:00"
     }
   ],
   "historial": [
+    {
+      "fecha": "2026-12-07T14:08:00-05:00",
+      "agente": "coordinador-idiomas",
+      "cliente": "corporacion-aji",
+      "entrega": "Glosario ES-ZH + 6 documentos traducidos al chino"
+    },
     {
       "fecha": "2026-12-07T11:11:08-05:00",
       "agente": "especialista-legal-comercial",
