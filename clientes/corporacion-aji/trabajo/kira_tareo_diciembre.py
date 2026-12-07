@@ -325,7 +325,7 @@ def calcular_dia(p, d, marcas_dia, corte, turno_bio):
 
     r["presente"], r["origen"] = True, "MARCA"
     if not laborable:
-        r["obs"].append("Marco en dia de descanso")
+        r["obs"].append("Registro marca en dia de descanso")
     # Asignación de marcas
     if d == corte:
         r["entrada"] = ts[0] if tmin(ts[0]) < medio else None
@@ -367,10 +367,9 @@ def calcular_dia(p, d, marcas_dia, corte, turno_bio):
     if r["cerrado"] and r["entrada"] and r["salida"]:
         r["brutas"] = (r["salida"] - r["entrada"]).total_seconds() / 3600
         if r["sal_ref"] and r["ret_ref"]:
-            ref = (r["ret_ref"] - r["sal_ref"]).total_seconds() / 60
-            r["ref_min"] = int(round(ref))
+            r["ref_min"] = tmin(r["ret_ref"]) - tmin(r["sal_ref"])   # minutos enteros
             r["exc_ref"] = max(0, r["ref_min"] - REFRIGERIO_PERMITIDO_MIN)
-            r["netas"] = r["brutas"] - ref / 60
+            r["netas"] = r["brutas"] - r["ref_min"] / 60
         else:
             r["netas"] = r["brutas"]
     # Código del día y celdas
@@ -379,7 +378,7 @@ def calcular_dia(p, d, marcas_dia, corte, turno_bio):
         r["celda_i"] = hhmm(r["entrada"]) or "INC"
         r["celda_s"] = hhmm(r["salida"]) if r["salida"] else "en curso"
         r["origen"] = "MARCA (PROVISIONAL)"
-        r["nota"].append(f"Jornada en curso: marco {', '.join(hhmm(t) for t in ts)}. "
+        r["nota"].append(f"Jornada en curso: marcas {', '.join(hhmm(t) for t in ts)}. "
                          "Horas y salida se calculan al cerrar el dia.")
     elif r["entrada"] and r["salida"]:
         r["codigo"] = "TARD." if r["min_injust"] else "ASIST"
@@ -425,6 +424,7 @@ def totales_persona(dias):
         if c and c not in ("DSO", "PEND", "NC"):
             t["TOTAL DIAS"] += 1
     t["HORAS"] = round(t["HORAS"], 2)
+    t["_BRUTAS"] = round(sum(r["brutas"] for r in dias), 2)
     return t
 
 
@@ -697,8 +697,13 @@ def main():
                   "HORAS", "EXC. REF. (MIN)", "DIAS ASISTIDOS", "TOTAL DIAS"):
             vi, vk = ti.get(c) or 0, k[c]
             fila += [vi, vk, round(vk - vi, 2)]
-        if p["id"] and abs(k["HORAS"] - (ti.get("HORAS") or 0)) >= 0.01 and not causas_p:
-            causas_p.add("Redondeo: Izumi suma horas diarias redondeadas")
+        fila += [ti.get("HORAS") or 0, k["_BRUTAS"], round(k["_BRUTAS"] - (ti.get("HORAS") or 0), 2)]
+        if k["HORAS"] != k["_BRUTAS"]:
+            causas_p.add("HORAS de Izumi = horas brutas (no descuenta el refrigerio marcado); "
+                         "Kira = horas netas")
+        if p["id"] and abs(k["_BRUTAS"] - (ti.get("HORAS") or 0)) >= 0.005 and \
+                abs(k["_BRUTAS"] - (ti.get("HORAS") or 0)) <= 0.03:
+            causas_p.add("Redondeo de +/-0.01 h (Izumi redondea cada dia)")
         fila.append("; ".join(sorted(causas_p)) or "OK")
         cuadre_izumi.append(fila)
 
@@ -722,8 +727,8 @@ def main():
                               "puesto, ingreso, horario): no existe en los insumos del biometrico"),
         ("Ultima marca del huellero", max(m["ts"] for m in marcas).strftime("%d/%m/%Y %H:%M")),
         ("Dias cerrados hasta", (corte - timedelta(days=1)).strftime("%d/%m/%Y")),
-        ("Dia en curso", f"{corte:%d/%m/%Y}: quien marco aparece con su entrada y 'en curso' "
-                         "(sin horas); quien no marco aparece PEND (no es falta)."),
+        ("Dia en curso", f"{corte:%d/%m/%Y}: quien ya registro marca aparece con su entrada y 'en curso' "
+                         "(sin horas); quien aun no registra marca aparece PEND (no es falta)."),
         ("Horario usado", "Entrada 09:30 (confirmado en el biometrico: "
                           + ", ".join(f"{k} x{v}" for k, v in sorted(conf_ent.items())) +
                           "). Salida segun ficha: L-V 19:30 / sab 18:00 (una persona L-V 18:00 / "
@@ -972,17 +977,17 @@ def main():
     # ---- CUADRE_IZUMI
     ws = wb.create_sheet("CUADRE_IZUMI")
     titulo(ws, "Cuadre contra TAREO_2026 de Izumi (hoja del mes y BASE_DIARIA)",
-           "IZ = Izumi, K = Kira, DIF = Kira - Izumi. Abajo, el detalle por dia y su causa.")
+           "IZ = Izumi, K = Kira, DIF = Kira - Izumi. HORAS BRUTAS IZ = columna HORAS de Izumi. Abajo, el detalle por dia y su causa.")
     cab = ["ID", "CONDICION"]
     for c in ("ASIST", "TARD", "MIN TARD", "MIN INJUST", "FALTA", "INC", "SING", "HORAS",
-              "EXC REF", "DIAS ASIST", "TOTAL DIAS"):
+              "EXC REF", "DIAS ASIST", "TOTAL DIAS", "HORAS BRUTAS"):
         cab += [f"{c} IZ", f"{c} K", f"{c} DIF"]
     cab.append("CAUSAS")
     totf = ["TOTAL", None] + [round(sum(f[j] or 0 for f in cuadre_izumi), 2)
                               for j in range(2, len(cab) - 1)] + [None]
-    tabla(ws, 4, cab, cuadre_izumi + [totf], [6, 10] + [6.5] * 33 + [90])
+    tabla(ws, 4, cab, cuadre_izumi + [totf], [6, 10] + [6.5] * 36 + [90])
     for i, f in enumerate(cuadre_izumi + [totf], 5):
-        for j in range(4, 3 + 33, 3):
+        for j in range(4, 3 + 36, 3):
             ws.cell(i, j + 1).fill = F["ok"] if not f[j] else F["dif"]
     ws.row_dimensions[4].height = 30
     fila = 7 + len(cuadre_izumi)
@@ -1011,8 +1016,8 @@ def main():
         "del biometrico. Se pueden cargar en TOLERANCIAS_ESPECIALES del script. [VALIDAR]",
         "6. Domingo 06/12 = DSO (sin turno en 'Reporte de Turnos'). No hay feriados en 01-07/12; 08/12 y "
         "25/12 son feriados (D. Leg. 713) [verificar calendario oficial].",
-        "7. 07/12: quien marco = entrada + 'en curso', cuenta como dia asistido, horas 0 hasta el cierre; "
-        "quien no marco = PEND (no falta).",
+        "7. 07/12: con marca = entrada + 'en curso', cuenta como dia asistido, horas 0 hasta el cierre; "
+        "sin marca = PEND (no falta).",
         "8. Una sola marca en dia cerrado = INC, cuenta como dia asistido (hay prueba de presencia), horas 0. "
         "Antes del punto medio del horario se toma como entrada; despues, como salida.",
         "9. Horas = ultima - primera marca; con 4 marcas se descuenta el refrigerio marcado. Con 2 o 3 marcas "
