@@ -53,7 +53,7 @@
 
 | Campo | Detalle |
 |---|---|
-| Documento | `entregables/2026-12-07_corporacion-aji_reporte-legal-jornada_v1.md` (9 secciones, 15 tablas, glosario propio de 25 términos) |
+| Documento | `entregables/2026-12-07_corporacion-aji_reporte-legal-jornada_v1.md` (9 secciones, 30 encabezados, 17 tablas, glosario propio de 25 términos) |
 | Propósito | Explicar a los dueños el **riesgo ALTO** por jornada de ~58 h semanales, sobretiempo no pagado y 15 personas RXH con indicios de subordinación; proponer 4 opciones y un cronograma. |
 | Lector en chino | **Dueños y gerencia general de AJI** (decisores). Es el documento más sensible del paquete: decide costos y regularización del personal. |
 | Se traduce | **Todo**: definiciones, marco normativo, diagnóstico, cálculos ilustrativos, riesgos, opciones, matriz, preguntas y el glosario de Hisaki (se agrega columna 中文). |

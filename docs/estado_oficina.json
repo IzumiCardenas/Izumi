@@ -1,6 +1,6 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-07T11:11:08-05:00",
+  "actualizado": "2026-12-07T14:01:54-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
@@ -62,10 +62,10 @@
     {
       "id": "coordinador-idiomas",
       "nombre": "Itachi",
-      "estado": "reunion",
-      "tarea": "Junta de coordinación con las áreas antes de traducir al chino",
+      "estado": "trabajando",
+      "tarea": "Traducción al chino de reportes de la oficina",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T11:06:36-05:00"
+      "desde": "2026-12-07T14:01:54-05:00"
     }
   ],
   "historial": [
