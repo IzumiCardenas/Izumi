@@ -1,6 +1,6 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-07T14:30:10-05:00",
+  "actualizado": "2026-12-07T14:31:37-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
@@ -38,18 +38,18 @@
     {
       "id": "especialista-marketing",
       "nombre": "Neko",
-      "estado": "trabajando",
-      "tarea": "Conceptos de convocatoria v2: copy más potente y piezas nuevas",
+      "estado": "descansando",
+      "tarea": "Sin tarea asignada",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T14:25:05-05:00"
+      "desde": "2026-12-07T14:31:37-05:00"
     },
     {
       "id": "especialista-diseno",
       "nombre": "Shiro",
-      "estado": "reunion",
-      "tarea": "Junta con Marketing: subir el nivel visual de la convocatoria",
+      "estado": "trabajando",
+      "tarea": "Bocetos v3: ilustración, texturas, mockups y reel animado",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T14:25:05-05:00"
+      "desde": "2026-12-07T14:31:37-05:00"
     },
     {
       "id": "analista-datos",
@@ -69,6 +69,12 @@
     }
   ],
   "historial": [
+    {
+      "fecha": "2026-12-07T14:31:37-05:00",
+      "agente": "especialista-marketing",
+      "cliente": "corporacion-aji",
+      "entrega": "Brief creativo de convocatoria v2 (datos reales de reclutamiento)"
+    },
     {
       "fecha": "2026-12-07T14:30:10-05:00",
       "agente": "coordinador-idiomas",

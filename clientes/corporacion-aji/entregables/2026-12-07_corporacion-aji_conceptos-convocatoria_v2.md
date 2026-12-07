@@ -10,7 +10,7 @@
 1. **Esto ya no es una lista de copys: es un brief de agencia.** Cada concepto tiene ahora un insight, una big idea, un territorio visual con escenas, objetos y texturas concretas, y una **pieza estrella** que Shiro puede dibujar sin adivinar.
 2. **Recomendación de Neko:** **C «Por cajón, por docena… y por talento»** como campaña principal (el aviso se diseña como **mercadería que se despacha**: caja kraft, cinta roja AJI, sello, etiqueta de despacho y ticket) y **A «¡Chamba YA!»** como versión táctica para WhatsApp, volanteo y puerta del local. **La decisión es de Izumi y del cliente.**
 3. Para C se entregan las piezas completas: 3 ganchos, post 4:5, carrusel de 5 láminas, 3 historias, reel de 30 s con 3 ganchos alternativos, WhatsApp, avisos de portal y volante A5 de dos caras. A y B llevan post, historia y gancho de reel.
-4. **No se publica nada sin cuatro datos del cliente:** sueldo, horario, distrito y número de WhatsApp (sección 6). No se inventa ningún sueldo, beneficio ni cifra de la empresa.
+4. **Datos confirmados por Izumi (07/12):** WhatsApp de postulación **966 378 988** (QR a wa.me/51966378988), horario **de lunes a sábado**, beneficio principal **«Sueldo por encima del mercado»**. El puesto **no es por planilla**: ninguna pieza menciona beneficios de ley, CTS, gratificaciones ni EsSalud. **Faltan antes de publicar:** monto del sueldo, horas de entrada y salida, y distrito (sección 6). No se inventa ningún monto, beneficio ni cifra de la empresa.
 5. **Siguiente paso:** Izumi elige el concepto, Shiro produce la v3 de bocetos con este territorio, Itachi prepara la versión bilingüe para la gerencia y el cliente completa los `[VALIDAR]`.
 
 ### 0.1 Qué cambió respecto a la v1 y por qué
@@ -25,7 +25,8 @@
 | 6 | Carrusel de 3 láminas | **Carrusel de 5 láminas** que «abre la caja» lámina por lámina | Un carrusel con narrativa (cerrado → abierto → contenido → etiqueta) retiene más que uno que solo informa |
 | 7 | Reel con un solo gancho | **Tres ganchos alternativos** para probar y una **firma sonora** (cinta que se desenrolla + golpe de sello) | Permite probar qué apertura funciona en los primeros días de publicación |
 | 8 | Nombre visible «Corporación AJI» | **«Importaciones China AJI»** al público (como en la v2 de Shiro y en el logo); «Corporación AJI» en portales si el portal pide la razón social `[VALIDAR]` | El postulante reconoce el letrero de la tienda, no la razón social |
-| 9 | Sin respuesta a la duda «¿tengo que saber chino?» | Línea de copy: **«¿Sabes chino? Suma. ¿No sabes? No es requisito.»** `[VALIDAR]` | Los perfiles de Teru ponen el chino como **deseable**, no excluyente; aclararlo quita una barrera real |
+| 9 | Sueldo, horario y WhatsApp como «por confirmar»; «beneficios de ley» en varias piezas | **WhatsApp 966 378 988, lunes a sábado, «Sueldo por encima del mercado»** como beneficio principal; **eliminados** beneficios de ley, régimen laboral y similares | Datos confirmados por Izumi: el puesto no es por planilla. La v1 queda superada en este punto y **no debe usarse para publicar** |
+| 10 | Sin respuesta a la duda «¿tengo que saber chino?» | Línea de copy: **«¿Sabes chino? Suma. ¿No sabes? No es requisito.»** `[VALIDAR]` | Los perfiles de Teru ponen el chino como **deseable**, no excluyente; aclararlo quita una barrera real |
 
 ### 0.2 Qué se quedó corto en los bocetos v2 de Shiro (para que la v3 lo resuelva)
 
@@ -53,11 +54,12 @@ Consecuencia creativa: el concepto llama la atención, pero lo que **convence** 
 
 | Perfil | Lo que más pesa | Lo que le hace desconfiar | Cómo responde la campaña |
 |---|---|---|---|
-| Asesor(a) de ventas mayorista | Sueldo fijo + comisión clara; clientes que ya compran (no salir de cero) | «¿Es solo a comisión?», «¿Me toca conseguir todos los clientes?» | Ticket con «Sueldo S/ ___ + comisión» `[VALIDAR esquema]`; copy «atiendes a negocios que compran por cajón y docena» (los clientes existen, según el perfil de Teru) |
+| Asesor(a) de ventas mayorista | Sueldo fijo + comisión clara; clientes que ya compran (no salir de cero) | «¿Es solo a comisión?», «¿Me toca conseguir todos los clientes?» | Ticket con «Sueldo por encima del mercado» + comisión `[VALIDAR monto y esquema]`; copy «atiendes a negocios que compran por cajón y docena» (los clientes existen, según el perfil de Teru) |
 | Vendedor(a) de mostrador | Horario, cercanía, pago puntual, buen trato | Turnos largos, domingos y feriados sin aviso, descuentos por faltantes de caja | Horario y distrito visibles; no prometer «buen ambiente» sin testimonio real |
-| Auxiliar de almacén | Estabilidad, pago puntual, seguridad, que le pongan en planilla | Trabajo pesado sin EPP, descargas de contenedor de noche sin pago de horas extras | Copy de tarea («recibes, cuentas, ubicas, despachas») + «EPP y capacitación en seguridad» `[VALIDAR]`; nada de «que aguante» |
+| Auxiliar de almacén | Estabilidad, pago puntual, seguridad, estar en planilla | Trabajo pesado sin EPP, descargas de contenedor de noche sin pago de horas extras | Copy de tarea («recibes, cuentas, ubicas, despachas») + «EPP y capacitación en seguridad» `[VALIDAR]`; nada de «que aguante». **La campaña no promete planilla ni beneficios laborales** (el puesto no es por planilla): la modalidad se explica con transparencia en la entrevista (Teru) |
 | Encargado(a) de almacén | Respaldo de la gerencia, equipo a cargo, herramientas (Excel/sistema) | Responsabilidad total sin autoridad; comunicación difícil con la gerencia | Copy «lideras el equipo y el inventario»; el detalle (sistema, tamaño del equipo) va en el portal `[VALIDAR]` |
-| Todos | «¿Tengo que saber chino?» | Barrera de idioma | «¿Sabes chino? Suma. ¿No sabes? No es requisito.» `[VALIDAR con la gerencia]` |
+| Todos | «¿Tengo que saber chino?» | Barrera de idioma | «Sueldo por encima del mercado» | 薪资高于市场水平 | Sin juego de palabras | Es una afirmación comparativa: la gerencia debe poder sostenerla con un sueldo de referencia. Explicar que el monto exacto aún falta y que no se publicará un monto inventado |
+| «¿Sabes chino? Suma. ¿No sabes? No es requisito.» `[VALIDAR con la gerencia]` |
 
 > Hay una objeción posible que **no se responde en publicidad** sino en entrevista y onboarding (Teru): cómo es el trato y la comunicación con una gerencia que habla otro idioma. No se menciona en las piezas ni para bien ni para mal; prometer «buen trato» sin evidencia sería una promesa vacía.
 
@@ -96,7 +98,7 @@ AJI vive de recibir, contar y despachar cajas. La convocatoria se diseña como u
 | **Gesto tipográfico** | Titulares en **esténcil industrial** como rotulado de caja (Big Shoulders Stencil Display 900; alterna Big Shoulders Display 900). Datos en **monoespaciada de ticket** (IBM Plex Mono o Space Mono). Campos de etiqueta en IBM Plex Sans versalitas. «POR TALENTO» solo dentro del sello. |
 | **Íconos de embalaje reescritos** | «ESTE LADO ARRIBA ↑» apuntando al CTA · «MANEJAR CON TALENTO» en lugar de «manejar con cuidado» · copa de «frágil» reemplazada por un ají. |
 | **Paleta** | Rojo AJI #D62828 (cinta, sello, CTA) · kraft #C99A62 · negro tinta #231F1C · papel etiqueta #FAF3E6 · blanco térmico #F7F7F5 (nuevo). |
-| **PIEZA ESTRELLA** | **El aviso como etiqueta de despacho pegada en una caja real.** Vista cenital de una caja kraft; cinta roja AJI cruzando en diagonal; encima, una etiqueta grande (60–70 % del ancho) con: REMITE: Importaciones China AJI · DESTINO: **TÚ** · CONTENIDO: 1 puesto de trabajo (Ventas o Almacén) · SUELDO: S/ ___ · DISTRITO: ___ · HORARIO: ___ · código de barras «AJI-FB». En la esquina, el sello rojo **«POR TALENTO»** estampado torcido sobre las palabras tachadas «POR CAJÓN / POR DOCENA». Ideal en foto real (caja real + etiqueta impresa), con plan B en ilustración. |
+| **PIEZA ESTRELLA** | **El aviso como etiqueta de despacho pegada en una caja real.** Vista cenital de una caja kraft; cinta roja AJI cruzando en diagonal; encima, una etiqueta grande (60–70 % del ancho) con: REMITE: Importaciones China AJI · DESTINO: **TÚ** · CONTENIDO: 1 puesto de trabajo (Ventas o Almacén) · SUELDO: POR ENCIMA DEL MERCADO · S/ ___ · HORARIO: LUNES A SÁBADO · DISTRITO: ___ · WhatsApp 966 378 988 · código de barras «AJI-FB». En la esquina, el sello rojo **«POR TALENTO»** estampado torcido sobre las palabras tachadas «POR CAJÓN / POR DOCENA». Ideal en foto real (caja real + etiqueta impresa), con plan B en ilustración. |
 
 **Por qué lo recomiendo:** es el único concepto que **solo** puede firmar AJI; usa el idioma del negocio (cajón, docena, unidad) para **explicar** cada puesto; y le da a Diseño un mundo de objetos que se reconoce de un vistazo en un grupo de Facebook lleno de avisos iguales.
 **Riesgo y control:** si el juego de palabras gana la atención pero se come el dato, falla. Regla: la etiqueta y el ticket (donde está el dato duro) siempre ocupan más área que el titular.
@@ -157,10 +159,11 @@ ETIQUETA DE DESPACHO
 REMITE: Importaciones China AJI
 DESTINO: TÚ
 CONTENIDO: 1 puesto en Ventas o Almacén
-SUELDO: S/ ___ · DISTRITO: ___ · HORARIO: ___
-Haz tu pedido… de trabajo: WhatsApp ___
+SUELDO: POR ENCIMA DEL MERCADO · S/ ___
+HORARIO: LUNES A SÁBADO · DISTRITO: ___
+Haz tu pedido… de trabajo: WhatsApp 966 378 988
 ```
-*Largo: §§*
+*Largo: 285 caracteres con espacios.*
 
 Texto del post (caption):
 ```text
@@ -171,13 +174,14 @@ En Importaciones China AJI buscamos personas para:
 • VENTAS (por docena): asesor(a) de ventas mayorista
 • MOSTRADOR (por unidad): vendedor(a) de mostrador
 
-Sueldo: S/ ___ · Horario: ___ · Distrito: ___
+💰 Sueldo por encima del mercado: S/ ___
+Horario: lunes a sábado (horas ___) · Distrito: ___
 ¿Sabes chino? Suma. ¿No sabes? No es requisito. [VALIDAR]
 
-👉 Haz tu pedido… de trabajo: escribe AJI-FB al WhatsApp ___
+👉 Haz tu pedido… de trabajo: escribe AJI-FB al WhatsApp 966 378 988
 ¿Conoces a alguien que busca chamba? Etiquétalo.
 ```
-*Largo: §§*
+*Largo: 544 caracteres con espacios.*
 
 ### 3.3 Carrusel de 5 láminas (Instagram / Facebook · 4:5) — «Abre la caja»
 
@@ -195,14 +199,14 @@ Vendemos por cajón y por docena.
 CONTRATAMOS POR TALENTO.
 Desliza para abrir →
 ```
-*Largo: §§*
+*Largo: 81 caracteres con espacios.*
 ```text
 L2
 ¿Qué llegó en esta caja?
 Puestos en Almacén y Ventas.
 Importaciones China AJI
 ```
-*Largo: §§*
+*Largo: 80 caracteres con espacios.*
 ```text
 L3
 POR CAJÓN → ALMACÉN
@@ -210,7 +214,7 @@ Auxiliar de almacén: recibes, cuentas, ubicas y despachas mercadería.
 Encargado(a) de almacén: lideras al equipo y controlas el inventario.
 Con EPP y capacitación en seguridad [VALIDAR]
 ```
-*Largo: §§*
+*Largo: 208 caracteres con espacios.*
 ```text
 L4
 POR DOCENA → VENTAS MAYORISTA
@@ -219,18 +223,19 @@ POR UNIDAD → MOSTRADOR
 Atiendes a quien compra por unidad en tienda.
 ¿Sabes chino? Suma. ¿No sabes? No es requisito. [VALIDAR]
 ```
-*Largo: §§*
+*Largo: 211 caracteres con espacios.*
 ```text
 L5
 ETIQUETA DE DESPACHO
 DESTINO: TÚ
-SUELDO: S/ ___ · HORARIO: ___ · DISTRITO: ___
+SUELDO: POR ENCIMA DEL MERCADO · S/ ___
+LUNES A SÁBADO · DISTRITO: ___
 FECHA LÍMITE: ___
 Haz tu pedido… de trabajo
-Escribe AJI-IG al WhatsApp ___
+Escribe AJI-IG al WhatsApp 966 378 988
 ESTE LADO ARRIBA ↑
 ```
-*Largo: §§*
+*Largo: 208 caracteres con espacios.*
 
 Caption del carrusel: usar el del post (3.2) cambiando el código a **AJI-IG**.
 
@@ -245,9 +250,9 @@ Caption del carrusel: usar el del post (3.2) cambiando el código a **AJI-IG**.
 ```text
 H1: ¿Qué llegó hoy al almacén?
 H2: Por cajón, por docena y por unidad… y ahora, por TALENTO. Buscamos Ventas y Almacén.
-H3: DESTINO: TÚ · Sueldo S/ ___ · Distrito ___ → Haz tu pedido… de trabajo [enlace a WhatsApp ___]
+H3: DESTINO: TÚ · Sueldo por encima del mercado · Lunes a sábado → Haz tu pedido… de trabajo [enlace a wa.me/51966378988]
 ```
-*Largo: §§*
+*Largo: 241 caracteres con espacios.*
 
 ### 3.5 Guion de reel 30 s (TikTok / Instagram Reels / Facebook Reels · 9:16)
 
@@ -262,8 +267,8 @@ H3: DESTINO: TÚ · Sueldo S/ ___ · Distrito ___ → Haz tu pedido… de trabaj
 | 6–9 s | Mismo cenital, acercamiento rápido | Un sello de goma estampa en rojo «POR TALENTO» sobre la caja; se ve la tinta | **…Y POR TALENTO.** | «…y por talento. Así contratamos en Importaciones China AJI.» | «Tac» del sello + entra la base rítmica |
 | 9–15 s | Plano general del almacén, cámara en mano siguiendo una transpaleta | Equipo con EPP recibe, cuenta y ubica cajas en estantería; alguien revisa una etiqueta | **POR CAJÓN → ALMACÉN** · Auxiliar · Encargado(a) | «¿Lo tuyo es el orden? Te esperamos en almacén.» | Base rítmica |
 | 15–21 s | Plano medio del mostrador + detalle de un pedido | Asesor(a) revisa un pedido por docenas; en mostrador se entrega una bolsa a un cliente | **POR DOCENA → VENTAS MAYORISTA · POR UNIDAD → MOSTRADOR** | «¿Lo tuyo es vender? Mayorista o mostrador.» | Base rítmica |
-| 21–25 s | Detalle de ticketera térmica | Sale un ticket con los datos del puesto | **SUELDO S/ ___ · HORARIO ___ · DISTRITO ___** | «Sueldo, horario y lugar: aquí los ves.» | Sonido de impresión del ticket |
-| 25–30 s | Cenital, vuelve la mesa del inicio | Una mano pega la etiqueta «DESTINO: TÚ» en la caja y deja el celular con el WhatsApp abierto | **HAZ TU PEDIDO… DE TRABAJO · WhatsApp ___ · código AJI-TT** | «Haz tu pedido… de trabajo. Escríbenos hoy.» | «Rrrip» de cinta + «tac» final (firma sonora) |
+| 21–25 s | Detalle de ticketera térmica | Sale un ticket con los datos del puesto | **SUELDO POR ENCIMA DEL MERCADO · S/ ___ · LUNES A SÁBADO · DISTRITO ___** | «Sueldo por encima del mercado, de lunes a sábado.» | Sonido de impresión del ticket |
+| 25–30 s | Cenital, vuelve la mesa del inicio | Una mano pega la etiqueta «DESTINO: TÚ» en la caja y deja el celular con el WhatsApp abierto | **HAZ TU PEDIDO… DE TRABAJO · WhatsApp 966 378 988 · código AJI-TT** | «Haz tu pedido… de trabajo. Escríbenos hoy.» | «Rrrip» de cinta + «tac» final (firma sonora) |
 
 **Ganchos alternativos (0–3 s) para probar**
 
@@ -284,13 +289,14 @@ Importaciones China AJI busca:
 • Almacén: auxiliar y encargado(a)
 • Ventas: asesor(a) mayorista y vendedor(a) de mostrador
 
-Sueldo: S/ ___ · Horario: ___ · Distrito: ___
+💰 Sueldo por encima del mercado: S/ ___
+Lunes a sábado (horas ___) · Distrito: ___
 No necesitas saber chino. [VALIDAR]
 
-👉 Haz tu pedido… de trabajo: escribe AJI-WA y el puesto al WhatsApp ___
+👉 Haz tu pedido… de trabajo: escribe AJI-WA y el puesto al WhatsApp 966 378 988
 Si conoces a alguien que busca chamba, reenvíale este mensaje.
 ```
-*Largo: §§*
+*Largo: 449 caracteres con espacios.*
 
 ### 3.7 Aviso para portal de empleo (Computrabajo / Bumeran)
 
@@ -319,18 +325,17 @@ Somos una importadora de productos con venta mayorista y minorista. Buscamos AUX
 La aptitud para tareas de manipulación de carga se confirma con el examen médico ocupacional.
 
 ¿Qué ofrecemos?
-• Sueldo: S/ ___ [VALIDAR].
-• Horario: ___ [VALIDAR].
-• Beneficios según régimen laboral [VALIDAR].
+• Sueldo por encima del mercado: S/ ___ [VALIDAR monto].
+• Horario: lunes a sábado, de ___ a ___ [VALIDAR horas].
 • EPP y capacitación en seguridad [VALIDAR].
 • Lugar de trabajo: ___ [VALIDAR].
 
-Postula por este portal o escribe AJI-PORTAL y el puesto al WhatsApp ___.
+Postula por este portal o escribe AJI-PORTAL y el puesto al WhatsApp 966 378 988.
 Fecha límite: ___.
 
 Todas las personas que cumplan el perfil pueden postular, sin distinción de edad, sexo, origen, estado civil, discapacidad u otra condición.
 ```
-*Largo: §§*
+*Largo: 1305 caracteres con espacios.*
 
 Bloques para los otros tres puestos (reemplazan «¿Qué harás?» y «¿Qué buscamos?»):
 
@@ -339,19 +344,19 @@ ENCARGADO(A) DE ALMACÉN
 ¿Qué harás? Supervisar la recepción de contenedores; mantener el sistema de ubicaciones; controlar inventario (Kardex o sistema); coordinar despachos con Ventas; organizar y capacitar al equipo de auxiliares; velar por la seguridad del almacén.
 ¿Qué buscamos? Secundaria completa; experiencia en almacén de ___ años, de los cuales ___ en coordinación o supervisión [VALIDAR]; control de inventarios; Excel básico-intermedio. Deseable: estudios en logística, experiencia con mercadería importada.
 ```
-*Largo: §§*
+*Largo: 519 caracteres con espacios.*
 ```text
 ASESOR(A) DE VENTAS MAYORISTA
 ¿Qué harás? Atender a negocios que compran por cajón y docena; informar precios por volumen y stock; registrar pedidos con exactitud; coordinar el despacho con almacén; mantener y ampliar la cartera de clientes.
 ¿Qué buscamos? Secundaria completa; experiencia en ventas de ___ [VALIDAR]; cálculo por docenas, cajones y descuentos; manejo de WhatsApp para atención comercial. Deseable: experiencia en venta mayorista, cartera de clientes, Excel básico. Idioma chino: deseable, no requisito [VALIDAR].
 ```
-*Largo: §§*
+*Largo: 529 caracteres con espacios.*
 ```text
 VENDEDOR(A) DE MOSTRADOR
 ¿Qué harás? Atender al público que compra por unidad; orientar sobre productos y precios; registrar ventas y cobros [VALIDAR si maneja caja]; mantener la exhibición ordenada; participar en el arqueo e inventario de tienda.
 ¿Qué buscamos? Secundaria completa; experiencia en atención al cliente o ventas en tienda de ___ [VALIDAR]; manejo de dinero y vuelto. Deseable: experiencia en bazar o tienda de productos importados, manejo de caja o POS.
 ```
-*Largo: §§*
+*Largo: 469 caracteres con espacios.*
 
 ### 3.8 Volante A5 (148 × 210 mm, tiro y retiro, sangrado 3 mm; PNG del tiro para WhatsApp)
 
@@ -361,10 +366,12 @@ Vendemos por cajón y por docena.
 [sello] POR TALENTO
 DESTINO: TÚ
 Puestos en Almacén y Ventas
-Sueldo S/ ___ · Distrito ___
-[QR] Escanea y escribe AJI-QR
+Sueldo por encima del mercado
+Lunes a sábado · Distrito ___
+[QR wa.me/51966378988] Escanea y escribe AJI-QR
+WhatsApp 966 378 988
 ```
-*Largo: §§*
+*Largo: 221 caracteres con espacios.*
 
 **Retiro (reverso) — formato ticket térmico largo sobre fondo kraft:**
 ```text
@@ -375,16 +382,16 @@ DETALLE DEL PEDIDO
 1 x Vendedor(a) de mostrador
 (número de vacantes: ___ [VALIDAR])
 -------------------------------
-Sueldo: S/ ___
-Horario: ___
+Sueldo: por encima del mercado (S/ ___)
+Horario: lunes a sábado, ___ a ___
 Lugar: ___
 Fecha límite: ___
 -------------------------------
 Haz tu pedido… de trabajo
-WhatsApp: ___
+WhatsApp: 966 378 988
 Importaciones China AJI
 ```
-*Largo: §§*
+*Largo: 409 caracteres con espacios.*
 > «1 x» es estilo de ticket, no número de vacantes. Si el cliente confirma vacantes, poner la cantidad real; si no, quitar «1 x» y dejar viñetas.
 
 ---
@@ -399,10 +406,11 @@ Importaciones China AJI
 ¡CHAMBA YA!
 Ventas: asesor(a) mayorista · mostrador
 Almacén: auxiliar · encargado(a)
-Sueldo S/ ___ · Distrito ___
-WhatsApp ___
+Sueldo por encima del mercado
+Lunes a sábado · Distrito ___
+WhatsApp 966 378 988
 ```
-*Largo: §§*
+*Largo: 199 caracteres con espacios.*
 Caption:
 ```text
 ¿Buscas chamba? En Importaciones China AJI estamos contratando YA.
@@ -410,18 +418,19 @@ Caption:
 • Ventas: asesor(a) de ventas mayorista y vendedor(a) de mostrador
 • Almacén: auxiliar y encargado(a) de almacén
 
-Sueldo: S/ ___ · Horario: ___ · Distrito: ___
-👉 Escribe AJI-FB al WhatsApp ___
+Sueldo por encima del mercado: S/ ___ · Lunes a sábado · Distrito: ___
+👉 Escribe AJI-FB al WhatsApp 966 378 988
 ```
-*Largo: §§*
+*Largo: 293 caracteres con espacios.*
 
 **Historia 9:16:** foto de la cortina metálica con la cartulina pegada; la cinta cruza la pantalla en el tercio central.
 ```text
-¿BUSCAS CHAMBA? 
+¿BUSCAS CHAMBA?
 La hay, y es YA: Ventas y Almacén en Importaciones China AJI.
-Escríbenos → [enlace a WhatsApp ___]
+Sueldo por encima del mercado.
+Escríbenos → [enlace a wa.me/51966378988]
 ```
-*Largo: §§*
+*Largo: 151 caracteres con espacios.*
 
 **Gancho de reel (0–3 s):** primer plano de una mano que pega una cartulina en la puerta con cinta roja; sonido de cinta. Texto: **«¿BUSCAS CHAMBA?»** Voz: «¿Buscas chamba? Esto se pegó hoy.» → sigue con la cámara entrando a la tienda y al almacén.
 
@@ -434,27 +443,27 @@ Escríbenos → [enlace a WhatsApp ___]
 RECIBES · ORDENAS · DESPACHAS · VENDES
 Crece con AJI
 Ventas y Almacén en Importaciones China AJI
-Postula: WhatsApp ___
+Sueldo por encima del mercado · Postula: WhatsApp 966 378 988
 ```
-*Largo: §§*
+*Largo: 158 caracteres con espacios.*
 Caption:
 ```text
 En una importadora el negocio se aprende caja por caja: se recibe, se ordena, se despacha y se vende.
 
 En Importaciones China AJI buscamos personas para Ventas y Almacén que quieran aprender cómo funciona por dentro. Te capacitamos en nuestros productos [VALIDAR].
 
-Sueldo: S/ ___ · Horario: ___ · Distrito: ___
-👉 Escribe AJI-IG al WhatsApp ___
+Sueldo por encima del mercado: S/ ___ · Lunes a sábado · Distrito: ___
+👉 Escribe AJI-IG al WhatsApp 966 378 988
 ```
-*Largo: §§*
+*Largo: 377 caracteres con espacios.*
 
 **Historia 9:16:** animación de cajas que se apilan una sobre otra (stop motion sencillo); en la última brota el ají.
 ```text
 Cada caja es un escalón.
 Aprende el negocio de la importación en Ventas o Almacén.
-Postula aquí → [enlace a WhatsApp ___]
+Postula aquí → [enlace a wa.me/51966378988]
 ```
-*Largo: §§*
+*Largo: 126 caracteres con espacios.*
 
 **Gancho de reel (0–3 s):** plano lateral fijo; manos apilan cajas una sobre otra en escalera, en ritmo. Texto: **«CADA CAJA ES UN ESCALÓN»**. Voz: «Aquí el negocio se aprende caja por caja.» → continúa con el reel «Un día en el equipo AJI» de la v1.
 
@@ -476,7 +485,8 @@ Postula aquí → [enlace a WhatsApp ___]
 
 ### 5.2 Palabras y frases prohibidas
 - **Discriminatorias:** «buena presencia», «joven», «varón», «señorita», «de 18 a 30 años», «soltero(a)», «sin hijos», «de preferencia de la zona» (como filtro), «contextura», «talla», «que aguante», «fuerte».
-- **Promesas sin respaldo:** «sueldo atractivo», «excelente remuneración», «gana hasta S/…», «línea de carrera asegurada», «estabilidad garantizada», «trabajo fácil», «pago puntual» (solo si el cliente lo confirma y lo puede sostener).
+- **Condiciones que el puesto no tiene (no es por planilla):** «beneficios de ley», «beneficios según régimen», «en planilla», CTS, gratificaciones, EsSalud, vacaciones pagadas, asignación familiar, seguro de vida de ley.
+- **Promesas sin respaldo:** «sueldo atractivo», «excelente remuneración» (vagas; la frase autorizada es «Sueldo por encima del mercado»), «gana hasta S/…», «línea de carrera asegurada», «estabilidad garantizada», «trabajo fácil», «pago puntual» (solo si el cliente lo confirma y lo puede sostener).
 - **Presión indebida:** «urgente» o «últimos cupos» sin fecha real; «disponibilidad total» o «sin horario fijo».
 - **Referencias étnicas o estereotipos:** cualquier juego con «chino/china» aplicado a personas, apodos, acentos imitados, tipografías o símbolos de cliché oriental. «Importaciones China» solo como nombre comercial.
 - **Paternalismo:** «somos una familia» (suele usarse para justificar horas extras no pagadas).
@@ -493,28 +503,34 @@ Postula aquí → [enlace a WhatsApp ___]
 
 ## 6. Datos que faltan para publicar `[VALIDAR]`
 
-**Sin estos cuatro no se publica ninguna pieza** (el insight lo dice: el dato es lo que convence):
+**Confirmados por Izumi (07/12/2026):** WhatsApp 966 378 988 (QR: wa.me/51966378988) · días: lunes a sábado · beneficio principal: «Sueldo por encima del mercado» · modalidad: no es por planilla.
+
+**Sin estos datos no se publica ninguna pieza** (el insight lo dice: el dato es lo que convence):
 
 | Dato | Dónde aparece | Estado |
 |---|---|---|
-| Sueldo por puesto (y esquema de comisión en ventas) | Etiqueta, ticket, caption, WhatsApp, portal | `[VALIDAR]` — no se publica «a tratar» ni rangos inventados |
-| Horario / turnos (incluye domingos, feriados y descargas fuera de horario) | Ticket, caption, portal | `[VALIDAR]` — coordinar con Legal (reporte de jornada de Hisaki) antes de publicarlo |
+| Monto del sueldo por puesto (y esquema de comisión en ventas) | Etiqueta, ticket, caption, WhatsApp, portal | `[VALIDAR]` — «Sueldo por encima del mercado» ya se puede usar; el monto no se inventa. Recomendado: tener a mano el sueldo de referencia con que el cliente compara, por si un postulante o un portal lo cuestiona |
+| Hora de entrada y salida (días ya confirmados: lunes a sábado) | Ticket, caption, portal | `[VALIDAR]` |
 | Distrito y dirección del local y del almacén | Etiqueta, título de portal, volante | `[VALIDAR]` |
-| Número de WhatsApp de postulación (y si es WhatsApp Business) | Todas las piezas, QR | `[VALIDAR]` |
+| Número de WhatsApp de postulación | Todas las piezas, QR | **Confirmado: 966 378 988** · pendiente solo saber si es WhatsApp Business (para la respuesta automática) |
 
 **Otros pendientes:**
 - [ ] Concepto elegido (Izumi / cliente).
 - [ ] Nombre visible al público: «Importaciones China AJI» o «Corporación AJI» (o ambos en portales).
 - [ ] Número de vacantes por puesto y fecha de ingreso (define si se puede decir «YA»).
 - [ ] Fecha límite de la convocatoria.
-- [ ] Beneficios reales: régimen laboral, EPP, capacitación, comisiones. **No se publica ningún beneficio no confirmado.**
+- [ ] Otros beneficios reales: EPP, capacitación, comisiones. **No se publica ningún beneficio no confirmado** y, por indicación de Izumi, ninguno asociado a planilla.
 - [ ] Si saber chino es deseable o no se menciona.
 - [ ] Si existe línea de carrera (condiciona el concepto B).
 - [ ] Logo: archivo original o aprobación de la propuesta de refresco de Shiro.
 - [ ] Autorización de uso de imagen del personal y permiso para grabar en local y almacén.
 - [ ] Fotos reales: caja con cinta, estantería, mostrador (para la pieza estrella en foto).
 - [ ] Tipo de cuenta en redes (empresa/creador) para la música del reel.
+- [ ] Enlaces por canal (opcional, para medir): wa.me/51966378988?text=AJI-FB, ?text=AJI-IG, ?text=AJI-QR, etc. Así el código llega escrito solo.
 - [ ] Presupuesto de pauta, si lo hay (el plan de difusión y los KPIs de la v1, secciones 6 y 7, siguen vigentes; se agrega el código **AJI-PORTAL** para el WhatsApp desde portales).
+
+
+> **Nota para Izumi (advertencia de Hisaki, Legal):** un puesto con **horario fijo de lunes a sábado y control de asistencia**, pagado por **recibo por honorarios**, tiene **riesgo de desnaturalización** (que se considere una relación laboral encubierta). Para Ventas y Almacén, el aviso **no debe prometer condiciones que el contrato no da**, y la modalidad conviene revisarla con Legal. Desde Marketing se cumplió lo primero: ninguna pieza menciona planilla ni beneficios laborales. La decisión sobre la modalidad es de Izumi y el cliente; esta nota solo deja constancia.
 
 ---
 

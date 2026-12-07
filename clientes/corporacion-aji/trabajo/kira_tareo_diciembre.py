@@ -138,6 +138,219 @@ LEYENDA = [
 ]
 
 
+# ===========================================================================
+# RÓTULOS BILINGÜES ES / 中文 (zh-CN) — modo --bilingue (v3). ÚNICO LUGAR.
+# Fuente: glosario de Itachi (trabajo/glosario_es-zh_corporacion-aji.md) y su
+# acta (2.6), corregidos con el significado de LISTAS de CONTROL_ASISTENCIA.
+# Tabla de revisión para Itachi: trabajo/kira_rotulos_es-zh.md (mantener
+# ambos sincronizados). Sin --bilingue nada de esto se usa (salida = v2).
+# Los CÓDIGOS de las celdas (ASIST, TARD., F, en curso...), nombres, IDs y
+# horas NO se traducen.
+# ===========================================================================
+BILINGUE = False
+FUENTE_ZH = "Microsoft YaHei"   # 微软雅黑; si no existe, Excel la sustituye (ver notas)
+RE_CJK = re.compile(r"[　-〿一-鿿＀-￯]")
+
+# Código -> (significado ES según LISTAS de CONTROL_ASISTENCIA, 中文 corto para
+# encabezado, 中文 de la leyenda)
+CODIGOS_ZH = OrderedDict([
+    ("ASIST", ("Asistio a tiempo", "按时出勤", "按时出勤")),
+    ("TARD.", ("Tardanza", "迟到", "迟到")),
+    ("FALTA", ("Falta injustificada", "旷工", "旷工（无正当理由缺勤）")),
+    ("FJ", ("Falta justificada", "有理由缺勤", "有正当理由的缺勤（已获准）")),
+    ("SING", ("Sin ingreso (aun no entraba)", "尚未入职", "尚未入职（该日早于入职日期）")),
+    ("CESADO", ("Ya ceso (en la cuadricula se ve como CES)", "已离职", "已离职（表格中显示为 CES）")),
+    ("DSO", ("Descanso semanal (domingo)", "周休日", "每周休息日（周日）")),
+    ("FER", ("Feriado no laborado", "节假日休息", "节假日休息（未上班）")),
+    ("FERL", ("Feriado laborado (sin canje)", "节假日上班", "节假日上班（未调换）")),
+    ("DSC", ("Descanso por canje de feriado", "调换休息日", "节假日调换后的休息日")),
+    ("DNL", ("Dia no laborable adoptado por la empresa", "公司非工作日", "公司采纳的非工作日")),
+    ("VAC", ("Vacaciones", "年假", "带薪年假")),
+    ("DM", ("Descanso medico", "病假", "病假（医疗休假）")),
+    ("LCG", ("Licencia con goce", "带薪事假", "带薪事假（带薪准假）")),
+    ("LSG", ("Licencia sin goce", "无薪事假", "无薪事假（无薪准假）")),
+    ("LPM", ("Licencia por maternidad", "产假", "产假")),
+    ("LPP", ("Licencia por paternidad", "陪产假", "陪产假")),
+    ("DC", ("Descanso compensatorio (por feriado trabajado)", "补休", "补休（节假日上班的补偿休息）")),
+    ("SUSP", ("Suspension", "停职", "停职")),
+    ("OTRO", ("Otra incidencia de dia completo", "其他全天事项", "其他全天事项")),
+    ("INC", ("Marca incompleta (una sola marca)", "打卡不完整", "打卡不完整（仅一次打卡）")),
+    ("REV", ("Revisar (no vino en feriado canjeado)", "待核查", "待核查（调换节假日当天未到岗）")),
+    ("NC", ("No controla asistencia (no marca)", "免考勤", "免考勤（不打卡）")),
+    ("PEND", ("Pendiente de carga (hoy: aun sin marca, no es falta)", "待导入", "待导入（今日尚无打卡，非缺勤）")),
+])
+# Convenciones de la cuadrícula que no son códigos del libro de RR. HH.
+CONVENCIONES_ZH = [
+    ("I", "Ingreso (1.ª marca del dia)", "上班打卡（当日第一次打卡）"),
+    ("S", "Salida (ultima marca del dia)", "下班打卡（当日最后一次打卡）"),
+    ("HH:MM*", "La celda tiene nota (pasar el mouse)", "单元格有备注（鼠标悬停查看）"),
+    ("en curso / curso", "Jornada de hoy aun no termina (salida y horas provisionales)", "当日上班中（下班时间和工时为暂定）"),
+    ("F", "Falta injustificada (reporte para jefes)", "旷工（主管报告中的写法）"),
+    ("CES", "Ya ceso (= CESADO)", "已离职（= CESADO）"),
+    ("(vacia)", "Dia que aun no ocurre o PEND", "尚未到来的日期或 PEND"),
+]
+MESES_ZH = ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"]
+DIAS_ZH = {"Lunes": "周一", "Martes": "周二", "Miercoles": "周三", "Jueves": "周四",
+           "Viernes": "周五", "Sabado": "周六", "Domingo": "周日"}
+DIAS_CORTO_ZH = ["一", "二", "三", "四", "五", "六", "日"]
+
+ROTULOS_ZH = {
+    # --- Nombres de hoja (se escriben «ES 中文»; máx. 31 caracteres)
+    "LEEME": "说明", "RESUMEN_JEFES": "主管汇总", "ALERTAS": "预警", "BASE_DIARIA": "每日明细",
+    "BASE_MARCACIONES": "打卡记录", "CUADRE_BIOMETRICO": "考勤机核对", "CUADRE_IZUMI": "与Izumi核对",
+    "SUPUESTOS": "计算假设", "CODIGOS": "代码说明", "PLANILLA": "在册员工", "RXH": "劳务费人员",
+    "PERSONAL": "全体人员",
+    # --- Ficha (hoja del mes y reporte para jefes)
+    "N": "序号", "EMPRESA": "公司", "APELLIDOS Y NOMBRES": "姓名", "ID": "考勤号", "DNI": "身份证号",
+    "CONDICION": "用工类型", "PUESTO": "岗位", "FECHA INGRESO": "入职日期", "FECHA CESE": "离职日期",
+    "HORARIO": "上下班时间",
+    # --- Totales del mes (los códigos se completan abajo con CODIGOS_ZH)
+    "MIN TARD.": "迟到分钟数", "MIN INJUST.": "未获批迟到分钟", "HORAS": "工时（毛）",
+    "HORAS NETAS": "净工时", "EXC. REF. (MIN)": "用餐超时（分钟）", "DIAS ASISTIDOS": "出勤天数",
+    "TOTAL DIAS": "计入天数",
+    # --- RESUMEN_JEFES
+    "Personal del mes": "本月人员", "Dias asistidos": "出勤天数", "Faltas": "旷工", "Tardanzas": "迟到次数",
+    "Horas totales": "总工时（毛）", "Minutos de retardo": "迟到分钟数", "FALTAS": "旷工天数",
+    "TARDANZAS": "迟到次数", "HORAS TOTALES": "总工时（毛）", "MINUTOS DE RETARDO": "迟到分钟数",
+    "OTRAS AUSENCIAS": "其他缺勤", "OBSERVACIONES": "备注", "SUBTOTAL PLANILLA": "在册员工小计",
+    "SUBTOTAL RXH": "劳务费人员小计", "TOTAL": "合计", "PARA ATENCION": "需关注",
+    # --- ALERTAS (encabezados y tipos)
+    "FECHA": "日期", "TIPO": "类型", "ID_PERIODO": "任职期编号", "APELLIDOS_Y_NOMBRES": "姓名",
+    "ID_HUELLERO": "考勤号", "DETALLE": "详情", "QUE_HACER": "处理建议",
+    "UNA SOLA MARCA": "仅一次打卡", "3 MARCAS": "三次打卡", "SALIDA ANTICIPADA": "早退",
+    "EXCESO DE REFRIGERIO": "用餐超时", "CORRECCION APLICADA": "已应用更正",
+    "SALIDA POR DEFECTO": "默认下班时间", "JORNADA EN CURSO": "当日上班中",
+    "DIAS SEGUIDOS SIN MARCAS": "连续多日无打卡", "SIN ID DE HUELLERO": "无考勤号",
+    "FICHA INCOMPLETA": "档案不完整", "DIA PENDIENTE": "当日待导入",
+    "ID SIN PERIODO VIGENTE": "考勤号无有效任职期", "ID_PERIODO NO EXISTE": "任职期编号不存在",
+    "REGLA POR CONFIRMAR": "规则待确认", "ID SIN FICHA": "考勤号无档案", "MARCA SIN FICHA": "打卡无档案",
+    "HORARIO > 48 H": "排班超过每周48小时",
+    # --- BASE_DIARIA / BASE_MARCACIONES
+    "MES": "月份", "QUINCENA": "半月", "DIA": "星期", "CODIGO": "代码", "ENTRADA": "上班打卡",
+    "SALIDA_REFRIGERIO": "用餐开始", "RETORNO_REFRIGERIO": "用餐结束", "SALIDA": "下班打卡",
+    "N_MARCAS": "打卡次数", "HORAS_BRUTAS": "毛工时", "REFRIGERIO_MIN": "用餐分钟",
+    "EXCESO_REFRIGERIO_MIN": "用餐超时分钟", "HORAS_NETAS": "净工时", "MIN_TARDANZA_REAL": "实际迟到分钟",
+    "MIN_JUSTIFICADOS": "获批迟到分钟", "MIN_INJUSTIFICADOS": "未获批迟到分钟",
+    "SALIDA_ANTICIPADA_MIN": "早退分钟", "SALIDA_ANTIC_MIN_HORARIO_BIOMETRICO": "早退分钟（考勤机排班）",
+    "ORIGEN": "来源", "OBSERVACION": "说明", "NOTAS": "备注", "PERMISO_MIN_CON_GOCE": "带薪请假分钟",
+    "PERMISO_MIN_SIN_GOCE": "无薪请假分钟", "IMPORTE_REFERENCIAL": "参考扣款（S/）",
+    "HORA": "时间", "ARCHIVO": "文件", "DESCARTADA": "已剔除", "MOTIVO": "原因",
+    "VERIFICACION": "验证方式", "ESTADO": "状态", "OTRO": "其他", "LINEA_DAT": ".dat行号",
+    # --- CUADRE_BIOMETRICO
+    "TARD CANT KIRA": "迟到次数（Kira）", "TARD CANT BIO": "迟到次数（考勤机）",
+    "TARD MIN KIRA": "迟到分钟（Kira）", "TARD MIN BIO": "迟到分钟（考勤机）",
+    "SAL TEMP CANT KIRA (19:30)": "早退次数（Kira，19:30）", "SAL TEMP CANT BIO": "早退次数（考勤机）",
+    "SAL TEMP MIN KIRA (19:30)": "早退分钟（Kira，19:30）", "SAL TEMP MIN BIO": "早退分钟（考勤机）",
+    "DIAS ASIST KIRA": "出勤天数（Kira）", "DIAS ASIST BIO (REAL)": "出勤天数（考勤机实际）",
+    "FALTAS KIRA": "旷工（Kira）", "FALTAS BIO": "缺勤（考勤机）",
+    "SAL TEMP CANT (HORARIO FICHA)": "早退次数（档案排班）", "SAL TEMP MIN (HORARIO FICHA)": "早退分钟（档案排班）",
+    "RESULTADO / CAUSA DE LA DIFERENCIA": "结果／差异原因",
+    # --- CUADRE_IZUMI (detalle; las columnas IZ/K/DIF se generan abajo)
+    "CAUSAS": "原因", "CAUSA": "原因", "COD IZ": "代码（Izumi）", "COD K": "代码（Kira）",
+    "MIN TARD IZ": "迟到分钟（Izumi）", "MIN TARD K": "迟到分钟（Kira）",
+    "MIN INJ IZ": "未获批迟到分钟（Izumi）", "MIN INJ K": "未获批迟到分钟（Kira）",
+    "HORAS IZ": "工时（Izumi）", "HORAS K": "工时（Kira）", "DIF HORAS": "工时差异",
+    "DETALLE POR DIA (solo dias con diferencia)": "每日明细（仅列出有差异的日期）",
+    # --- Reporte para jefes (totales; «Tard.» y «Min. tard.» = solo injustificadas)
+    "Asist.": "出勤天数", "Faltas\n1-15": "旷工\n1-15日", "Faltas\n16-fin": "旷工\n16日-月末",
+    "Faltas\nMES": "旷工\n全月", "Tard.": "未获批迟到次数", "Min. tard.\n1-15": "迟到分钟\n1-15日",
+    "Min. tard.\n16-fin": "迟到分钟\n16日-月末", "Min. tard.\nMES": "迟到分钟\n全月", "Just.": "获批迟到次数",
+    "NOTAS DEL MES": "本月备注",
+    # --- Hoja CODIGOS
+    "SIGNIFICADO": "西班牙语含义", "SIGNIFICADO EN CHINO": "中文含义", "NOTA": "说明",
+    # --- LEEME (etiquetas)
+    "Fecha de proceso": "处理时间", "Script": "脚本", "Libro de RR. HH.": "人事工作簿",
+    "Archivo .dat": ".dat 文件", "Reporte del biometrico": "考勤机报表", "Personal": "人员",
+    "Ultima marca del huellero": "考勤机最后一次打卡", "Dias cerrados hasta": "已结算至",
+    "Dia en curso": "当日（进行中）", "Horarios": "排班", "Tolerancias": "迟到宽限时间",
+    "Alertas": "预警", "Importante": "重要", "Hojas": "工作表", "Idioma": "语言",
+    "LEYENDA": "图例",
+}
+for _c, (_es, _zc, _zl) in CODIGOS_ZH.items():
+    ROTULOS_ZH.setdefault(_c, _zc)
+ROTULOS_ZH.update(DIAS_ZH)
+for _c, _z in (("ASIST", "按时出勤"), ("TARD", "迟到"), ("MIN TARD", "迟到分钟"), ("MIN INJUST", "未获批迟到分钟"),
+               ("FALTA", "旷工"), ("INC", "打卡不完整"), ("SING", "尚未入职"), ("HORAS", "工时（毛）"),
+               ("EXC REF", "用餐超时"), ("DIAS ASIST", "出勤天数"), ("TOTAL DIAS", "计入天数"),
+               ("HORAS NETAS", "净工时"), ("HORAS BRUTAS", "毛工时")):
+    for _suf, _zs in (("IZ", "Izumi"), ("K", "Kira"), ("DIF", "差异")):
+        ROTULOS_ZH[f"{_c} {_suf}"] = f"{_z}（{_zs}）"
+# Descripción de cada hoja en LEEME
+LEEME_HOJAS_ZH = {
+    "MES": "月度考勤表（I = 上班打卡，S = 下班打卡，或当日代码）", "RESUMEN_JEFES": "按员工汇总",
+    "ALERTAS": "人事部需核查的事项", "BASE_DIARIA": "每人每天一行（所有数据的基础）",
+    "BASE_MARCACIONES": ".dat 文件的全部打卡记录（未作修改）",
+    "CUADRE_BIOMETRICO": "与考勤机“统计报表”核对", "CUADRE_IZUMI": "与 TAREO_2026 的差异（按人、按日）",
+    "SUPUESTOS": "规则与假设 [VALIDAR 待确认]", "CODIGOS": "代码说明（中西双语）",
+}
+SIN_TRADUCCION = set()   # control: rótulos pedidos sin entrada en ROTULOS_ZH
+
+
+def B(es, sep="\n"):
+    """Rótulo bilingüe «ES<sep>中文». Sin --bilingue devuelve el texto tal cual (v2)."""
+    if not BILINGUE or es is None:
+        return es
+    zh = ROTULOS_ZH.get(es)
+    if zh is None:
+        SIN_TRADUCCION.add(es)
+        return es
+    return f"{es}{sep}{zh}"
+
+
+def BT(es, zh, sep="  |  "):
+    """Texto libre bilingüe (títulos y notas fijas)."""
+    return f"{es}{sep}{zh}" if BILINGUE else es
+
+
+def HOJA(es):
+    return B(es, " ")[:31]
+
+
+def _ancho_txt(s):
+    """Ancho aproximado en caracteres Calibri: un carácter chino ocupa ~2."""
+    return sum(2 if RE_CJK.match(ch) else 1 for ch in s)
+
+
+def ajustar_bilingue(wb):
+    """Fuente china y anchos/altos para que el texto chino no se corte."""
+    for ws in wb.worksheets:
+        span = {}
+        for rg in ws.merged_cells.ranges:
+            span[(rg.min_row, rg.min_col)] = (rg.max_row - rg.min_row + 1, rg.max_col - rg.min_col + 1)
+        altos = {}
+        for row in ws.iter_rows():
+            for c in row:
+                v = c.value
+                if not isinstance(v, str) or not RE_CJK.search(v):
+                    continue
+                f = c.font
+                c.font = Font(name=FUENTE_ZH, sz=f.sz, b=f.b, i=f.i, color=f.color, u=f.u)
+                filas_m, cols_m = span.get((c.row, c.column), (1, 1))
+                if cols_m > 3 or not c.border.left.style:
+                    continue   # títulos y notas fuera de tabla: desbordan a la derecha
+                sz = (f.sz or 11) / 11.0
+                lineas = v.split("\n")
+                envuelve = bool(c.alignment.wrap_text)
+                if envuelve:
+                    # ancho para la línea china más larga (tope 14 car.: el resto envuelve)
+                    nec = min(max(_ancho_txt(x) for x in lineas if RE_CJK.search(x)), 14) * sz + 1.5
+                else:
+                    nec = min(_ancho_txt(v), 70) * sz + 1.5
+                nec /= cols_m
+                for k in range(cols_m):
+                    col = L(c.column + k)
+                    if (ws.column_dimensions[col].width or 8.43) < nec:
+                        ws.column_dimensions[col].width = round(nec, 1)
+                if envuelve and filas_m == 1:
+                    ancho = sum((ws.column_dimensions[L(c.column + k)].width or 8.43)
+                                for k in range(cols_m)) - 1
+                    n = sum(max(1, math.ceil(_ancho_txt(x) * sz / max(ancho, 1))) for x in lineas)
+                    altos[c.row] = max(altos.get(c.row, 0), n * (f.sz or 11) * 1.45 + 4)
+        for r, h in altos.items():
+            if (ws.row_dimensions[r].height or 15) < h:
+                ws.row_dimensions[r].height = round(h, 1)
+
+
 def font(b=False, color=None, sz=9):
     return Font(bold=b, color=color, size=sz)
 
@@ -958,10 +1171,18 @@ def main():
                     help="Libro de RR. HH. (solo modo v2)")
     ap.add_argument("--modo", choices=("v1", "v2"), default="v2",
                     help="v1 = tareo original (biometrico + ficha); v2 = reglas del CONTROL_ASISTENCIA")
+    ap.add_argument("--bilingue", action="store_true",
+                    help="v3: mismos datos que v2 con rotulos bilingues ES / zh-CN (ROTULOS_ZH)")
     args = ap.parse_args()
-    global VERSION
+    global VERSION, BILINGUE
     v2 = args.modo == "v2"
     VERSION = "kira-2.0" if v2 else "kira-1.0"
+    if args.bilingue:
+        if not v2:
+            ap.error("--bilingue solo se usa con --modo v2")
+        BILINGUE = True
+        VERSION = "kira-3.0 (v2 + rotulos ES/zh-CN)"
+    etiqueta_v = "v3" if BILINGUE else args.modo
     TOT = TOTALES_V2 if v2 else TOTALES
 
     anio, mes = args.anio, args.mes
@@ -972,8 +1193,8 @@ def main():
     dias_periodo = [d for d in dias_mes if d <= corte]
     proceso = datetime.now()
     pref = f"{corte.isoformat()}_{CLIENTE}"
-    ruta_tareo = os.path.join(args.salida_dir, f"{pref}_tareo-{mes_txt.lower()}-kira_{args.modo}.xlsx")
-    ruta_jefes = os.path.join(args.salida_dir, f"{pref}_reporte-asistencia-jefes-kira_{args.modo}.xlsx")
+    ruta_tareo = os.path.join(args.salida_dir, f"{pref}_tareo-{mes_txt.lower()}-kira_{etiqueta_v}.xlsx")
+    ruta_jefes = os.path.join(args.salida_dir, f"{pref}_reporte-asistencia-jefes-kira_{etiqueta_v}.xlsx")
 
     # ---- Insumos
     marcas, invalidas = leer_dat(args.dat)
@@ -1341,24 +1562,53 @@ def main():
             (None, "CUADRE_IZUMI: diferencias con TAREO_2026 (por persona y por dia)"),
             (None, "SUPUESTOS: reglas y supuestos [VALIDAR]"),
         ]
+    if BILINGUE:
+        ws.title = HOJA("LEEME")
+        nuevo = []
+        for i, (a, b) in enumerate(leeme):
+            if i == 0:
+                a = (f"TAREO {mes_txt} {anio} - elaborado por Kira (Sala Planillas y Nomina) - v3 bilingue  |  "
+                     f"{anio}年{MESES_ZH[mes - 1]}考勤汇总表 - Kira（薪资部）编制 - v3 中西双语版")
+            elif a is not None:
+                a = B(a, " ")
+            elif isinstance(b, str) and ": " in b:
+                h, resto = b.split(": ", 1)
+                if h in LEEME_HOJAS_ZH or h == mes_txt:
+                    clave_h = "MES" if h == mes_txt else h
+                    nombre_h = f"{mes_txt} {MESES_ZH[mes - 1]}" if h == mes_txt else HOJA(h)
+                    b = f"{nombre_h}: {resto} / {LEEME_HOJAS_ZH[clave_h]}"
+            nuevo.append((a, b))
+            if i == 1:
+                nuevo.append((B("Idioma", " "),
+                              "Rotulos, encabezados, codigos y notas fijas en espanol y chino simplificado. Los codigos "
+                              "de las celdas (ASIST, TARD., F...), nombres, ID y horas no se traducen; los textos largos "
+                              "de criterio (valores de esta hoja, SUPUESTOS, detalle de ALERTAS) estan en espanol.  |  "
+                              "标签、表头、代码和固定备注为西班牙语和简体中文双语。单元格中的代码（ASIST、TARD.、F 等）、"
+                              "姓名、考勤号和时间不翻译；较长的规则说明（本页数值、计算假设、预警详情）为西班牙语原文。"))
+        nuevo.append((None, f"{HOJA('CODIGOS')}: leyenda de codigos bilingue / {LEEME_HOJAS_ZH['CODIGOS']}"))
+        leeme = nuevo
     for i, (a, b) in enumerate(leeme, 1):
         ws.cell(i, 1, a).font = Font(bold=True, size=10 if i > 1 else 12, color=AZUL if i == 1 else None)
         ws.cell(i, 2, b).alignment = Alignment(wrap_text=True, vertical="top")
     ws.column_dimensions["A"].width = 26
     ws.column_dimensions["B"].width = 120
+    if BILINGUE:
+        ws.column_dimensions["A"].width = 44
+        ws.column_dimensions["B"].width = 140
 
     # ---- Hoja del mes (formato TAREO_2026)
-    ws = wb.create_sheet(mes_txt)
+    ws = wb.create_sheet(f"{mes_txt} {MESES_ZH[mes - 1]}" if BILINGUE else mes_txt)
     estado = f"CARGA PARCIAL (hasta {corte:%d/%m}) - {corte:%d/%m} jornada en curso"
-    titulo(ws, f"TAREO {mes_txt} {anio}", estado)
+    titulo(ws, BT(f"TAREO {mes_txt} {anio}", f"{anio}年{MESES_ZH[mes - 1]}考勤汇总表"),
+           BT(estado, f"部分导入（截至 {corte:%d/%m}）- {corte:%d/%m} 当日上班中"))
     fijas = ["N", "EMPRESA", "APELLIDOS Y NOMBRES", "ID", "DNI", "CONDICION", "PUESTO",
              "FECHA INGRESO", "FECHA CESE", "HORARIO"]
     for j, h in enumerate(fijas, 1):
-        celda(ws, 4, j, h, "azul", font(True, "FFFFFF"))
+        celda(ws, 4, j, B(h), "azul", font(True, "FFFFFF"))
         ws.merge_cells(start_row=4, start_column=j, end_row=6, end_column=j)
     for k, d in enumerate(dias_mes):
         c = 11 + 2 * k
-        celda(ws, 4, c, DIAS_LARGO[d.weekday()], "azul", font(True, "FFFFFF"))
+        celda(ws, 4, c, B(DIAS_LARGO[d.weekday()], " "), "azul", font(True, "FFFFFF"))
         celda(ws, 4, c + 1, None, "azul")
         ws.merge_cells(start_row=4, start_column=c, end_row=4, end_column=c + 1)
         celda(ws, 5, c, datetime(d.year, d.month, d.day), "azul", font(True, "FFFFFF"), fmt="dd/mm")
@@ -1368,7 +1618,7 @@ def main():
         celda(ws, 6, c + 1, "S", "azul2", font(True, "FFFFFF"))
     c0 = 11 + 2 * len(dias_mes)
     for j, h in enumerate(TOT):
-        celda(ws, 4, c0 + j, h, "verde", font(True, "FFFFFF"))
+        celda(ws, 4, c0 + j, B(h), "verde", font(True, "FFFFFF"))
         ws.merge_cells(start_row=4, start_column=c0 + j, end_row=6, end_column=c0 + j)
     fila = 7
     for n, p in enumerate(personas, 1):
@@ -1405,7 +1655,7 @@ def main():
         fila += 1
     # Leyenda
     fila += 2
-    ws.cell(fila, 3, "LEYENDA").font = font(True)
+    ws.cell(fila, 3, B("LEYENDA", " ")).font = font(True)
     for fila_ley in LEYENDA:
         fila += 1
         for (cod, desc), col in zip(fila_ley, (3, 11, 19)):
@@ -1416,10 +1666,19 @@ def main():
             elif cod == "TARD.":
                 c.fill = F["tard"]
             ws.cell(fila, col + 1, desc).font = font()
+            if BILINGUE:   # el chino va en la fila de abajo para no tapar la siguiente columna
+                ws.cell(fila + 1, col + 1, CODIGOS_ZH[cod][2]).font = font(color="595959")
+        if BILINGUE:
+            fila += 1
     fila += 2
     ws.cell(fila, 3, "Hora en rojo con fondo amarillo = tardanza (sin justificar). '*' = tiene nota "
                      "(pasa el mouse por la celda). 'en curso' = la jornada de hoy aun no termina: no "
                      "se calculan horas ni salida. INC = una sola marca (falta entrada o salida).").font = font()
+    if BILINGUE:
+        fila += 1
+        ws.cell(fila, 3, "红字黄底的时间 = 迟到（未获批）。'*' = 有备注（鼠标悬停查看）。'en curso' = 当日上班尚未结束："
+                         "不计算工时和下班时间。INC = 仅一次打卡（缺上班或下班打卡）。I = 上班打卡，S = 下班打卡。"
+                         "代码完整说明见“CODIGOS 代码说明”工作表。").font = font()
     # Anchos como Izumi
     for col, w in zip("ABCDEFGHIJ", (4.5, 13, 39, 5, 10, 11, 29, 10, 10, 31)):
         ws.column_dimensions[col].width = w
@@ -1431,18 +1690,22 @@ def main():
     ws.freeze_panes = "D7"
 
     # ---- RESUMEN_JEFES
-    ws = wb.create_sheet("RESUMEN_JEFES")
-    titulo(ws, f"RESUMEN DEL TAREO - {mes_txt} {anio}",
+    ws = wb.create_sheet(HOJA("RESUMEN_JEFES"))
+    titulo(ws, BT(f"RESUMEN DEL TAREO - {mes_txt} {anio}", f"{anio}年{MESES_ZH[mes - 1]}考勤汇总"),
            f"Estado: CARGA PARCIAL (hasta {corte:%d/%m})   |   Procesado: "
            f"{proceso:%d/%m/%Y %H:%M}   |   Dias cerrados hasta: {corte - timedelta(days=1):%d/%m/%Y}"
            f"   |   {corte:%d/%m}: jornada en curso")
+    if BILINGUE:
+        ws["A3"] = (f"状态：部分导入（截至 {corte:%d/%m}）   |   处理时间：{proceso:%d/%m/%Y %H:%M}   |   "
+                    f"已结算至：{corte - timedelta(days=1):%d/%m/%Y}   |   {corte:%d/%m}：当日上班中")
+        ws["A3"].font = Font(bold=True, color=VERDE, size=10)
     n_pl = sum(1 for p in personas if p["condicion"] == "PLANILLA")
     n_rx = sum(1 for p in personas if p["condicion"] == "RXH")
     T = lambda k, cond=None: sum(p["tot"][k] for p in personas if cond in (None, p["condicion"]))
     cab = ["Personal del mes", "Dias asistidos", "Faltas", "Tardanzas", "Horas totales",
            "Minutos de retardo"]
     for j, h in enumerate(cab, 2):
-        celda(ws, 4, j, h, "azul", font(True, "FFFFFF"))
+        celda(ws, 4, j, B(h), "azul", font(True, "FFFFFF"))
     vals = [f"{len(personas)}  ({n_pl} planilla / {n_rx} RxH)", T("DIAS ASISTIDOS"), T("FALTA"),
             T("TARD."), round(T("HORAS"), 1), T("MIN TARD.")]
     for j, v in enumerate(vals, 2):
@@ -1452,7 +1715,7 @@ def main():
     if v2:
         cab.append("HORAS NETAS")   # HORAS TOTALES = brutas (criterio de Izumi)
     for j, h in enumerate(cab, 1):
-        celda(ws, 7, j, h, "azul", font(True, "FFFFFF"))
+        celda(ws, 7, j, B(h), "azul", font(True, "FFFFFF"))
     fila = 8
     for n, p in enumerate(personas, 1):
         t = p["tot"]
@@ -1476,7 +1739,7 @@ def main():
             celda(ws, fila, j, v, align=Alignment(vertical="center", horizontal="left" if j in (2, 9, 10) else "center"))
         fila += 1
     for etiqueta, cond in (("SUBTOTAL PLANILLA", "PLANILLA"), ("SUBTOTAL RXH", "RXH"), ("TOTAL", None)):
-        vals = [None, etiqueta, None, T("DIAS ASISTIDOS", cond), T("FALTA", cond), T("TARD.", cond),
+        vals = [None, B(etiqueta, " / "), None, T("DIAS ASISTIDOS", cond), T("FALTA", cond), T("TARD.", cond),
                 round(T("HORAS", cond), 1), T("MIN TARD.", cond), None, None]
         if v2:
             vals.append(round(T("HORAS NETAS", cond), 1))
@@ -1484,7 +1747,7 @@ def main():
             celda(ws, fila, j, v, "tot", font(True))
         fila += 1
     fila += 1
-    ws.cell(fila, 1, "PARA ATENCION").font = font(True, sz=10)
+    ws.cell(fila, 1, B("PARA ATENCION", " ")).font = font(True, sz=10)
     top = max(personas, key=lambda x: x["tot"]["MIN TARD."])
     faltas = [p for p in personas if p["tot"]["FALTA"]]
     incs = [p for p in personas if p["tot"]["INC"]]
@@ -1495,22 +1758,37 @@ def main():
                   f"{p['nombre']} ({p['tot']['INC']} dias)" for p in incs) or "ninguno"),
               f"El {corte:%d/%m} esta en curso: no se marca falta a quien aun no marca (PEND).",
               "Las faltas y tardanzas pueden cambiar si RR. HH. registra justificaciones o tolerancias."]
+    if BILINGUE:
+        lineas_zh = [f"迟到分钟最多：{top['nombre']}（{top['tot']['MIN TARD.']} 分钟）",
+                     "有旷工记录：" + ("，".join(f"{p['nombre']}（{p['tot']['FALTA']}）" for p in faltas) or "无"),
+                     "打卡不完整（不计工时）：" + ("，".join(f"{p['nombre']}（{p['tot']['INC']} 天）"
+                                                    for p in incs) or "无"),
+                     f"{corte:%d/%m} 当日上班中：尚未打卡者不记为旷工（PEND）。",
+                     "如人事部登记了请假证明或宽限时间，旷工和迟到数据可能会变化。"]
+        lineas = [x for par in zip(lineas, lineas_zh) for x in par]
     for t_ in lineas:
         fila += 1
         ws.cell(fila, 2, t_).font = font(sz=10)
     for col, w in zip("ABCDEFGHIJ", (5, 40, 11, 10, 8, 10, 10, 12, 18, 40)):
         ws.column_dimensions[col].width = w
+    if BILINGUE:
+        ws.column_dimensions["K"].width = 10
 
     # ---- ALERTAS
-    ws = wb.create_sheet("ALERTAS")
-    titulo(ws, f"Alertas ({len(alertas)})", "Corrige en el libro CONTROL_ASISTENCIA y vuelve a procesar.")
-    tabla(ws, 4, ["FECHA", "TIPO", "ID_PERIODO", "APELLIDOS_Y_NOMBRES", "ID_HUELLERO", "DETALLE",
-                  "QUE_HACER"], alertas, [11, 22, 11, 36, 12, 90, 60])
+    ws = wb.create_sheet(HOJA("ALERTAS"))
+    titulo(ws, BT(f"Alertas ({len(alertas)})", f"预警（{len(alertas)}）"),
+           BT("Corrige en el libro CONTROL_ASISTENCIA y vuelve a procesar.",
+              "请在 CONTROL_ASISTENCIA 工作簿中更正后重新处理。"))
+    if BILINGUE:
+        alertas = [[a[0], B(a[1], " / ")] + list(a[2:]) for a in alertas]
+    tabla(ws, 4, [B(h) for h in ("FECHA", "TIPO", "ID_PERIODO", "APELLIDOS_Y_NOMBRES", "ID_HUELLERO",
+                                 "DETALLE", "QUE_HACER")], alertas, [11, 22, 11, 36, 12, 90, 60])
 
     # ---- BASE_DIARIA (periodo 01..corte)
-    ws = wb.create_sheet("BASE_DIARIA")
-    titulo(ws, f"Base diaria {mes_txt.lower()} {anio} (01-{corte:%d/%m})",
-           "Un dia por trabajador. Es la base de todas las hojas.")
+    ws = wb.create_sheet(HOJA("BASE_DIARIA"))
+    titulo(ws, BT(f"Base diaria {mes_txt.lower()} {anio} (01-{corte:%d/%m})",
+                  f"{anio}年{MESES_ZH[mes - 1]}每日明细（01-{corte:%d/%m}）"),
+           BT("Un dia por trabajador. Es la base de todas las hojas.", "每人每天一行，是所有工作表的数据基础。"))
     cab = ["FECHA", "MES", "QUINCENA", "DIA", "ID_HUELLERO", "DNI", "APELLIDOS_Y_NOMBRES",
            "CONDICION", "EMPRESA", "CODIGO", "ENTRADA", "SALIDA_REFRIGERIO", "RETORNO_REFRIGERIO",
            "SALIDA", "N_MARCAS", "HORAS_BRUTAS", "REFRIGERIO_MIN", "EXCESO_REFRIGERIO_MIN",
@@ -1536,15 +1814,17 @@ def main():
                           " | ".join(r["nota"]) or None])
             if v2:
                 filas[-1] += [p["id_periodo"], r["perm_cg"], r["perm_sg"], round(r["importe"], 2)]
-    tabla(ws, 4, cab, filas, [11, 8, 8, 5, 9, 10, 36, 10, 16, 8, 9, 9, 9, 9, 7, 8, 8, 8, 8, 8, 8, 8,
+    tabla(ws, 4, [B(h) for h in cab], filas, [11, 8, 8, 5, 9, 10, 36, 10, 16, 8, 9, 9, 9, 9, 7, 8, 8, 8, 8, 8, 8, 8,
                               8, 10, 18, 60, 60, 10, 9, 9, 10], {1: "dd/mm/yyyy"})
 
     # ---- BASE_MARCACIONES
-    ws = wb.create_sheet("BASE_MARCACIONES")
-    titulo(ws, f"Marcaciones del huellero ({os.path.basename(args.dat)}, sin cambios)",
-           f"DESCARTADA = SI cuando es una marca repetida (< {DUPLICADO_SEG // 60} min). " +
-           ("ID_PERIODO = periodo de PERIODOS_LABORALES vigente en la fecha de la marca." if v2 else
-            "ID_PERIODO lo asigna el libro de RR. HH. de Izumi (no disponible)."))
+    ws = wb.create_sheet(HOJA("BASE_MARCACIONES"))
+    titulo(ws, BT(f"Marcaciones del huellero ({os.path.basename(args.dat)}, sin cambios)",
+                  f"考勤机打卡记录（{os.path.basename(args.dat)}，未作修改）"),
+           BT(f"DESCARTADA = SI cuando es una marca repetida (< {DUPLICADO_SEG // 60} min). " +
+              ("ID_PERIODO = periodo de PERIODOS_LABORALES vigente en la fecha de la marca." if v2 else
+               "ID_PERIODO lo asigna el libro de RR. HH. de Izumi (no disponible)."),
+              f"DESCARTADA = SI 表示重复打卡（间隔 < {DUPLICADO_SEG // 60} 分钟）。ID_PERIODO = 打卡日期有效的任职期。"))
 
     def periodo_de(m):
         if not v2:
@@ -1559,22 +1839,25 @@ def main():
               os.path.basename(args.dat), m["descartada"], m["motivo"], m["verif"],
               m["estado"], m["codigo"], m["otro"], m["linea"]]
              for m in sorted(marcas, key=lambda m: (m["ts"], int(m["id"])))]
-    tabla(ws, 4, ["ID_HUELLERO", "FECHA", "HORA", "ID_PERIODO", "APELLIDOS_Y_NOMBRES", "ARCHIVO",
-                  "DESCARTADA", "MOTIVO", "VERIFICACION", "ESTADO", "CODIGO", "OTRO", "LINEA_DAT"],
+    tabla(ws, 4, [B(h) for h in ("ID_HUELLERO", "FECHA", "HORA", "ID_PERIODO", "APELLIDOS_Y_NOMBRES",
+                                 "ARCHIVO", "DESCARTADA", "MOTIVO", "VERIFICACION", "ESTADO", "CODIGO",
+                                 "OTRO", "LINEA_DAT")],
           filas, [11, 11, 10, 11, 36, 28, 11, 30, 12, 8, 8, 6, 10], {2: "dd/mm/yyyy"})
 
     # ---- CUADRE_BIOMETRICO
-    ws = wb.create_sheet("CUADRE_BIOMETRICO")
-    titulo(ws, "Cuadre contra el 'Reporte Estadistico' del biometrico (01-07/12)",
-           "Tardanzas y salidas tempranas comparables con el horario del equipo (09:30-19:30, L-S). "
-           "Ultimas columnas: salida temprana con el horario de la ficha (lo que usa el tareo).")
+    ws = wb.create_sheet(HOJA("CUADRE_BIOMETRICO"))
+    titulo(ws, BT("Cuadre contra el 'Reporte Estadistico' del biometrico (01-07/12)",
+                  "与考勤机“统计报表”核对（01-07/12）"),
+           BT("Tardanzas y salidas tempranas comparables con el horario del equipo (09:30-19:30, L-S). "
+              "Ultimas columnas: salida temprana con el horario de la ficha (lo que usa el tareo).",
+              "按考勤机排班（09:30-19:30，周一至周六）可比较的迟到和早退。最后几列：按档案排班计算的早退（考勤汇总表采用）。"))
     cab = ["ID", "TARD CANT KIRA", "TARD CANT BIO", "TARD MIN KIRA", "TARD MIN BIO",
            "SAL TEMP CANT KIRA (19:30)", "SAL TEMP CANT BIO", "SAL TEMP MIN KIRA (19:30)",
            "SAL TEMP MIN BIO", "DIAS ASIST KIRA", "DIAS ASIST BIO (REAL)", "FALTAS KIRA",
            "FALTAS BIO", "SAL TEMP CANT (HORARIO FICHA)", "SAL TEMP MIN (HORARIO FICHA)",
            "RESULTADO / CAUSA DE LA DIFERENCIA"]
-    tot = ["TOTAL"] + [sum((f[j] or 0) for f in cuadre_bio) for j in range(1, 15)] + [None]
-    tabla(ws, 4, cab, cuadre_bio + [tot], [6] + [10] * 14 + [110])
+    tot = [B("TOTAL", " / ")] + [sum((f[j] or 0) for f in cuadre_bio) for j in range(1, 15)] + [None]
+    tabla(ws, 4, [B(h) for h in cab], cuadre_bio + [tot], [6] + [10] * 14 + [110])
     for i, f in enumerate(cuadre_bio, 5):
         for a, b in ((2, 3), (4, 5), (6, 7), (8, 9), (10, 11), (12, 13)):
             ok = f[a - 1] == f[b - 1]
@@ -1585,8 +1868,13 @@ def main():
     ws.row_dimensions[4].height = 45
 
     # ---- CUADRE_IZUMI
-    ws = wb.create_sheet("CUADRE_IZUMI")
-    titulo(ws, "Cuadre contra TAREO_2026 de Izumi (hoja del mes y BASE_DIARIA)",
+    ws = wb.create_sheet(HOJA("CUADRE_IZUMI"))
+    if BILINGUE:
+        ws["A3"] = ("IZ = Izumi，K = Kira，DIF = 差异（Kira − Izumi）。HORAS 两边均为毛工时（Izumi 标准）。"
+                    "下方为每日明细（仅有差异时）及原因。")
+        ws["A3"].font = Font(bold=True, color=VERDE, size=10)
+    titulo(ws, BT("Cuadre contra TAREO_2026 de Izumi (hoja del mes y BASE_DIARIA)",
+                  "与 Izumi 的 TAREO_2026 核对（月表和 BASE_DIARIA）"),
            ("IZ = Izumi, K = Kira, DIF = Kira - Izumi. HORAS = horas brutas en ambos (criterio de Izumi); "
             "HORAS NETAS IZ = suma de HORAS_NETAS de su BASE_DIARIA. Abajo, el detalle por dia (solo si hay "
             "diferencia) y su causa." if v2 else
@@ -1596,19 +1884,19 @@ def main():
               "EXC REF", "DIAS ASIST", "TOTAL DIAS", "HORAS NETAS" if v2 else "HORAS BRUTAS"):
         cab += [f"{c} IZ", f"{c} K", f"{c} DIF"]
     cab.append("CAUSAS")
-    totf = ["TOTAL", None] + [round(sum(f[j] or 0 for f in cuadre_izumi), 2)
-                              for j in range(2, len(cab) - 1)] + [None]
-    tabla(ws, 4, cab, cuadre_izumi + [totf], [6, 10] + [6.5] * 36 + [90])
+    totf = [B("TOTAL", " / "), None] + [round(sum(f[j] or 0 for f in cuadre_izumi), 2)
+                                        for j in range(2, len(cab) - 1)] + [None]
+    tabla(ws, 4, [B(h) for h in cab], cuadre_izumi + [totf], [6, 10] + [6.5] * 36 + [90])
     for i, f in enumerate(cuadre_izumi + [totf], 5):
         for j in range(4, 3 + 36, 3):
             ws.cell(i, j + 1).fill = F["ok"] if not f[j] else F["dif"]
     ws.row_dimensions[4].height = 30
     fila = 7 + len(cuadre_izumi)
-    ws.cell(fila, 1, "DETALLE POR DIA (solo dias con diferencia)").font = font(True, sz=10)
+    ws.cell(fila, 1, B("DETALLE POR DIA (solo dias con diferencia)", "  |  ")).font = font(True, sz=10)
     cabd = ["FECHA", "ID", "COD IZ", "COD K", "MIN TARD IZ", "MIN TARD K", "MIN INJ IZ",
             "MIN INJ K", "HORAS IZ", "HORAS K", "DIF HORAS", "CAUSA"]
     for j, h in enumerate(cabd, 1):
-        celda(ws, fila + 1, j, h, "azul", font(True, "FFFFFF"))
+        celda(ws, fila + 1, j, B(h), "azul", font(True, "FFFFFF"))
     for i, f in enumerate(dif_izumi, fila + 2):
         for j, v in enumerate(f, 1):
             celda(ws, i, j, datetime.combine(v, time()) if isinstance(v, date) else v,
@@ -1616,7 +1904,7 @@ def main():
     ws.freeze_panes = "C5"
 
     # ---- SUPUESTOS
-    ws = wb.create_sheet("SUPUESTOS")
+    ws = wb.create_sheet(HOJA("SUPUESTOS"))
     sup = [
         "1. Periodo: 01/12 al 07/12/2026. Dias cerrados: 01-06/12. 07/12 en curso (descarga de la manana).",
         "2. Entrada 09:30 confirmada en 'Reporte de Excepciones' (hora - retardo = 09:30 en todos los casos). "
@@ -1680,8 +1968,12 @@ def main():
             "16. Normativa: jornada maxima 8 h diarias / 48 h semanales (Const. art. 25; D.S. 007-2002-TR); "
             "sobretiempo +25 % / +35 % (D.S. 007-2002-TR, art. 10). Verificar vigencia.",
         ]
-    ws["A1"] = "SUPUESTOS Y CRITERIOS"
+    ws["A1"] = BT("SUPUESTOS Y CRITERIOS", "计算假设与标准")
     ws["A1"].font = Font(bold=True, color=AZUL, size=12)
+    if BILINGUE:
+        ws["A2"] = ("Los criterios se presentan en su texto original en espanol; [VALIDAR] = por confirmar con el "
+                    "cliente.  |  以下条目为西班牙语原文（技术标准）；[VALIDAR 待确认] = 需与客户确认。")
+        ws["A2"].font = Font(italic=True, color=VERDE, size=10)
     for i, s in enumerate(sup, 3):
         ws.cell(i, 1, s).alignment = Alignment(wrap_text=True, vertical="top")
     ws.column_dimensions["A"].width = 150
