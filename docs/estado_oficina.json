@@ -1,6 +1,6 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-07T09:23:14-05:00",
+  "actualizado": "2026-12-07T09:23:46-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
@@ -22,18 +22,18 @@
     {
       "id": "especialista-talento",
       "nombre": "Teru",
-      "estado": "trabajando",
-      "tarea": "Documentación de Talento y Cultura",
+      "estado": "descansando",
+      "tarea": "Sin tarea asignada",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T09:17:59-05:00"
+      "desde": "2026-12-07T09:23:46-05:00"
     },
     {
       "id": "especialista-legal-comercial",
       "nombre": "Hisaki",
-      "estado": "cafeteria",
-      "tarea": "Pausa: espera a Teru para cuadrar el índice",
+      "estado": "descansando",
+      "tarea": "Sin tarea asignada",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T09:23:14-05:00"
+      "desde": "2026-12-07T09:23:46-05:00"
     },
     {
       "id": "especialista-marketing",
@@ -61,6 +61,12 @@
     }
   ],
   "historial": [
+    {
+      "fecha": "2026-12-07T09:23:46-05:00",
+      "agente": "especialista-talento",
+      "cliente": "corporacion-aji",
+      "entrega": "Documentación de Talento y Cultura (6 documentos)"
+    },
     {
       "fecha": "2026-12-07T09:23:14-05:00",
       "agente": "especialista-legal-comercial",
