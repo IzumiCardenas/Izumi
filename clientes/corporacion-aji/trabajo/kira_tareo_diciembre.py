@@ -36,9 +36,34 @@ Reglas de cálculo (detalle en la hoja SUPUESTOS y en kira_notas_tareo.md):
     refrigerio marcado (2.ª a 3.ª marca). Exceso de refrigerio > 30 min.
   - Redondeo a 2 decimales solo al final (totales).
 
+MODO v2 (por defecto desde el 07/12/2026): la fuente de verdad es el libro de
+RR. HH. insumos/referencia_izumi/CONTROL_ASISTENCIA_2026.xlsx (solo lectura):
+  - PERIODOS_LABORALES: personas del mes (un periodo = una fila), ID del
+    huellero, condición PLANILLA/RXH, COD_HORARIO, ingreso/cese (antes del
+    ingreso = SING; después del cese = CESADO, nunca FALTA), CONTROLA_ASISTENCIA
+    (NO = NC) y SIN_MARCA_SALIDA (SI = salida por defecto = fin del horario).
+  - CONFIGURACION_HORARIOS: entrada/salida L-V y sábado, día de descanso y
+    refrigerio máximo por COD_HORARIO.
+  - CONFIGURACION_TARDANZAS: la fila con VIGENTE_DESDE más reciente (no futura)
+    para cada día: TOLERANCIA_MIN, FORMA_DE_CONTAR (DESDE_ENTRADA = dentro de la
+    tolerancia no hay tardanza y, si se pasa, cuentan todos los minutos;
+    SOLO_EXCESO = cuentan solo los minutos sobre la tolerancia), IMPORTE_POR_MINUTO
+    y APLICA_A (PLANILLA / PLANILLA Y RXH / NINGUNO).
+  - CONFIGURACION_GENERAL: SEPARACION_MIN_MARCAS (marcas repetidas) y
+    DIAS_ALERTA_SIN_MARCAS.
+  - CALENDARIO_FERIADOS (FER / FERL / DSC / DNL / REV), BASE_INCIDENCIAS (código
+    de día completo; ANULADO no se aplica), BASE_PERMISOS (minutos con/sin goce;
+    no anulan la tardanza), BASE_JUSTIFICANTES (minutos justificados; vacío =
+    todos) y BASE_CORRECCIONES (reemplazan la marca; la original no se toca).
+  - HORAS = horas brutas (última - primera marca), igual que la columna HORAS de
+    Izumi; HORAS NETAS (descuenta el refrigerio marcado) va en columna aparte.
+  - Día de corte: quien marcó entrada queda PROVISIONAL con salida asumida = fin
+    del horario (igual que Izumi); quien no marcó queda PEND.
+  MODO v1: reproduce el tareo v1 (solo biométrico + ficha del TAREO_2026).
+
 Uso (desde la raíz del repo):
   python3 clientes/corporacion-aji/trabajo/kira_tareo_diciembre.py \
-      [--corte 2026-12-07] [--anio 2026 --mes 12]
+      [--modo v2|v1] [--corte 2026-12-07] [--anio 2026 --mes 12]
 """
 
 import argparse
@@ -54,7 +79,7 @@ from openpyxl.comments import Comment
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter as L
 
-VERSION = "kira-1.0"
+VERSION = "kira-1.0"          # se reemplaza por kira-2.0 en modo v2 (ver main)
 AQUI = os.path.dirname(os.path.abspath(__file__))
 CLIENTE_DIR = os.path.normpath(os.path.join(AQUI, ".."))
 CLIENTE = "corporacion-aji"
@@ -239,7 +264,8 @@ def leer_referencia_izumi(ruta, hoja_mes, anio, mes):
             continue
         if r[0].year == anio and r[0].month == mes and r[5] not in (None, ""):
             base[(str(r[5]), r[0].date())] = {
-                "codigo": r[10], "horas": r[19] or 0, "min_tard": r[20] or 0,
+                "codigo": r[10], "horas": r[19] or 0, "brutas": r[16] or 0,
+                "entrada": r[11], "salida": r[14], "min_tard": r[20] or 0,
                 "min_just": r[21] or 0, "min_injust": r[22] or 0, "sal_ant": r[23] or 0,
                 "origen": r[28], "obs": r[29] or "", "notas": r[30] or ""}
     wb.close()
@@ -429,6 +455,452 @@ def totales_persona(dias):
 
 
 # ---------------------------------------------------------------------------
+# MODO v2: libro de RR. HH. CONTROL_ASISTENCIA (fuente de verdad)
+# ---------------------------------------------------------------------------
+TOTALES_V2 = TOTALES + ["HORAS NETAS"]
+DIAS_SEMANA_ES = {"LUNES": 0, "MARTES": 1, "MIERCOLES": 2, "JUEVES": 3, "VIERNES": 4,
+                  "SABADO": 5, "DOMINGO": 6}
+CODIGOS_DIA_COMPLETO = {"FJ", "DM", "VAC", "LCG", "LSG", "LPM", "LPP", "DC", "SUSP", "OTRO",
+                        "DSC", "DNL"}
+
+
+def _d(v):
+    if isinstance(v, datetime):
+        return v.date()
+    if isinstance(v, date):
+        return v
+    return None
+
+
+def _t2m(v):
+    """time/datetime -> minutos del día (None si vacío)."""
+    if isinstance(v, datetime):
+        v = v.time()
+    if isinstance(v, time):
+        return v.hour * 60 + v.minute
+    return None
+
+
+def _txt(v):
+    if v is None or (isinstance(v, str) and (not v.strip() or v.startswith("="))):
+        return None
+    return str(v).strip()
+
+
+def _filas(ws, fila_cab=4):
+    """Devuelve (cabecera, filas como dict) de una hoja del CONTROL (encabezado en la fila 4)."""
+    filas = list(ws.iter_rows(values_only=True))
+    # Encabezado = primera fila con 2 o más textos (las filas 1-2 son título y ayuda)
+    fila_cab = next((i + 1 for i, f in enumerate(filas[:8])
+                     if sum(isinstance(v, str) and bool(v.strip()) for v in f) >= 2), fila_cab)
+    cab = [str(c).strip() if c is not None else "" for c in filas[fila_cab - 1]]
+    res = []
+    for f in filas[fila_cab:]:
+        if not any(v is not None for v in f):
+            continue
+        res.append({cab[j]: f[j] for j in range(min(len(cab), len(f))) if cab[j]})
+    return res
+
+
+def leer_control(ruta):
+    """Lee el libro CONTROL_ASISTENCIA (solo lectura). Ignora las columnas con fórmulas."""
+    wb = openpyxl.load_workbook(ruta, read_only=True)
+    c = {}
+    gen = {}
+    for f in _filas(wb["CONFIGURACION_GENERAL"], 3):
+        if f.get("PARAMETRO"):
+            gen[str(f["PARAMETRO"]).strip()] = f.get("VALOR")
+    c["general"] = gen
+    c["horarios"] = {}
+    for f in _filas(wb["CONFIGURACION_HORARIOS"], 3):
+        cod = _txt(f.get("COD_HORARIO"))
+        if not cod:
+            continue
+        desc = _txt(f.get("DIA_DESCANSO")) or "DOMINGO"
+        lv = (_t2m(f.get("ENTRADA_LV")), _t2m(f.get("SALIDA_LV")))
+        sab = (_t2m(f.get("ENTRADA_SAB")), _t2m(f.get("SALIDA_SAB")))
+        dias = {}
+        for wd in range(7):
+            if wd == DIAS_SEMANA_ES.get(desc.upper(), 6):
+                continue
+            rango = sab if wd == 5 else lv
+            if wd == 6:   # domingo laborable: se asume el horario L-V [VALIDAR]
+                rango = lv
+            if rango[0] is not None and rango[1] is not None:
+                dias[wd] = rango
+        c["horarios"][cod] = {"desc": _txt(f.get("DESCRIPCION")) or cod, "dias": dias,
+                              "ref_max": int(f.get("REFRIGERIO_MAX_MIN") or REFRIGERIO_PERMITIDO_MIN),
+                              "descanso": desc}
+    c["tardanzas"] = sorted(
+        [{"desde": _d(f.get("VIGENTE_DESDE")), "tol": int(f.get("TOLERANCIA_MIN") or 0),
+          "forma": (_txt(f.get("FORMA_DE_CONTAR")) or "DESDE_ENTRADA").upper(),
+          "importe": float(f.get("IMPORTE_POR_MINUTO") or 0),
+          "aplica": (_txt(f.get("APLICA_A")) or "PLANILLA Y RXH").upper(),
+          "obs": _txt(f.get("OBSERVACIONES")) or ""}
+         for f in _filas(wb["CONFIGURACION_TARDANZAS"], 3) if _d(f.get("VIGENTE_DESDE"))],
+        key=lambda x: x["desde"])
+    c["feriados"] = {}
+    for f in _filas(wb["CALENDARIO_FERIADOS"]):
+        d = _d(f.get("FECHA"))
+        if d:
+            c["feriados"][d] = {"nombre": _txt(f.get("NOMBRE")), "tipo": (_txt(f.get("TIPO")) or "").upper(),
+                                "decision": (_txt(f.get("DECISION_EMPRESA")) or "").upper(),
+                                "canje": _d(f.get("FECHA_DESCANSO_CANJE"))}
+    c["canjes"] = {v["canje"]: k for k, v in c["feriados"].items() if v["canje"]}
+    c["periodos"] = []
+    for f in _filas(wb["PERIODOS_LABORALES"]):
+        idp = _txt(f.get("ID_PERIODO"))
+        if not idp:
+            continue
+        hue = f.get("ID_HUELLERO")
+        hue = None if hue in (None, "") else str(int(float(hue)))
+        c["periodos"].append({
+            "id_periodo": idp, "dni": _txt(f.get("DNI")), "nombre": _txt(f.get("APELLIDOS_Y_NOMBRES")),
+            "id": hue, "empresa": _txt(f.get("EMPRESA")),
+            "condicion": (_txt(f.get("CONDICION")) or "").upper() or None,
+            "puesto": _txt(f.get("PUESTO")), "cod_horario": _txt(f.get("COD_HORARIO")) or "H1",
+            "ingreso": _d(f.get("FECHA_INGRESO")), "cese": _d(f.get("FECHA_CESE")),
+            "controla": (_txt(f.get("CONTROLA_ASISTENCIA")) or "SI").upper() != "NO",
+            "sin_salida": (_txt(f.get("SIN_MARCA_SALIDA")) or "NO").upper() == "SI"})
+    c["incidencias"] = [
+        {"id_periodo": _txt(f.get("ID_PERIODO")), "codigo": (_txt(f.get("CODIGO")) or "").upper(),
+         "desde": _d(f.get("FECHA_DESDE")), "hasta": _d(f.get("FECHA_HASTA")) or _d(f.get("FECHA_DESDE")),
+         "motivo": _txt(f.get("MOTIVO")) or "", "estado": (_txt(f.get("ESTADO")) or "").upper()}
+        for f in _filas(wb["BASE_INCIDENCIAS"]) if _txt(f.get("ID_PERIODO")) and _d(f.get("FECHA_DESDE"))]
+    c["permisos"] = [
+        {"id_periodo": _txt(f.get("ID_PERIODO")), "fecha": _d(f.get("FECHA")),
+         "sal": _t2m(f.get("HORA_SALIDA")), "ret": _t2m(f.get("HORA_RETORNO")),
+         "tipo": (_txt(f.get("TIPO")) or "PERMISO").upper(), "goce": (_txt(f.get("GOCE")) or "").upper(),
+         "motivo": _txt(f.get("MOTIVO")) or "", "estado": (_txt(f.get("ESTADO")) or "").upper()}
+        for f in _filas(wb["BASE_PERMISOS"]) if _txt(f.get("ID_PERIODO")) and _d(f.get("FECHA"))]
+    c["justificantes"] = [
+        {"id_periodo": _txt(f.get("ID_PERIODO")), "fecha": _d(f.get("FECHA")),
+         "min": None if f.get("MINUTOS_JUSTIFICADOS") in (None, "") else int(f.get("MINUTOS_JUSTIFICADOS")),
+         "motivo": _txt(f.get("MOTIVO")) or ""}
+        for f in _filas(wb["BASE_JUSTIFICANTES"]) if _txt(f.get("ID_PERIODO")) and _d(f.get("FECHA"))]
+    c["correcciones"] = [
+        {"id_periodo": _txt(f.get("ID_PERIODO")), "fecha": _d(f.get("FECHA")),
+         "entrada": f.get("ENTRADA"), "sal_ref": f.get("SALIDA_REFRIGERIO"),
+         "ret_ref": f.get("RETORNO_REFRIGERIO"), "salida": f.get("SALIDA"),
+         "motivo": _txt(f.get("MOTIVO")) or "", "autoriza": _txt(f.get("AUTORIZA"))}
+        for f in _filas(wb["BASE_CORRECCIONES"]) if _txt(f.get("ID_PERIODO")) and _d(f.get("FECHA"))]
+    wb.close()
+    return c
+
+
+def regla_tardanza(ctrl, d):
+    """Fila de CONFIGURACION_TARDANZAS vigente el día d (VIGENTE_DESDE más reciente <= d)."""
+    vig = [t for t in ctrl["tardanzas"] if t["desde"] <= d]
+    return vig[-1] if vig else {"desde": None, "tol": 0, "forma": "DESDE_ENTRADA", "importe": 0,
+                                "aplica": "PLANILLA Y RXH", "obs": ""}
+
+
+def personas_v2(ctrl, anio, mes, ndias):
+    """Periodos laborales que se cruzan con el mes, ordenados por nombre (como Izumi)."""
+    ini, fin = date(anio, mes, 1), date(anio, mes, ndias)
+    res = []
+    for per in ctrl["periodos"]:
+        if per["ingreso"] and per["ingreso"] > fin:
+            continue
+        if per["cese"] and per["cese"] < ini:
+            continue
+        p = dict(per)
+        h = ctrl["horarios"].get(p["cod_horario"])
+        p["horario"] = h["desc"] if h else p["cod_horario"]
+        p["horario_dict"] = h["dias"] if h else {wd: HORARIO_BIOMETRICO for wd in range(6)}
+        p["ref_max"] = h["ref_max"] if h else REFRIGERIO_PERMITIDO_MIN
+        p["inc"] = [x for x in ctrl["incidencias"] if x["id_periodo"] == p["id_periodo"]]
+        p["perm"] = [x for x in ctrl["permisos"] if x["id_periodo"] == p["id_periodo"]]
+        p["just"] = [x for x in ctrl["justificantes"] if x["id_periodo"] == p["id_periodo"]]
+        p["corr"] = [x for x in ctrl["correcciones"] if x["id_periodo"] == p["id_periodo"]]
+        res.append(p)
+    res.sort(key=lambda x: (x["nombre"] or ""))
+    return res
+
+
+def _ts(d, v):
+    """Hora corregida (time) -> datetime del día d."""
+    if isinstance(v, datetime):
+        v = v.time()
+    return datetime.combine(d, v) if isinstance(v, time) else None
+
+
+def calcular_dia_v2(p, d, marcas_dia, corte, ctrl):
+    """Registro diario con las reglas del libro CONTROL_ASISTENCIA (modo v2)."""
+    wd = d.weekday()
+    horario = p["horario_dict"]
+    r = OrderedDict(fecha=d, codigo="", entrada=None, sal_ref=None, ret_ref=None, salida=None,
+                    n=len(marcas_dia), brutas=0.0, ref_min=0, exc_ref=0, netas=0.0,
+                    min_tard=0, min_just=0, min_injust=0, tard_bruto=0, sal_ant=0, sal_ant_bio=0,
+                    perm_cg=0, perm_sg=0, importe=0.0, provisional=False,
+                    origen=None, obs=[], nota=[], celda_i="", celda_s="", estilo=None,
+                    presente=False, cerrado=d < corte)
+    if d > corte:
+        return r
+
+    def dia_completo(cod, celda=None):
+        r["codigo"] = cod
+        r["celda_i"] = r["celda_s"] = celda or cod
+        return r
+
+    laborable = wd in horario
+    if not p["controla"]:
+        return dia_completo("NC" if laborable else "DSO")
+    if p["ingreso"] and d < p["ingreso"]:
+        return dia_completo("SING")
+    if p["cese"] and d > p["cese"]:
+        return dia_completo("CESADO", "CES")
+    ts = [m["ts"] for m in marcas_dia]
+    # Incidencia de día completo (BASE_INCIDENCIAS, no anulada)
+    inc = next((x for x in p["inc"] if x["estado"] != "ANULADO" and x["codigo"] in CODIGOS_DIA_COMPLETO
+                and x["desde"] <= d <= x["hasta"]), None)
+    if inc:
+        dia_completo(inc["codigo"])
+        r["origen"] = "INCIDENCIA"
+        r["obs"].append(f"{inc['codigo']}: {inc['motivo']}")
+        if ts:
+            r["obs"].append(f"Tiene {len(ts)} marca(s) ese dia: revisar la incidencia")
+        return r
+    # Feriados y canjes (CALENDARIO_FERIADOS)
+    fer = ctrl["feriados"].get(d)
+    if d in ctrl["canjes"] and not ts and laborable:
+        r["obs"].append(f"Descanso por canje del feriado {ctrl['canjes'][d]:%d/%m}")
+        return dia_completo("DSC")
+    if fer and laborable:
+        if fer["decision"] == "NO SE LABORA" and not ts:
+            r["obs"].append(f"Feriado: {fer['nombre']}")
+            return dia_completo("FER")
+        if fer["decision"] == "SE ACOGE" and not ts:
+            r["obs"].append(f"Dia no laborable: {fer['nombre']}")
+            return dia_completo("DNL")
+        if fer["decision"] == "SE CANJEA" and not ts and d < corte:
+            r["obs"].append(f"Feriado canjeado ({fer['nombre']}) sin marcas")
+            return dia_completo("REV")
+    corr = next((x for x in p["corr"] if x["fecha"] == d), None)
+    if not laborable and not ts and not corr:
+        return dia_completo("DSO")
+    rango = horario.get(wd) or horario.get(0) or HORARIO_BIOMETRICO
+    ini, fin = rango
+    medio = (ini + fin) // 2
+    if not ts and not corr:
+        if d == corte:
+            r["obs"].append("Jornada en curso: sin marca todavia (no se marca falta)")
+            r["codigo"] = "PEND"
+            return r            # celdas vacías, como el TAREO de Izumi
+        return dia_completo("FALTA")
+
+    # Asignación de marcas
+    if d == corte and ts:
+        # Jornada en curso: la salida solo se toma si ya pasó el fin del horario
+        r["entrada"] = ts[0] if tmin(ts[0]) < medio else None
+        if len(ts) >= 3:
+            r["sal_ref"], r["ret_ref"] = ts[1], ts[2]
+        if len(ts) in (2, 4) and tmin(ts[-1]) >= fin:
+            r["salida"] = ts[-1]
+        elif len(ts) == 2 and not r["sal_ref"]:
+            r["obs"].append(f"Segunda marca {hhmm(ts[1])} del dia en curso (antes del fin del horario): "
+                            "se confirma con la siguiente descarga")
+    elif len(ts) == 1:
+        if tmin(ts[0]) < medio:
+            r["entrada"] = ts[0]
+        else:
+            r["salida"] = ts[0]
+    elif len(ts) >= 2:
+        r["entrada"], r["salida"] = ts[0], ts[-1]
+        if len(ts) >= 4:
+            r["sal_ref"], r["ret_ref"] = ts[1], ts[2]
+    r["origen"] = "MARCA"
+    ent_bio, sal_bio = r["entrada"], r["salida"]
+    if corr:   # BASE_CORRECCIONES: reemplaza solo lo que se corrige
+        for k in ("entrada", "sal_ref", "ret_ref", "salida"):
+            v = _ts(d, corr[k])
+            if v:
+                r[k] = v
+        r["origen"] = "CORRECCION"
+        r["nota"].append(f"Corregido: {corr['motivo']}"
+                         + (f" (autoriza {corr['autoriza']})" if corr["autoriza"] else ""))
+    r["presente"] = True
+    if not laborable:
+        r["obs"].append("Registro marca en dia de descanso")
+        if fer:
+            pass
+    if fer and laborable and fer["decision"] in ("NO SE LABORA", "SE LABORA"):
+        r["obs"].append(f"Trabajo en feriado ({fer['nombre']}): ver CONTROL_FERIADOS")
+    if d in ctrl["canjes"]:
+        r["obs"].append(f"Marco en su dia de descanso por canje del feriado {ctrl['canjes'][d]:%d/%m}")
+    # Salida faltante: día en curso (provisional) o salida por defecto
+    if r["entrada"] and not r["salida"]:
+        if d == corte:
+            r["salida"] = datetime.combine(d, time(fin // 60, fin % 60))
+            r["provisional"] = True
+            r["obs"].append(f"PROVISIONAL: dia en curso, salida asumida {mtxt(fin)}")
+            r["nota"].append(f"Dia en curso: salida asumida {mtxt(fin)} (provisional).")
+        elif p["sin_salida"]:
+            r["salida"] = datetime.combine(d, time(fin // 60, fin % 60))
+            r["obs"].append("Salida por defecto (no marca salida)")
+    # Tardanza (CONFIGURACION_TARDANZAS vigente + BASE_JUSTIFICANTES)
+    if r["entrada"]:
+        regla = regla_tardanza(ctrl, d)
+        real = max(0, tmin(r["entrada"]) - ini)
+        r["tard_bruto"] = max(0, tmin(ent_bio) - ini) if ent_bio else 0
+        aplica = regla["aplica"] == "PLANILLA Y RXH" or regla["aplica"] == (p["condicion"] or "")
+        if not aplica:
+            if real:
+                r["obs"].append(f"Tardanza de {real} min no aplica a {p['condicion']} "
+                                f"(regla vigente desde {regla['desde']:%d/%m/%Y})")
+            real = 0
+        elif real and regla["tol"]:
+            if real <= regla["tol"]:
+                r["nota"].append(f"Ingreso {hhmm(r['entrada'])}, dentro de la tolerancia de "
+                                 f"{regla['tol']} min: {regla['obs']}")
+                real = 0
+            else:
+                if regla["forma"] == "SOLO_EXCESO":
+                    real -= regla["tol"]
+                r["nota"].append(f"Ingreso {hhmm(r['entrada'])}, paso la tolerancia de {regla['tol']} "
+                                 f"min ({regla['obs']}): tardanza {real} min.")
+        r["min_tard"] = real
+        js = [x for x in p["just"] if x["fecha"] == d]
+        if real and js:
+            jm = sum(real if x["min"] is None else x["min"] for x in js)
+            r["min_just"] = min(real, jm)
+            r["nota"].append(f"Tardanza justificada ({r['min_just']} min): "
+                             + "; ".join(x["motivo"] for x in js))
+        r["min_injust"] = real - r["min_just"]
+        r["importe"] = r["min_injust"] * regla["importe"]
+    # Permisos por horas (no anulan la tardanza: solo se informan)
+    for x in p["perm"]:
+        if x["fecha"] != d or x["estado"] == "ANULADO":
+            continue
+        dur = (x["ret"] - x["sal"]) if (x["sal"] is not None and x["ret"] is not None) else 0
+        if x["goce"] == "SIN GOCE":
+            r["perm_sg"] += dur
+        else:
+            r["perm_cg"] += dur
+        r["nota"].append(f"{x['tipo'].capitalize()} {mtxt(x['sal']) if x['sal'] is not None else ''}-"
+                         f"{mtxt(x['ret']) if x['ret'] is not None else ''} ({dur} min, "
+                         f"{x['goce'] or 'goce por definir'}): {x['motivo']}")
+    # Salida anticipada
+    if r["salida"] and not r["provisional"]:
+        r["sal_ant"] = max(0, fin - tmin(r["salida"]))
+    if sal_bio:
+        r["sal_ant_bio"] = max(0, HORARIO_BIOMETRICO[1] - tmin(sal_bio))
+    # Horas (brutas = salida - entrada; netas descuentan el refrigerio marcado)
+    if r["entrada"] and r["salida"]:
+        r["brutas"] = max(0.0, (r["salida"] - r["entrada"]).total_seconds() / 3600)
+        if r["sal_ref"] and r["ret_ref"]:
+            r["ref_min"] = tmin(r["ret_ref"]) - tmin(r["sal_ref"])
+            r["exc_ref"] = max(0, r["ref_min"] - p["ref_max"])
+        r["netas"] = r["brutas"] - r["ref_min"] / 60
+    # Código y celdas
+    if r["entrada"] and r["salida"]:
+        r["codigo"] = "TARD." if r["min_tard"] else "ASIST"
+        r["celda_i"] = hhmm(r["entrada"])
+        r["celda_s"] = "en curso" if r["provisional"] else hhmm(r["salida"])
+        if r["provisional"]:
+            r["origen"] = "MARCA (PROVISIONAL)" if r["origen"] == "MARCA" else r["origen"]
+        if len(ts) == 3 and d != corte:
+            r["obs"].append(f"3 marcas ({', '.join(hhmm(t) for t in ts)}): se usan la primera y "
+                            "la ultima; refrigerio no descontado")
+        if len(ts) > 4:
+            r["obs"].append(f"{len(ts)} marcas: se usan la primera y la ultima; refrigerio = 2.a a 3.a marca")
+    else:
+        r["codigo"] = "INC"
+        unica = r["entrada"] or r["salida"]
+        if r["entrada"]:
+            r["celda_i"], r["celda_s"], falta = hhmm(unica), "INC", "salida"
+        else:
+            r["celda_i"], r["celda_s"], falta = "INC", hhmm(unica), "entrada"
+        r["obs"].append(f"Una sola marca ({hhmm(unica)}): falta la {falta}. Horas = 0 hasta que "
+                        "RR. HH. registre la correccion en BASE_CORRECCIONES")
+        r["nota"].append(f"Una sola marca ({hhmm(unica)}): falta la {falta}")
+    return r
+
+
+def totales_persona_v2(dias):
+    t = OrderedDict((k, 0) for k in TOTALES_V2)
+    for r in dias:
+        c = r["codigo"]
+        if c in t and c not in ("HORAS",):
+            t[c] += 1
+        t["MIN TARD."] += r["min_tard"]
+        t["MIN INJUST."] += r["min_injust"]
+        t["HORAS"] += round(r["brutas"], 2)        # criterio de Izumi: suma de horas del dia
+        t["HORAS NETAS"] += round(r["netas"], 2)   # redondeadas (= suma de BASE_DIARIA)
+        t["EXC. REF. (MIN)"] += r["exc_ref"]
+        if r["presente"]:
+            t["DIAS ASISTIDOS"] += 1
+        if c and c not in ("DSO", "PEND", "NC"):
+            t["TOTAL DIAS"] += 1
+    t["CESADO"] = sum(1 for r in dias if r["codigo"] == "CESADO")
+    t["_BRUTAS"] = round(t["HORAS"], 2)
+    t["_NETAS"] = round(t["HORAS NETAS"], 2)
+    t["HORAS"] = round(t["HORAS"], 2)
+    t["HORAS NETAS"] = round(t["HORAS NETAS"], 2)
+    t["_BRUTAS_SIN_REDONDEO"] = round(sum(r["brutas"] for r in dias), 2)
+    return t
+
+
+def _hm(v):
+    if isinstance(v, datetime):
+        v = v.time()
+    return v.strftime("%H:%M") if isinstance(v, time) else None
+
+
+def causa_v2(r, bi):
+    """Explica una diferencia día a día entre Kira v2 e Izumi (sin nombres)."""
+    causas = []
+    if r["codigo"] != bi["codigo"]:
+        causas.append(f"Codigo distinto ({bi['codigo']} / {r['codigo']})")
+    if _hm(bi["entrada"]) != hhmm(r["entrada"]) or _hm(bi["salida"]) != hhmm(r["salida"]):
+        causas.append(f"Marcas distintas (Izumi {_hm(bi['entrada'])}-{_hm(bi['salida'])}; "
+                      f"Kira {hhmm(r['entrada'])}-{hhmm(r['salida'])})")
+    if (bi["min_tard"] or 0) != r["min_tard"] or (bi["min_injust"] or 0) != r["min_injust"]:
+        causas.append("Minutos de tardanza distintos")
+    if abs(round(r["brutas"], 2) - (bi["brutas"] or 0)) >= 0.005:
+        dh = round(r["brutas"] - (bi["brutas"] or 0), 3)
+        causas.append("Redondeo de horas (Izumi redondea cada dia; Kira solo el total)"
+                      if abs(dh) < 0.01 else f"Horas brutas distintas ({dh:+.2f} h)")
+    return "; ".join(causas)
+
+
+def cuadre_izumi_v2(personas, tot_izumi, base_izumi, corte):
+    """Cuadre por persona y por día contra TAREO_2026 (HORAS = brutas, como Izumi)."""
+    dif, res = [], []
+    nc_keys = iter([k for k in tot_izumi if k.startswith("NC:")])
+    for p in personas:
+        key = p["id"] or next(nc_keys, None)
+        ti = tot_izumi.get(key, {})
+        causas_p = []
+        netas_iz = 0.0
+        for r in p["dias"]:
+            if r["fecha"] > corte or not p["id"]:
+                continue
+            bi = base_izumi.get((p["id"], r["fecha"]))
+            if not bi:
+                continue
+            netas_iz += bi["horas"] or 0
+            causa = causa_v2(r, bi)
+            if not causa:
+                continue
+            causas_p.append(f"{r['fecha']:%d/%m}: {causa}")
+            dif.append([r["fecha"], p["id"], bi["codigo"], r["codigo"], bi["min_tard"], r["min_tard"],
+                        bi["min_injust"], r["min_injust"], round(bi["brutas"] or 0, 2),
+                        round(r["brutas"], 2), round(r["brutas"] - (bi["brutas"] or 0), 2), causa])
+        k = p["tot"]
+        fila = [p["id"] or "-", p["condicion"]]
+        for c in ("ASIST", "TARD.", "MIN TARD.", "MIN INJUST.", "FALTA", "INC", "SING",
+                  "HORAS", "EXC. REF. (MIN)", "DIAS ASISTIDOS", "TOTAL DIAS"):
+            vi, vk = ti.get(c) or 0, k[c]
+            fila += [vi, vk, round(vk - vi, 2)]
+        fila += [round(netas_iz, 2), k["HORAS NETAS"], round(k["HORAS NETAS"] - netas_iz, 2)]
+        if p["id"] and abs(k["HORAS"] - (ti.get("HORAS") or 0)) >= 0.005:
+            causas_p.append(f"Total de horas distinto ({k['HORAS'] - (ti.get('HORAS') or 0):+.2f} h)")
+        res.append(fila + ["; ".join(causas_p) or "OK"])
+    return dif, res
+
+
+# ---------------------------------------------------------------------------
 # Escritura: utilidades
 # ---------------------------------------------------------------------------
 def celda(ws, fila, col, valor, fill=None, fnt=None, align=CENTRO, borde=True, fmt=None):
@@ -484,7 +956,16 @@ def main():
     ap.add_argument("--ref", default=os.path.join(CLIENTE_DIR, "insumos", "referencia_izumi",
                                                   "TAREO_2026.xlsx"))
     ap.add_argument("--salida-dir", default=os.path.join(CLIENTE_DIR, "entregables"))
+    ap.add_argument("--control", default=os.path.join(CLIENTE_DIR, "insumos", "referencia_izumi",
+                                                      "CONTROL_ASISTENCIA_2026.xlsx"),
+                    help="Libro de RR. HH. (solo modo v2)")
+    ap.add_argument("--modo", choices=("v1", "v2"), default="v2",
+                    help="v1 = tareo original (biometrico + ficha); v2 = reglas del CONTROL_ASISTENCIA")
     args = ap.parse_args()
+    global VERSION
+    v2 = args.modo == "v2"
+    VERSION = "kira-2.0" if v2 else "kira-1.0"
+    TOT = TOTALES_V2 if v2 else TOTALES
 
     anio, mes = args.anio, args.mes
     corte = datetime.strptime(args.corte, "%Y-%m-%d").date()
@@ -494,11 +975,15 @@ def main():
     dias_periodo = [d for d in dias_mes if d <= corte]
     proceso = datetime.now()
     pref = f"{corte.isoformat()}_{CLIENTE}"
-    ruta_tareo = os.path.join(args.salida_dir, f"{pref}_tareo-{mes_txt.lower()}-kira_v1.xlsx")
-    ruta_jefes = os.path.join(args.salida_dir, f"{pref}_reporte-asistencia-jefes-kira_v1.xlsx")
+    ruta_tareo = os.path.join(args.salida_dir, f"{pref}_tareo-{mes_txt.lower()}-kira_{args.modo}.xlsx")
+    ruta_jefes = os.path.join(args.salida_dir, f"{pref}_reporte-asistencia-jefes-kira_{args.modo}.xlsx")
 
     # ---- Insumos
     marcas, invalidas = leer_dat(args.dat)
+    ctrl = leer_control(args.control) if v2 else None
+    if v2:
+        global DUPLICADO_SEG
+        DUPLICADO_SEG = int(ctrl["general"].get("SEPARACION_MIN_MARCAS") or 2) * 60
     marcas = depurar_marcas(marcas)
     periodo_bio, maestro_bio, est_bio, exc_bio = leer_report_xls(args.xls)
     conf_ent, conf_sal = confirmar_horario(exc_bio)
@@ -506,7 +991,11 @@ def main():
 
     # Personal: ficha de RR. HH. (orden de Izumi); nombres cortos del biométrico como respaldo
     personas = []
-    for p in ficha:
+    if v2:
+        personas = personas_v2(ctrl, anio, mes, ndias)
+        for p in personas:
+            p["nombre_bio"] = maestro_bio.get(p["id"], {}).get("nombre") if p["id"] else None
+    for p in ([] if v2 else ficha):
         p = dict(p)
         p["nombre_bio"] = maestro_bio.get(p["id"], {}).get("nombre") if p["id"] else None
         p["horario_dict"] = parse_horario(p["horario"])
@@ -528,8 +1017,11 @@ def main():
             turno = None
             if p["id"] in maestro_bio and d.day in maestro_bio[p["id"]]["turnos"]:
                 turno = maestro_bio[p["id"]]["turnos"][d.day]
-            p["dias"].append(calcular_dia(p, d, por_dia.get((p["id"], d), []), corte, turno))
-        p["tot"] = totales_persona(p["dias"])
+            if v2:
+                p["dias"].append(calcular_dia_v2(p, d, por_dia.get((p["id"], d), []), corte, ctrl))
+            else:
+                p["dias"].append(calcular_dia(p, d, por_dia.get((p["id"], d), []), corte, turno))
+        p["tot"] = totales_persona_v2(p["dias"]) if v2 else totales_persona(p["dias"])
 
     nombre_de = {p["id"]: p["nombre"] for p in personas if p["id"]}
     for m in marcas:
@@ -539,7 +1031,7 @@ def main():
     alertas = []
 
     def alerta(fecha, tipo, p, detalle, que):
-        alertas.append([fecha, tipo, None, p["nombre"] if p else None,
+        alertas.append([fecha, tipo, p.get("id_periodo") if p else None, p["nombre"] if p else None,
                         p["id"] if p else None, detalle, que])
 
     for p in personas:
@@ -565,10 +1057,29 @@ def main():
             if r["exc_ref"] >= 5:
                 alerta(d, "EXCESO DE REFRIGERIO", p,
                        f"Refrigerio de {r['ref_min']} min ({r['exc_ref']} min sobre "
-                       f"{REFRIGERIO_PERMITIDO_MIN}).", "Revisar con el jefe.")
+                       f"{p.get('ref_max', REFRIGERIO_PERMITIDO_MIN)}).", "Revisar con el jefe.")
+            if v2 and r["origen"] == "CORRECCION":
+                alerta(d, "CORRECCION APLICADA", p, r["nota"][0],
+                       "Informativo: la marca original del huellero se conserva en BASE_MARCACIONES.")
+            if v2 and "Salida por defecto" in " ".join(r["obs"]):
+                alerta(d, "SALIDA POR DEFECTO", p, f"Sin marca de salida: se asume {hhmm(r['salida'])} "
+                       "(SIN_MARCA_SALIDA = SI en PERIODOS_LABORALES).",
+                       "Informativo. Confirmar que la persona sigue autorizada a no marcar salida.")
             if d == corte and r["presente"]:
                 alerta(d, "JORNADA EN CURSO", p, r["nota"][-1],
                        "Volver a procesar con la descarga posterior a la salida.")
+        if v2:
+            racha = mx = 0
+            for r in p["dias"]:
+                if r["codigo"] == "FALTA":
+                    racha += 1
+                    mx = max(mx, racha)
+                elif r["codigo"] not in ("DSO", ""):
+                    racha = 0
+            lim = int(ctrl["general"].get("DIAS_ALERTA_SIN_MARCAS") or 6)
+            if mx >= lim:
+                alerta(None, "DIAS SEGUIDOS SIN MARCAS", p, f"{mx} dias laborables seguidos sin marcar.",
+                       "Posible cese no registrado: confirmar y registrar FECHA_CESE.")
         if p["id"] is None:
             alerta(None, "SIN ID DE HUELLERO", p, "Figura en la ficha como NC (no marca).",
                    "Confirmar si esta exonerado del control de asistencia.")
@@ -582,7 +1093,40 @@ def main():
     alertas.append([corte, "DIA PENDIENTE", None, None, None,
                     f"{len(pend)} trabajadores aun sin marca el {corte:%d/%m} (descarga en curso): "
                     "PEND, no falta.", "Descargar el huellero despues de la salida y reprocesar."])
-    for i in sorted(ids_bio - ids_ficha, key=int):
+    for i in sorted(ids_bio - ids_ficha, key=int) if v2 else []:
+        pers = [x for x in ctrl["periodos"] if x["id"] == i]
+        ult = max(pers, key=lambda x: x["cese"] or date(9999, 1, 1)) if pers else None
+        if ult and ult["cese"]:
+            det = (f"Sigue registrado en el huellero, pero su ultimo periodo ({ult['id_periodo']}) "
+                   f"ceso el {ult['cese']:%d/%m/%Y}. Sin marcas en el periodo.")
+            que = "Dar de baja el ID en el huellero (y verificar la baja en T-Registro si era planilla)."
+        else:
+            det = "Existe en el biometrico, sin marcas y sin periodo en PERIODOS_LABORALES."
+            que = "Confirmar si ceso o si debe darse de baja en el huellero."
+        alertas.append([None, "ID SIN PERIODO VIGENTE", ult["id_periodo"] if ult else None,
+                        None, i, det, que])
+    if v2:
+        ids_per = {x["id_periodo"] for x in ctrl["periodos"]}
+        for hoja, lista in (("BASE_INCIDENCIAS", ctrl["incidencias"]), ("BASE_PERMISOS", ctrl["permisos"]),
+                            ("BASE_JUSTIFICANTES", ctrl["justificantes"]),
+                            ("BASE_CORRECCIONES", ctrl["correcciones"])):
+            for x in lista:
+                if x["id_periodo"] not in ids_per:
+                    alertas.append([None, "ID_PERIODO NO EXISTE", x["id_periodo"], None, None,
+                                    f"{hoja}: registro con un ID_PERIODO que no esta en PERIODOS_LABORALES.",
+                                    "Corregir el ID_PERIODO en el libro CONTROL_ASISTENCIA."])
+        tol_ind = sorted({x["fecha"] for x in ctrl["justificantes"]
+                          if x["min"] and regla_tardanza(ctrl, x["fecha"])["tol"]
+                          and date(anio, mes, 1) <= x["fecha"] <= corte})
+        for f_ in tol_ind:
+            n_ = sum(1 for x in ctrl["justificantes"] if x["fecha"] == f_ and x["min"])
+            alertas.append([f_, "REGLA POR CONFIRMAR", None, None, None,
+                            f"CONFIGURACION_TARDANZAS aplica {regla_tardanza(ctrl, f_)['tol']} min de "
+                            f"tolerancia a todos, pero BASE_JUSTIFICANTES registra {n_} tolerancias "
+                            "individuales del mismo dia 'solo para quienes la solicitaron'. Se aplico la "
+                            "regla general (como el TAREO de Izumi).",
+                            "Confirmar si la tolerancia es general o solo para quienes la pidieron."])
+    for i in sorted(ids_bio - ids_ficha, key=int) if not v2 else []:
         alertas.append([None, "ID SIN FICHA", None, maestro_bio[i]["nombre"], i,
                         f"Existe en el biometrico, sin marcas en el periodo "
                         f"({est_bio.get(i, {}).get('falta_dias', '?')} faltas segun el equipo) "
@@ -607,8 +1151,8 @@ def main():
         p = next((x for x in personas if x["id"] == i), None)
         b = est_bio.get(i)
         dias = [r for r in p["dias"] if r["fecha"] <= corte] if p else []
-        k_tc = sum(1 for r in dias if r["min_tard"] > 0)
-        k_tm = sum(r["min_tard"] for r in dias)
+        k_tc = sum(1 for r in dias if r.get("tard_bruto", r["min_tard"]) > 0)
+        k_tm = sum(r.get("tard_bruto", r["min_tard"]) for r in dias)
         k_sc = sum(1 for r in dias if r["sal_ant_bio"] > 0)
         k_sm = sum(r["sal_ant_bio"] for r in dias)
         k_sc2 = sum(1 for r in dias if r["sal_ant"] > 0)
@@ -650,7 +1194,9 @@ def main():
     # ---- Cuadre contra Izumi (día por día)
     dif_izumi = []
     cuadre_izumi = []
-    for p in personas:
+    if v2:
+        dif_izumi, cuadre_izumi = cuadre_izumi_v2(personas, tot_izumi, base_izumi, corte)
+    for p in ([] if v2 else personas):
         key = p["id"] or next(k for k in tot_izumi if k.startswith("NC:"))
         ti = tot_izumi.get(key, {})
         causas_p = set()
@@ -778,7 +1324,7 @@ def main():
         celda(ws, 6, c, "I", "azul2", font(True, "FFFFFF"))
         celda(ws, 6, c + 1, "S", "azul2", font(True, "FFFFFF"))
     c0 = 11 + 2 * len(dias_mes)
-    for j, h in enumerate(TOTALES):
+    for j, h in enumerate(TOT):
         celda(ws, 4, c0 + j, h, "verde", font(True, "FFFFFF"))
         ws.merge_cells(start_row=4, start_column=c0 + j, end_row=6, end_column=c0 + j)
     fila = 7
@@ -811,7 +1357,7 @@ def main():
                 ci.font = font(True, AZUL2)
             if r["nota"] and vi and vi.endswith("*"):
                 ci.comment = Comment(" | ".join(r["nota"]), "Kira")
-        for j, h in enumerate(TOTALES):
+        for j, h in enumerate(TOT):
             celda(ws, fila, c0 + j, p["tot"][h])
         fila += 1
     # Leyenda
@@ -836,7 +1382,7 @@ def main():
         ws.column_dimensions[col].width = w
     for j in range(11, c0):
         ws.column_dimensions[L(j)].width = 5.6
-    for j in range(c0, c0 + len(TOTALES)):
+    for j in range(c0, c0 + len(TOT)):
         ws.column_dimensions[L(j)].width = 6.5
     ws.row_dimensions[4].height = 18
     ws.freeze_panes = "D7"
@@ -980,7 +1526,7 @@ def main():
            "IZ = Izumi, K = Kira, DIF = Kira - Izumi. HORAS BRUTAS IZ = columna HORAS de Izumi. Abajo, el detalle por dia y su causa.")
     cab = ["ID", "CONDICION"]
     for c in ("ASIST", "TARD", "MIN TARD", "MIN INJUST", "FALTA", "INC", "SING", "HORAS",
-              "EXC REF", "DIAS ASIST", "TOTAL DIAS", "HORAS BRUTAS"):
+              "EXC REF", "DIAS ASIST", "TOTAL DIAS", "HORAS NETAS" if v2 else "HORAS BRUTAS"):
         cab += [f"{c} IZ", f"{c} K", f"{c} DIF"]
     cab.append("CAUSAS")
     totf = ["TOTAL", None] + [round(sum(f[j] or 0 for f in cuadre_izumi), 2)

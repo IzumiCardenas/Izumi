@@ -5,3 +5,4 @@ clientes/*/insumos/*
 clientes/*/entregables/*tareo*.xlsx
 clientes/*/entregables/*asistencia*.xlsx
 clientes/*/trabajo/privado/
+__pycache__/
