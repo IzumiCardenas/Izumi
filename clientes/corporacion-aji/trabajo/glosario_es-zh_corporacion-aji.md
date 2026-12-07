@@ -1,11 +1,11 @@
 # Glosario terminológico ES → 中文 (zh-CN) — Corporación AJI
 
-**Elaborado por:** Itachi (Sala Idiomas y Coordinación) · **Fecha:** 2026-12-07 · **Versión:** v1
+**Elaborado por:** Itachi (Sala Idiomas y Coordinación) · **Fecha:** 2026-12-07 · **Versión:** v1 (actualizado con bloque I)
 **Uso:** obligatorio para toda traducción al chino de documentos de Corporación AJI (todas las áreas). Glosario **exclusivo de este cliente**; no se reutiliza en otros clientes.
 
 ## Resumen ejecutivo
-1. 120 términos fijados en 8 bloques: laboral/planillas, legal/contratos, políticas y SST, comercial/almacén, talento, marketing/diseño, datos/BI y reporte legal de jornada.
-2. Variante: **chino mandarín simplificado (zh-CN)** `[VALIDAR 待确认 con Izumi si la gerencia lee chino tradicional; en ese caso se convierte el glosario completo a zh-TW]`.
+1. 147 términos fijados en 9 bloques: laboral/planillas, legal/contratos, políticas y SST, comercial/almacén, talento, marketing/diseño, datos/BI, reporte legal de jornada y tanda 2 (contratos, cultura, perfiles).
+2. Variante: **chino mandarín simplificado (zh-CN)** — **confirmado por Izumi el 2026-12-07**. Inglés no requerido por ahora.
 3. Regla general: en la **primera aparición** de cada término peruano se escribe `中文（Español）`; en adelante solo el chino. Siglas oficiales (RMV, UIT, CTS, SUNAFIL, PLAME…) se conservan en mayúsculas latinas.
 4. Términos marcados **(provisional)** deben confirmarse con el área dueña (ver acta de coordinación, columna «[CONSULTAR]»).
 5. Cualquier término nuevo se agrega aquí **antes** de usarse en una traducción, con fecha y área que lo pidió.
@@ -187,9 +187,43 @@
 | 119 | Caso fortuito o fuerza mayor | 意外事件或不可抗力 | yìwài shìjiàn huò bùkěkànglì | — |
 | 120 | Relación laboral encubierta | 被掩盖的劳动关系 | bèi yǎngài de láodòng guānxì | Sinónimo práctico de RXH desnaturalizado |
 
+## I. Tanda 2: contratos modelo (resumen), cultura organizacional y perfiles de puesto (Hisaki / Teru) — incorporado el 2026-12-07
+
+> Términos fijados en la ronda de coordinación «Tanda 2» del acta. Se reutilizan los ya existentes: contrato a plazo indeterminado / sujeto a modalidad / tiempo parcial (35, 36, 38), causa objetiva (37), periodo de prueba (39), locación de servicios (45), desnaturalización (46), primacía de la realidad (47), arqueo / fondo fijo (78), faltante / merma (79), inventario cíclico (80), kárdex (81), perfil de puesto (86), KPI (97), indemnización por despido arbitrario (116), examen médico ocupacional (71), EPP (68).
+
+| N.º | Español | 中文 | Pinyin | Nota |
+|---|---|---|---|---|
+| 121 | Autoridad Administrativa de Trabajo (AAT) | 劳动行政主管机关（AAT） | láodòng xíngzhèng zhǔguǎn jīguān | Registro de contratos modales y a tiempo parcial (15 días naturales) |
+| 122 | Modal por inicio o incremento de actividad | 因新业务启动或业务增长而签订的定期合同 | yīn xīn yèwù qǐdòng huò yèwù zēngzhǎng | Art. 57 LPCL; máx. 3 años |
+| 123 | Modal por necesidad de mercado | 因市场需求（临时性增长）而签订的定期合同 | yīn shìchǎng xūqiú | Art. 58 LPCL; máx. 5 años; variación coyuntural, no cíclica |
+| 124 | Contrato de temporada / de suplencia | 季节性劳动合同 / 替岗劳动合同 | jìjiéxìng / tìgǎng láodòng hétong | Arts. 67 y 61 LPCL |
+| 125 | Derecho preferente de recontratación | 优先再次录用权 | yōuxiān zàicì lùyòng quán | Contrato de temporada |
+| 126 | Puesto / trabajador de confianza | 信任职务（puesto de confianza） | xìnrèn zhíwù | Coherente con el reporte de jornada; requiere calificación escrita |
+| 127 | Protección contra el despido arbitrario | 免受无理解雇的保护 | miǎnshòu wúlǐ jiěgù de bǎohù | Se adquiere al superar el periodo de prueba |
+| 128 | Expediente de sustento (de la causa objetiva) | 证明材料档案 | zhèngmíng cáiliào dàng'àn | Documentos que acreditan la temporalidad |
+| 129 | Misión / visión / valores | 使命 / 愿景 / 价值观 | shǐmìng / yuànjǐng / jiàzhíguān | Ya usado en el índice |
+| 130 | Convivencia intercultural | 跨文化共处 | kuà wénhuà gòngchǔ | Ya usado en el índice |
+| 131 | Organigrama | 组织架构图 | zǔzhī jiàgòutú | Ya usado en el índice |
+| 132 | Mejora continua | 持续改进 | chíxù gǎijìn | Valor n.º 5 |
+| 133 | Línea de mando / jefe directo | 指挥链（汇报关系）/ 直属上级 | zhǐhuīliàn / zhíshǔ shàngjí | — |
+| 134 | Áreas del organigrama: Gerencia General · Importaciones/Compras · Ventas mayorista · Ventas minorista/mostrador · Almacén y despacho · Administración | 总经理办公室 · 进口/采购部 · 批发销售部 · 零售/门店柜台销售部 · 仓储与发货部 · 行政部 | — | Gerente General = 总经理 |
+| 135 | Requisitos excluyentes / deseables | 必备条件（不满足即淘汰）/ 优先条件 | bìbèi tiáojiàn / yōuxiān tiáojiàn | — |
+| 136 | Competencia (laboral) / nivel requerido | 胜任力 / 要求等级 | shèngrènlì / yāoqiú děngjí | Alto = 高; Medio-alto = 中高; Medio = 中 |
+| 137 | Secundaria completa / primaria completa | 完成中学教育 / 完成小学教育 | wánchéng zhōngxué / xiǎoxué jiàoyù | [N. del T.] la secundaria peruana dura 5 años (equivale a terminar la enseñanza media/高中) |
+| 138 | Ajustes razonables (discapacidad) | 合理便利 | hélǐ biànlì | Ley 29973; ya usado en el índice |
+| 139 | Cuota de ventas / cartera de clientes | 销售定额 / 客户群（客户资源） | xiāoshòu dìng'é / kèhùqún | — |
+| 140 | Ticket promedio | 客单价 | kèdānjià | Ya usado en la propuesta de analítica |
+| 141 | Pedido perfecto / exactitud de inventario | 完美订单 / 库存准确率 | wánměi dìngdān / kùcún zhǔnquèlǜ | — |
+| 142 | Línea base | 基线 | jīxiàn | Medición inicial antes de fijar metas |
+| 143 | Transpaleta / montacargas | 手动液压搬运车 / 叉车 | shǒudòng yèyā bānyùnchē / chāchē | — |
+| 144 | Sistema de ubicaciones (layout, rotulado por código) | 库位系统（布局、按编码标识） | kùwèi xìtǒng | — |
+| 145 | Jefe(a) comercial / Jefe(a) de tienda | 商务主管 / 店长 | shāngwù zhǔguǎn / diànzhǎng | Puestos hipotéticos `[VALIDAR]` |
+| 146 | «Buena presencia» (criterio prohibido) | "形象好"（秘鲁招聘广告常见的歧视性要求） | xíngxiàng hǎo | Se cita como ejemplo de lo que **no** se pide |
+| 147 | Lenguaje inclusivo | 包容性语言（性别中立） | bāoróngxìng yǔyán | [N. del T.] en chino los nombres de puesto ya son neutros; «(a)» no se reproduce |
+
 ---
 
 ### Control
-- Total de términos: **120** (A: 34 · B: 22 · C: 17 · D: 11 · E: 5 · F: 7 · G: 4 · H: 20). El bloque H se agregó tras la ronda de coordinación con Hisaki sobre el reporte legal de jornada.
+- Total de términos: **147** (A: 34 · B: 22 · C: 17 · D: 11 · E: 5 · F: 7 · G: 4 · H: 20 · I: 27). El bloque H se agregó tras la ronda de coordinación con Hisaki sobre el reporte legal de jornada; el bloque I, tras la ronda «Tanda 2» (Hisaki y Teru), el 2026-12-07.
 - Términos reservados para el **reporte legal de jornada** (Hisaki): n.º 25, 26, 27, 28, 31, 46, 47 (y 6, 45, 48 por el tema RXH/subordinación).
 - Pendientes de confirmar con áreas: n.º 1 y 18 (Kira: ¿la gerencia ya usa palabras propias en chino para «planilla» y «tareo»?), n.º 77 (Teru), n.º 91 (Neko).
