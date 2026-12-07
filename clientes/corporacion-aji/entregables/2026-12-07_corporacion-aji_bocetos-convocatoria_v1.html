@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corporación AJI · Bocetos de convocatoria Ventas y Almacén · v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Sans:wght@400;600;700&family=Manrope:wght@400;500;600;700;800&family=Nunito:wght@800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ BASE DE PÁGINA ============ */
+:root{
+  --page:#F4F2EE; --card:#FFFFFF; --ink:#1B1B1F; --muted:#55545C; --rule:#E1DDD5;
+  /* ilustración por defecto (se redefine por concepto) */
+  --box:#C99A62; --box2:#A97A45; --tape:#EAD8AF; --line:#2E2620; --fig:#59606C; --hat:#F2B705;
+  --acc:#3B82F6; --paper:#F7F1E6; --step:#DCD6CC; --sc-bg:#EDE8E0; --floor:#D8D1C5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:400 15px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:44px 28px 72px}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Cabecera */
+.hero{display:grid;gap:18px;margin-bottom:28px}
+.eyebrow{font:700 12px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font:800 clamp(28px,4.2vw,44px)/1.08 Manrope,sans-serif;letter-spacing:-.02em;margin:0;max-width:22ch}
+.hero .lead{font-size:17px;color:#34333A;margin:0;max-width:68ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:700}
+
+.index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 22px}
+.index a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px;transition:transform .15s,box-shadow .15s}
+.index a:hover,.index a:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(0,0,0,.35)}
+.index .k{font:800 12px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.index .t{display:block;font:800 18px/1.25 Manrope,sans-serif;margin:8px 0 10px}
+.index .dots{display:flex;gap:6px}
+.index .dots i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.index .tag{display:inline-block;margin-top:10px;font:700 11.5px/1 Manrope,sans-serif;padding:6px 9px;border-radius:99px;background:#ECE8E1;color:#3A3940}
+.index .tag.rec{background:#1B1B1F;color:#fff}
+
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 18px;font-size:13.5px;color:#3A3940}
+.legend .sw-safe{display:inline-block;width:34px;height:14px;vertical-align:-2px;border:1px dashed #9A958B;background:repeating-linear-gradient(-45deg,rgba(0,0,0,.08) 0 3px,transparent 3px 7px)}
+.reco{margin:14px 0 0;background:#1B1B1F;color:#fff;border-radius:14px;padding:16px 20px;font-size:15px}
+.reco b{color:#FFE27A}
+
+/* Secciones de concepto */
+.concept{margin-top:56px;background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:30px 28px 28px;scroll-margin-top:16px}
+.c-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;border-bottom:1px solid var(--rule);padding-bottom:20px;margin-bottom:22px}
+.c-head .letter{font:800 13px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.c-head h2{font:800 clamp(24px,3.2vw,32px)/1.12 Manrope,sans-serif;letter-spacing:-.015em;margin:8px 0 6px}
+.c-head p{margin:0;color:#3A3940;max-width:60ch}
+.badge{display:inline-block;font:800 11.5px/1 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:8px 11px;border-radius:99px;background:#ECE8E1;color:#2E2D33}
+.badge.rec{background:#1B1B1F;color:#fff}
+
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 26px}
+.sw{border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.1);font-size:12.5px;line-height:1.35}
+.sw .chip{height:64px;padding:10px 12px;display:flex;align-items:flex-end;justify-content:space-between;font:800 15px/1 Manrope,sans-serif}
+.sw .chip small{font:700 11px/1 Manrope,sans-serif}
+.sw .info{padding:9px 12px;background:#fff}
+.sw .info b{display:block;font-weight:800}
+.sw .info code{font:600 12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace}
+.sw .ratio{display:inline-block;margin-top:4px;font-weight:700;color:#1D6B3A}
+
+.group-t{font:800 12.5px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:28px 0 14px;display:flex;align-items:center;gap:12px}
+.group-t::after{content:"";flex:1;height:1px;background:var(--rule)}
+.row{display:flex;flex-wrap:wrap;gap:26px 22px;align-items:flex-start}
+.piece{margin:0;width:var(--w);flex:0 0 auto}
+.piece figcaption{margin-top:10px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.piece figcaption b{color:var(--ink);font-weight:800}
+
+/* Lienzo a escala: todo el texto interno se mide en cqw (ancho del lienzo) */
+.cv{position:relative;width:100%;aspect-ratio:var(--ar);container-type:inline-size;overflow:hidden;border-radius:6px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 14px 30px -18px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.06)}
+.a4{--ar:1/1.4142}
+.p45{--ar:4/5}
+.s916{--ar:9/16}
+.piece.w-a4{--w:340px}
+.piece.w-p45{--w:300px}
+.piece.w-p45s{--w:222px}
+.piece.w-st{--w:196px}
+.piece.w-fr{--w:162px}
+
+/* Marcadores de boceto (capa aparte, se reemplazan al confirmar) */
+.pc{display:inline-block;background:repeating-linear-gradient(-45deg,#FFF0A3 0 .5em,#FFE164 .5em 1em);color:#2B2300;border:.1em dashed #6E5600;border-radius:.3em;padding:.02em .35em;font-weight:700;font-style:normal;white-space:nowrap;line-height:1.25;letter-spacing:0;text-transform:none}
+.vl{display:inline-block;font-family:Manrope,sans-serif;font-size:.62em;font-weight:800;letter-spacing:.05em;line-height:1;padding:.22em .35em;border:.12em solid currentColor;border-radius:.25em;vertical-align:.18em;white-space:nowrap;text-transform:uppercase}
+.logo{display:inline-flex;align-items:center;justify-content:center;text-align:center;border:.4cqw dashed currentColor;border-radius:1.4cqw;padding:1.1cqw 2cqw;font:700 2.5cqw/1.15 Manrope,sans-serif;min-width:22cqw;min-height:9cqw;text-transform:none;letter-spacing:0}
+.qr{flex:0 0 auto;display:grid;justify-items:center;gap:.6cqw;font:700 1.9cqw/1.1 Manrope,sans-serif;text-align:center}
+.qr svg{width:100%;height:auto;display:block;background:#fff;border-radius:.8cqw;padding:.8cqw}
+
+/* Zonas seguras 9:16 (15 % arriba y abajo) */
+.safe::before,.safe::after{content:"zona segura 15 %";position:absolute;left:0;right:0;height:15%;z-index:3;pointer-events:none;display:flex;align-items:center;justify-content:center;font:700 3.6cqw/1 Manrope,sans-serif;letter-spacing:.04em;color:rgba(0,0,0,.5);background:repeating-linear-gradient(-45deg,rgba(255,255,255,.28) 0 2.2cqw,rgba(0,0,0,.06) 2.2cqw 4.4cqw)}
+.safe::before{top:0;border-bottom:.4cqw dashed rgba(0,0,0,.3)}
+.safe::after{bottom:0;border-top:.4cqw dashed rgba(0,0,0,.3)}
+.safe.dk::before,.safe.dk::after{color:rgba(255,255,255,.62);background:repeating-linear-gradient(-45deg,rgba(255,255,255,.07) 0 2.2cqw,rgba(0,0,0,.12) 2.2cqw 4.4cqw);border-color:rgba(255,255,255,.35)}
+.st-in{position:absolute;left:8cqw;right:8cqw;top:15%;bottom:15%;display:flex;flex-direction:column;justify-content:center;gap:5cqw;z-index:2}
+.sticker{display:inline-flex;align-items:center;gap:2.4cqw;background:#fff;color:#16181D;border-radius:99px;padding:3cqw 4.4cqw;font:800 5.2cqw/1.15 Manrope,sans-serif;box-shadow:0 1.4cqw 3cqw rgba(0,0,0,.22);align-self:flex-start}
+.sticker svg{width:7cqw;height:7cqw;flex:0 0 auto}
+
+/* Storyboard */
+.frame .cv{border-radius:10px}
+.frame svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.frame .tc{position:absolute;top:6px;left:6px;z-index:4;font:800 10.5px/1 Manrope,sans-serif;background:rgba(0,0,0,.72);color:#fff;padding:4px 6px;border-radius:5px}
+.frame .ost{position:absolute;left:7cqw;right:7cqw;top:17%;z-index:2;text-align:center;padding:2.6cqw 3cqw;border-radius:2.4cqw;font-size:7.6cqw;line-height:1.14}
+.frame figcaption{font-size:12px}
+.frame figcaption .pl{display:block;font-weight:800;color:var(--ink);margin-bottom:2px}
+
+/* Ficha */
+.ficha{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
+.ficha > div{background:#FAF8F4;border:1px solid var(--rule);border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:1.5}
+.ficha h4{margin:0 0 6px;font:800 11.5px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ficha p{margin:0}
+.neko{margin-top:12px;display:flex;gap:14px;align-items:flex-start;border-radius:12px;padding:14px 18px;font-size:14px;line-height:1.55;background:#FFF8DB;border:1px solid #EBD889}
+.neko b.who{font:800 11.5px/1.3 Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;padding-top:2px}
+
+footer.notes{margin-top:48px;font-size:13.5px;color:#3A3940;border-top:1px solid var(--rule);padding-top:20px}
+footer.notes ul{margin:8px 0 0;padding-left:18px}
+footer.notes li{margin:4px 0}
+
+/* ============ CONCEPTO A — ¡Chamba YA! ============ */
+.cA{--a-bg:#FFF6EA;--a-p:#F25C05;--a-y:#FFD23F;--a-k:#16181D;
+    --fh:Anton,"Arial Narrow",Impact,sans-serif;--fb:Archivo,"Helvetica Neue",Arial,sans-serif;
+    --fig:#3E4350;--hat:#FFD23F;--acc:#F25C05;--box:#E3AC70;--box2:#C98B4B;--line:#16181D;--tape:#F7E3BE;--sc-bg:#FFF6EA;--floor:#EADCC8}
+.cA .cv{font-family:var(--fb);color:var(--a-k)}
+.cA .H{font-family:var(--fh);font-weight:400;letter-spacing:.01em}
+/* flyer */
+.a-fly{background:var(--a-bg)}
+.a-fly .in{position:absolute;inset:0;padding:4.6cqw 6cqw;display:flex;flex-direction:column;gap:1.7cqw}
+.a-fly .top{display:flex;justify-content:space-between;align-items:center}
+.a-fly .top .ics{display:flex;gap:2cqw}
+.a-fly .top .ics span{width:10cqw;height:10cqw;border-radius:50%;background:var(--a-k);color:var(--a-y);display:grid;place-items:center}
+.a-fly .top .ics svg{width:5.6cqw;height:5.6cqw}
+.a-fly .band{margin:1cqw -9cqw 0;padding:2cqw 9cqw;background:var(--a-p);transform:rotate(-2.6deg);text-align:center;font-size:8cqw;line-height:1;box-shadow:0 1.2cqw 0 var(--a-k)}
+.a-fly .big{font-size:11.4cqw;line-height:1.05;margin:1.6cqw 0 0}
+.a-fly .sub{font-size:3cqw;line-height:1.3;margin:0;font-weight:600}
+.a-fly .blocks{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw}
+.a-fly .blk{border:.5cqw solid var(--a-k);border-radius:2cqw;padding:2.4cqw 2.6cqw;background:#fff}
+.a-fly .blk h5{margin:0 0 1.2cqw;display:flex;align-items:center;gap:1.6cqw;font:400 5.4cqw/1 var(--fh)}
+.a-fly .blk h5 svg{width:5.4cqw;height:5.4cqw;color:var(--a-p)}
+.a-fly .blk ul{margin:0;padding:0;list-style:none;font-size:2.9cqw;line-height:1.28;font-weight:600}
+.a-fly .blk li{padding-left:2.6cqw;position:relative;margin-top:.8cqw}
+.a-fly .blk li::before{content:"";position:absolute;left:0;top:1.1cqw;width:1.3cqw;height:1.3cqw;background:var(--a-p);border-radius:.2cqw}
+.a-fly .offer{font-size:2.8cqw;line-height:1.3}
+.a-fly .offer b{font:400 4cqw/1 var(--fh);display:block;margin-bottom:1.2cqw}
+.a-fly .offer ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1cqw 2cqw;font-weight:600}
+.a-fly .offer li{display:flex;gap:1.2cqw;align-items:flex-start}
+.a-fly .offer svg{width:3.2cqw;height:3.2cqw;flex:0 0 auto;color:var(--a-p);--chk:#16181D;margin-top:.1cqw}
+.a-fly .data{font-size:2.8cqw;font-weight:600}
+.a-fly .cta{margin-top:auto;background:var(--a-k);color:#fff;border-radius:2.4cqw;padding:2.4cqw 3.2cqw;display:flex;gap:3cqw;align-items:center}
+.a-fly .cta .t1{font:400 5.6cqw/1.02 var(--fh);color:var(--a-y)}
+.a-fly .cta .t2{font-size:3.1cqw;margin-top:1.4cqw;font-weight:600}
+.a-fly .cta .t3{font-size:2.6cqw;margin-top:1.4cqw;color:#E9E6E0}
+.a-fly .cta .qr{width:15cqw;color:#fff}
+/* post */
+.cA .cv.a-post{background:var(--a-k);color:#fff}
+.a-post .in{position:absolute;inset:0;padding:7cqw;display:flex;flex-direction:column;gap:3cqw}
+.a-post .logo{color:#fff;align-self:flex-start;font-size:3cqw}
+.a-post .h1{font-size:15cqw;line-height:1.02;color:var(--a-p);margin-top:2cqw}
+.a-post .h2{font-size:9.6cqw;line-height:1.1;color:#fff}
+.a-post .ics{display:flex;gap:2.6cqw}
+.a-post .ics span{width:13cqw;height:13cqw;border-radius:50%;background:var(--a-p);color:var(--a-k);display:grid;place-items:center}
+.a-post .ics svg{width:7cqw;height:7cqw}
+.a-post .btn{margin-top:auto;align-self:flex-start;background:var(--a-y);color:var(--a-k);border-radius:99px;padding:3.4cqw 5.4cqw;font:800 5.4cqw/1 var(--fb);display:flex;gap:2.4cqw;align-items:center}
+.a-post .btn svg{width:6cqw;height:6cqw}
+.a-post .num{font-size:3.6cqw;font-weight:600}
+.a-post .ill{position:absolute;right:6cqw;top:66cqw;width:26cqw;height:auto}
+.a-post .stripe{position:absolute;right:-12cqw;top:9cqw;width:60cqw;height:6cqw;background:repeating-linear-gradient(45deg,var(--a-y) 0 3cqw,var(--a-k) 3cqw 6cqw);transform:rotate(38deg)}
+/* historias */
+.a-h1{background:var(--a-p)}
+.a-h1 .t{font-size:20cqw;line-height:1.02}
+.a-h2{background:var(--a-bg)}
+.a-h2 .t{font-size:16cqw;line-height:1.04}
+.a-h2 .s{font-size:6.6cqw;font-weight:800}
+.a-h2 .chip{align-self:flex-start;background:var(--a-k);color:var(--a-y);border-radius:2cqw;padding:2.4cqw 3.6cqw;font:400 9cqw/1 var(--fh)}
+.a-h2 .note{font-size:4.8cqw;line-height:1.3;font-weight:600}
+.cA .cv.a-h3{background:var(--a-k);color:#fff}
+.a-h3 .t{font-size:17cqw;line-height:1.04;color:var(--a-y)}
+.ics-row{display:flex;gap:3cqw}
+.ics-row span{width:16cqw;height:16cqw;border-radius:50%;display:grid;place-items:center}
+.ics-row svg{width:9cqw;height:9cqw}
+.cA .ost{background:var(--a-y);color:var(--a-k);font-family:var(--fh);font-size:9cqw;line-height:1.02}
+.cA .ost.sm{font-family:var(--fb);font-weight:800;font-size:6.4cqw;line-height:1.22}
+
+/* ============ CONCEPTO B — Crece con AJI ============ */
+.cB{--b-pet:#1F5F5B;--b-mos:#E9B44C;--b-dur:#F6D9C4;--b-cre:#FBF5EC;--b-ink:#1E2A2A;
+    --fh:Nunito,"Trebuchet MS",sans-serif;--fb:"Nunito Sans","Segoe UI",Arial,sans-serif;
+    --fig:#2F6E69;--hat:#E9B44C;--acc:#E9B44C;--box:#E7C39A;--box2:#CFA373;--line:#1E2A2A;--tape:#F6E7CF;--step:#F6D9C4;--sc-bg:#FBF5EC;--floor:#EBDCCB}
+.cB .cv{font-family:var(--fb);color:var(--b-ink)}
+.cB .H{font-family:var(--fh);font-weight:900;letter-spacing:-.01em}
+.b-fly{background:var(--b-cre)}
+.b-fly .in{position:absolute;inset:0;padding:4.6cqw 6cqw;display:flex;flex-direction:column;gap:1.5cqw}
+.b-fly .top{display:flex;justify-content:space-between;align-items:center}
+.b-fly .pill{background:var(--b-pet);color:#fff;border-radius:99px;padding:1.6cqw 3.2cqw;font:800 2.8cqw/1 var(--fb)}
+.photo{position:relative;border-radius:3cqw;overflow:hidden;background:var(--b-dur)}
+.photo svg{display:block;width:100%;height:100%}
+.photo .lbl{position:absolute;left:2.4cqw;top:2.4cqw;background:rgba(255,255,255,.92);color:var(--b-ink);border-radius:1.2cqw;padding:1cqw 1.8cqw;font:700 2.3cqw/1.25 Manrope,sans-serif;max-width:60%}
+.b-fly .photo{height:22cqw;flex:0 0 auto}
+.b-fly .big{font-size:8.4cqw;line-height:1.02;color:var(--b-pet);margin:1cqw 0 0;text-transform:uppercase}
+.b-fly .big2{font-size:6.2cqw;line-height:1.05;margin:0}
+.b-fly .sub{font-size:3cqw;line-height:1.35;margin:0}
+.b-fly .two{display:grid;grid-template-columns:1fr;gap:1.8cqw}
+.b-fly .card{background:#fff;border-radius:2.4cqw;padding:2cqw 2.6cqw;font-size:2.75cqw;line-height:1.24;border-left:1.2cqw solid var(--b-mos)}
+.b-fly .card b{display:block;font:900 3.6cqw/1.1 var(--fh);color:var(--b-pet);margin-bottom:.8cqw}
+.b-fly .card ul{margin:0;padding-left:3cqw}
+.b-fly .data{font-size:2.8cqw;font-weight:600}
+.b-fly .cta{margin-top:auto;display:flex;gap:3cqw;align-items:center;background:var(--b-pet);color:#fff;border-radius:3cqw;padding:2.4cqw 3.2cqw}
+.b-fly .cta .t1{font:900 5.4cqw/1.05 var(--fh)}
+.b-fly .cta .t2{font-size:3cqw;margin-top:1.2cqw;font-weight:600}
+.b-fly .cta .qr{width:12.5cqw}
+.b-post{background:var(--b-cre)}
+.b-post .photo{position:absolute;left:6cqw;right:6cqw;top:6cqw;height:62cqw}
+.b-post .txt{position:absolute;left:7cqw;right:7cqw;bottom:7cqw;display:flex;flex-direction:column;gap:2.4cqw}
+.b-post .h1{font-size:12cqw;line-height:1;color:var(--b-pet)}
+.b-post .h2{font-size:5cqw;font-weight:700;line-height:1.2}
+.b-post .logo{position:absolute;right:7cqw;bottom:7cqw;font-size:2.8cqw;min-width:20cqw}
+.b-post .bar{width:16cqw;height:1.6cqw;background:var(--b-mos);border-radius:99px}
+.cB .cv.b-h1{background:var(--b-pet);color:#fff}
+.b-h1 .t{font-size:13.6cqw;line-height:1.05}
+.b-h2{background:var(--b-cre)}
+.b-h2 .t{font-size:11.5cqw;line-height:1.05;color:var(--b-pet)}
+.b-h2 .s{font-size:6.6cqw;font-weight:700;line-height:1.3}
+.b-h3{background:var(--b-mos)}
+.b-h3 .t{font-size:15cqw;line-height:1.02}
+.cB .ost{background:#fff;color:var(--b-pet);font-family:var(--fh);font-weight:900;box-shadow:0 1cqw 3cqw rgba(0,0,0,.15)}
+.cB .ost.sm{font-size:6.6cqw;line-height:1.2}
+
+/* ============ CONCEPTO C — Por cajón, por docena… y por talento ============ */
+.cC{--c-kraft:#C99A62;--c-blue:#1D4ED8;--c-paper:#F4EBDD;--c-ink:#231F1C;
+    --fh:"Big Shoulders Display","Arial Narrow","Roboto Condensed",sans-serif;--fb:"IBM Plex Sans","Segoe UI",Arial,sans-serif;
+    --fig:#3A3430;--hat:#1D4ED8;--acc:#1D4ED8;--box:#C99A62;--box2:#A87A44;--line:#231F1C;--tape:#E6D2A6;--paper:#F4EBDD;--sc-bg:#F4EBDD;--floor:#DCCDB6}
+.cC .cv{font-family:var(--fb);color:var(--c-ink)}
+.cC .H{font-family:var(--fh);font-weight:900;letter-spacing:.005em;text-transform:uppercase}
+.kraft{background-color:var(--c-kraft);background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0 .6cqw,transparent .6cqw 2.2cqw),radial-gradient(120% 80% at 20% 10%,rgba(255,255,255,.12),transparent 60%)}
+.tape{position:absolute;height:7cqw;background:rgba(236,220,182,.88);background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 .3cqw,transparent .3cqw 1.6cqw);box-shadow:0 .3cqw .8cqw rgba(0,0,0,.12)}
+.c-fly .tape{left:-6cqw;right:-6cqw;top:16cqw;transform:rotate(-4deg);z-index:0}
+.c-fly .in{position:absolute;inset:0;padding:4.6cqw 6cqw;display:flex;flex-direction:column;gap:1.7cqw;z-index:1}
+.c-fly .top{display:flex;justify-content:space-between;align-items:center}
+.c-fly .arrows{display:flex;gap:1cqw}
+.c-fly .arrows svg{width:5cqw;height:7cqw}
+.label{background:var(--c-paper);border-radius:1.6cqw;padding:3.4cqw 4cqw;box-shadow:0 1.2cqw 2.4cqw -1cqw rgba(0,0,0,.35);position:relative}
+.c-fly .label{transform:rotate(-1.2deg);margin-top:.6cqw;padding:2.8cqw 3.6cqw}
+.c-fly .l1{font-size:5.4cqw;line-height:1.05}
+.c-fly .l2{font-size:11cqw;line-height:.95;color:var(--c-blue);margin-top:1cqw}
+.c-fly .sub{font-size:3cqw;font-weight:600;margin:0}
+.c-fly .tiles{display:grid;grid-template-columns:1fr 1fr;gap:2.6cqw}
+.tile{border:.6cqw solid var(--c-ink);border-radius:1.4cqw;padding:2cqw 2.4cqw;font-size:2.8cqw;line-height:1.3;font-weight:600}
+.tile .tt{display:flex;align-items:center;gap:1.6cqw;font:900 4.6cqw/1 var(--fh);text-transform:uppercase;margin-bottom:1.2cqw}
+.tile .tt svg{width:8cqw;height:6.5cqw;flex:0 0 auto}
+.tile .ar{font-size:3.4cqw;color:var(--c-ink);font-family:var(--fb)}
+.tile ul{margin:0;padding-left:3cqw}
+.c-fly .ben{font-size:2.75cqw;line-height:1.35;font-weight:600}
+.c-fly .data{font-size:2.8cqw;font-weight:700}
+.ship{margin-top:auto;background:var(--c-paper);border-radius:1.6cqw;padding:2.6cqw 3.4cqw;display:flex;gap:3cqw;align-items:stretch;box-shadow:0 1.2cqw 2.4cqw -1cqw rgba(0,0,0,.35);position:relative}
+.ship::before{content:"";position:absolute;inset:1.2cqw;border:.3cqw dashed rgba(35,31,28,.45);border-radius:1cqw;pointer-events:none}
+.ship .t1{font:900 6cqw/1 var(--fh);color:var(--c-blue);text-transform:uppercase}
+.ship .t2{font-size:3.1cqw;margin-top:1.2cqw;font-weight:700}
+.ship .t3{font-size:2.6cqw;margin-top:1.2cqw}
+.barcode{height:3.6cqw;margin-top:1.2cqw;background:repeating-linear-gradient(90deg,var(--c-ink) 0 .4cqw,transparent .4cqw .9cqw,var(--c-ink) .9cqw 1.6cqw,transparent 1.6cqw 2cqw,var(--c-ink) 2cqw 2.3cqw,transparent 2.3cqw 3.1cqw);width:60%}
+.ship .qr{width:14cqw;align-self:center}
+/* carrusel */
+.c-l1 .in,.c-l2 .in,.c-l3 .in{position:absolute;inset:0;padding:7cqw;display:flex;flex-direction:column;gap:3.4cqw}
+.c-l1 .tape{left:-8cqw;right:-8cqw;top:13cqw;transform:rotate(-5deg)}
+.c-l1 .label{margin-top:auto;margin-bottom:auto;transform:rotate(-1.5deg)}
+.c-l1 .l1{font-size:8.6cqw;line-height:1.02}
+.c-l1 .l2{font-size:13.4cqw;line-height:.95;color:var(--c-blue);margin-top:2cqw}
+.c-l1 .ill{position:absolute;right:6cqw;bottom:5cqw;width:22cqw}
+.c-l2{background:var(--c-paper)}
+.c-l2 .in{gap:5cqw}
+.c-l2 .tile{font-size:6cqw;border-width:.8cqw;padding:4cqw 4.4cqw}
+.c-l2 .tile .tt{font-size:10cqw;margin-bottom:2.4cqw}
+.c-l2 .tile .tt svg{width:14cqw;height:11.5cqw}
+.c-l2 .tile ul{padding-left:5cqw}
+.cC .cv.c-l3{background:var(--c-blue);color:#fff}
+.c-l3 .t{font-size:15cqw;line-height:.98;color:#fff;margin-top:auto}
+.c-l3 .ship{margin-top:0;margin-bottom:auto;color:var(--c-ink)}
+.c-l3 .ship .t2{font-size:5cqw}
+.c-l3 .ship .qr{width:22cqw}
+.pg{position:absolute;right:4cqw;top:4cqw;z-index:3;font:800 3.4cqw/1 Manrope,sans-serif;background:rgba(35,31,28,.85);color:#fff;border-radius:99px;padding:1.4cqw 2.4cqw}
+.c-h1 .t{font-size:13.6cqw;line-height:.98}
+.poll{background:#fff;border-radius:4cqw;padding:4cqw;display:grid;gap:2.6cqw;box-shadow:0 1.4cqw 3cqw rgba(0,0,0,.2)}
+.poll .q{font:800 4.6cqw/1.2 Manrope,sans-serif;text-align:center;color:#3A3430}
+.poll span{display:block;text-align:center;border:.5cqw solid #E2DCD2;border-radius:99px;padding:2.4cqw;font:800 5.4cqw/1 Manrope,sans-serif;color:var(--c-blue)}
+.c-h2{background:var(--c-paper)}
+.c-h2 .t{font-size:13.6cqw;line-height:.95}
+.c-h2 .t em{font-style:normal;color:var(--c-blue)}
+.c-h2 .s{font-size:6.6cqw;font-weight:700}
+.cC .cv.c-h3{background:var(--c-blue);color:#fff}
+.c-h3 .t{font-size:16cqw;line-height:.92}
+.cC .ost{background:var(--c-paper);color:var(--c-ink);font-family:var(--fh);font-weight:900;text-transform:uppercase;font-size:10cqw;line-height:.98;border:.6cqw solid var(--c-ink)}
+.cC .ost.bl{background:var(--c-blue);color:#fff;border-color:var(--c-blue)}
+.cC .ost.sm{font-size:7.6cqw;line-height:1.06}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:900px){
+  .ficha{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:28px 16px 56px}
+  .index{grid-template-columns:1fr}
+  .concept{padding:22px 16px 18px;border-radius:16px;margin-top:40px}
+  .piece.w-a4{--w:316px}
+  .piece.w-p45{--w:280px}
+  .piece.w-p45s{--w:206px}
+  .row{gap:24px 16px}
+}
+@media (max-width:600px){
+  .row{gap:22px 14px}
+  .piece.w-a4,.piece.w-p45,.piece.w-p45s{--w:100%}
+  .piece.w-st,.piece.w-fr{--w:calc(50% - 7px)}
+  .ficha{grid-template-columns:1fr}
+  .neko{flex-direction:column;gap:6px}
+  .swatches{grid-template-columns:1fr 1fr}
+}
+@media print{
+  body{background:#fff}
+  .concept{break-inside:auto;border:0;padding:0}
+  .piece{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SPRITE DE ILUSTRACIONES (genéricas, sin marcas ni personas reales) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-box" viewBox="0 0 40 32">
+      <rect x="1.5" y="6" width="37" height="24.5" rx="1.5" fill="var(--box)" stroke="var(--line)" stroke-width="1.5"/>
+      <path d="M1.5 6 L5 1.5 H35 L38.5 6 Z" fill="var(--box2)" stroke="var(--line)" stroke-width="1.5" stroke-linejoin="round"/>
+      <rect x="17" y="1.5" width="6" height="29" fill="var(--tape)"/>
+      <rect x="26" y="19" width="9" height="7" rx=".8" fill="#fff" stroke="var(--line)" stroke-width=".8"/>
+      <path d="M27.5 21.5h6M27.5 23.5h4" stroke="var(--line)" stroke-width=".7"/>
+    </symbol>
+    <symbol id="i-box-top" viewBox="0 0 48 40">
+      <rect x="1.5" y="1.5" width="45" height="37" rx="1.5" fill="var(--box)" stroke="var(--line)" stroke-width="1.5"/>
+      <path d="M1.5 20 H46.5" stroke="var(--line)" stroke-width="1"/>
+      <rect x="1.5" y="17" width="45" height="6" fill="var(--tape)"/>
+      <rect x="31" y="27" width="11" height="8" rx="1" fill="#fff" stroke="var(--line)" stroke-width=".8"/>
+    </symbol>
+    <symbol id="i-dozen" viewBox="0 0 48 40">
+      <rect x="1.5" y="1.5" width="45" height="37" rx="1.5" fill="var(--box2)" stroke="var(--line)" stroke-width="1.5"/>
+      <rect x="5" y="5" width="38" height="30" fill="var(--box)"/>
+      <g fill="var(--acc)" stroke="var(--line)" stroke-width=".8">
+        <circle cx="10.5" cy="11" r="3.6"/><circle cx="19.5" cy="11" r="3.6"/><circle cx="28.5" cy="11" r="3.6"/><circle cx="37.5" cy="11" r="3.6"/>
+        <circle cx="10.5" cy="20" r="3.6"/><circle cx="19.5" cy="20" r="3.6"/><circle cx="28.5" cy="20" r="3.6"/><circle cx="37.5" cy="20" r="3.6"/>
+        <circle cx="10.5" cy="29" r="3.6"/><circle cx="19.5" cy="29" r="3.6"/><circle cx="28.5" cy="29" r="3.6"/><circle cx="37.5" cy="29" r="3.6"/>
+      </g>
+    </symbol>
+    <symbol id="i-shelf" viewBox="0 0 64 72">
+      <use href="#i-box" x="6" y="7" width="20" height="16"/><use href="#i-box" x="28" y="7" width="20" height="16"/>
+      <use href="#i-box" x="8" y="30" width="22" height="17"/><use href="#i-box" x="33" y="33" width="17" height="14"/>
+      <use href="#i-box" x="5" y="53" width="20" height="16"/><use href="#i-box" x="26" y="53" width="20" height="16"/><use href="#i-box" x="44" y="55" width="16" height="14"/>
+      <path d="M3 1 V71 M61 1 V71" stroke="var(--line)" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M3 24 H61 M3 47.5 H61 M3 70 H61" stroke="var(--line)" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-person" viewBox="0 0 30 64">
+      <circle cx="15" cy="9" r="7" fill="var(--fig)"/>
+      <path d="M3 64 V30 Q3 18 15 18 Q27 18 27 30 V64 Z" fill="var(--fig)"/>
+    </symbol>
+    <symbol id="i-person-up" viewBox="0 0 36 70">
+      <circle cx="15" cy="21" r="7" fill="var(--fig)"/>
+      <path d="M3 70 V42 Q3 30 15 30 Q27 30 27 42 V70 Z" fill="var(--fig)"/>
+      <path d="M24 36 L31 6" stroke="var(--fig)" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-worker" viewBox="0 0 30 64">
+      <circle cx="15" cy="11" r="7" fill="var(--fig)"/>
+      <path d="M7.2 9.5 A7.8 7.8 0 0 1 22.8 9.5 L24.8 10.6 H5.2 Z" fill="var(--hat)"/>
+      <path d="M3 64 V31 Q3 20 15 20 Q27 20 27 31 V64 Z" fill="var(--fig)"/>
+      <path d="M5 35 H25 M5 41 H25" stroke="var(--hat)" stroke-width="2.4"/>
+    </symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24">
+      <path d="M2 3h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7H6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="9.5" cy="20" r="1.7" fill="currentColor"/><circle cx="17" cy="20" r="1.7" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-crate" viewBox="0 0 24 24">
+      <path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z M3 7.5 12 12l9-4.5 M12 12v9 M7.5 5.2l9 4.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="11" fill="currentColor"/>
+      <path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="var(--chk,#fff)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24">
+      <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M8 10.5h8M8 14h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-up" viewBox="0 0 20 28">
+      <path d="M10 2 L18 12 H13 V26 H7 V12 H2 Z" fill="var(--c-ink,#231F1C)"/>
+    </symbol>
+    <symbol id="i-qr" viewBox="0 0 25 25">
+      <g fill="none" stroke="#111" stroke-width="1.4"><rect x="1.2" y="1.2" width="6.6" height="6.6"/><rect x="17.2" y="1.2" width="6.6" height="6.6"/><rect x="1.2" y="17.2" width="6.6" height="6.6"/></g>
+      <g fill="#111">
+        <rect x="3.5" y="3.5" width="2" height="2"/><rect x="19.5" y="3.5" width="2" height="2"/><rect x="3.5" y="19.5" width="2" height="2"/>
+        <rect x="10" y="1" width="2" height="2"/><rect x="13" y="3" width="2" height="2"/><rect x="10" y="5" width="2" height="3"/><rect x="13" y="7" width="2" height="2"/>
+        <rect x="1" y="10" width="3" height="2"/><rect x="6" y="10" width="2" height="2"/><rect x="9" y="10" width="3" height="2"/><rect x="15" y="10" width="2" height="3"/><rect x="19" y="10" width="2" height="2"/><rect x="22" y="11" width="2" height="2"/>
+        <rect x="3" y="13" width="2" height="2"/><rect x="10" y="13" width="2" height="2"/><rect x="12" y="15" width="3" height="2"/><rect x="18" y="14" width="3" height="2"/>
+        <rect x="10" y="18" width="2" height="2"/><rect x="13" y="19" width="2" height="3"/><rect x="17" y="18" width="2" height="2"/><rect x="21" y="17" width="2" height="2"/>
+        <rect x="10" y="22" width="2" height="2"/><rect x="16" y="21" width="3" height="2"/><rect x="20" y="21" width="2" height="3"/><rect x="22" y="23" width="2" height="1"/>
+      </g>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 34 60">
+      <rect x="1.5" y="1.5" width="31" height="57" rx="5" fill="var(--line)"/>
+      <rect x="4" y="7" width="26" height="45" rx="1.5" fill="#fff"/>
+      <rect x="7" y="11" width="15" height="6" rx="3" fill="var(--acc)"/>
+      <rect x="12" y="20" width="15" height="6" rx="3" fill="#D9DDE3"/>
+      <rect x="7" y="29" width="17" height="6" rx="3" fill="var(--acc)"/>
+      <rect x="7" y="43" width="20" height="5" rx="2.5" fill="none" stroke="#C5CAD2" stroke-width="1"/>
+    </symbol>
+    <symbol id="i-counter" viewBox="0 0 80 34">
+      <rect x="1" y="6" width="78" height="27" rx="2" fill="var(--box2)" stroke="var(--line)" stroke-width="1.5"/>
+      <rect x="0" y="2" width="80" height="6" rx="1.5" fill="var(--line)"/>
+    </symbol>
+    <symbol id="i-truck" viewBox="0 0 40 62">
+      <use href="#i-box" x="12" y="31" width="24" height="19"/><use href="#i-box" x="13" y="12" width="21" height="18"/>
+      <path d="M6 2 L11 52 H36" fill="none" stroke="var(--line)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="14" cy="56" r="5" fill="var(--line)"/><circle cx="14" cy="56" r="1.8" fill="#fff"/>
+    </symbol>
+    <symbol id="i-clip" viewBox="0 0 50 64">
+      <rect x="2" y="5" width="46" height="57" rx="3" fill="#fff" stroke="var(--line)" stroke-width="2"/>
+      <rect x="16" y="1.5" width="18" height="8" rx="2" fill="var(--line)"/>
+      <g fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21l3 3 5-6"/><path d="M8 34l3 3 5-6"/><path d="M8 47l3 3 5-6"/></g>
+      <g fill="#C9CDD3"><rect x="20" y="19" width="22" height="3.4" rx="1.5"/><rect x="20" y="32" width="18" height="3.4" rx="1.5"/><rect x="20" y="45" width="21" height="3.4" rx="1.5"/></g>
+    </symbol>
+    <symbol id="i-door" viewBox="0 0 60 90">
+      <rect x="2" y="2" width="56" height="88" fill="var(--line)"/>
+      <rect x="7" y="7" width="46" height="83" fill="#FFF7E8"/>
+      <path d="M7 7 L24 13 V84 L7 90 Z" fill="var(--box2)" stroke="var(--line)" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="i-steps" viewBox="0 0 90 60">
+      <path d="M0 60 V46 H30 V32 H60 V18 H90 V60 Z" fill="var(--step)"/>
+      <path d="M0 46 H30 V32 H60 V18 H90" fill="none" stroke="var(--line)" stroke-width="1.4" opacity=".35"/>
+    </symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 12">
+      <path d="M1 6 H21 M16 1 L22 6 L16 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+<!-- ============ CABECERA ============ -->
+<header class="hero">
+  <div class="eyebrow">Corporación AJI · Convocatoria Ventas y Almacén · Bocetos v1</div>
+  <h1>Bocetos de convocatoria: 3 conceptos para elegir</h1>
+  <p class="lead">Son maquetas a escala para comparar y decidir, no artes finales: cada concepto muestra flyer A4, post 4:5, historia 9:16 y storyboard del Reel/TikTok con el copy real de Neko. Las ilustraciones son genéricas y las paletas, provisionales.</p>
+  <div class="meta"><span><b>Fecha:</b> 2026-12-07</span><span><b>Diseño:</b> Shiro (Diseño y Visual)</span><span><b>Copy:</b> Neko (Marketing y Contenido)</span><span><b>Estado:</b> propuesta para decisión</span></div>
+</header>
+
+<nav class="index" aria-label="Índice de conceptos">
+  <a href="#concepto-a">
+    <span class="k">Concepto A</span>
+    <span class="t">«¡Chamba YA!»</span>
+    <span class="dots"><i style="background:#F25C05"></i><i style="background:#FFD23F"></i><i style="background:#16181D"></i><i style="background:#FFF6EA"></i></span>
+    <span class="tag">Versión táctica</span>
+  </a>
+  <a href="#concepto-b">
+    <span class="k">Concepto B</span>
+    <span class="t">«Crece con AJI»</span>
+    <span class="dots"><i style="background:#1F5F5B"></i><i style="background:#E9B44C"></i><i style="background:#F6D9C4"></i><i style="background:#FBF5EC"></i></span>
+    <span class="tag">Alternativa institucional</span>
+  </a>
+  <a href="#concepto-c">
+    <span class="k">Concepto C</span>
+    <span class="t">«Por cajón, por docena… y por talento»</span>
+    <span class="dots"><i style="background:#C99A62"></i><i style="background:#1D4ED8"></i><i style="background:#F4EBDD"></i><i style="background:#231F1C"></i></span>
+    <span class="tag rec">Recomendado</span>
+  </a>
+</nav>
+
+<div class="legend" role="note">
+  <span><span class="pc" style="font-size:13px">por confirmar</span> dato pendiente del cliente (sueldo, WhatsApp, distrito, horario, fecha). Va en capa aparte para reemplazarlo fácil.</span>
+  <span><span class="vl" style="font-size:16px">Validar</span> beneficio o función propuesta que el cliente debe confirmar.</span>
+  <span><span class="sw-safe"></span> zona segura 9:16 (15 % arriba y abajo, sin texto).</span>
+  <span>Logo: recuadro punteado hasta recibir el oficial.</span>
+</div>
+
+<p class="reco"><b>Recomendación de Neko:</b> C «Por cajón, por docena… y por talento» como concepto principal de la campaña y A «¡Chamba YA!» como versión táctica para WhatsApp, volanteo y portales. B queda como alternativa si la empresa prefiere un tono más institucional.</p>
+
+<!-- =====================================================================
+     CONCEPTO A
+     ===================================================================== -->
+<section class="concept cA" id="concepto-a" aria-labelledby="ta">
+  <div class="c-head">
+    <div>
+      <div class="letter">Concepto A · directo / urgente</div>
+      <h2 id="ta">«¡Chamba YA!»</h2>
+      <p>Aviso de oportunidad: hay puestos, se contrata ahora y postular es fácil. Se lee en 2 segundos.</p>
+    </div>
+    <span class="badge">Versión táctica</span>
+  </div>
+
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#F25C05;color:#16181D" data-fg="#16181D" data-bg="#F25C05">Aa<small>texto grafito</small></div><div class="info"><b>Naranja señal</b><code>#F25C05 · RGB 242 92 5</code><br><span class="ratio"></span></div></div>
+    <div class="sw"><div class="chip" style="background:#FFD23F;color:#16181D" data-fg="#16181D" data-bg="#FFD23F">Aa<small>texto grafito</small></div><div class="info"><b>Amarillo CTA</b><code>#FFD23F · RGB 255 210 63</code><br><span class="ratio"></span></div></div>
+    <div class="sw"><div class="chip" style="background:#16181D;color:#FFFFFF" data-fg="#FFFFFF" data-bg="#16181D">Aa<small>texto blanco</small></div><div class="info"><b>Grafito (neutro)</b><code>#16181D · RGB 22 24 29</code><br><span class="ratio"></span></div></div>
+    <div class="sw"><div class="chip" style="background:#FFF6EA;color:#16181D" data-fg="#16181D" data-bg="#FFF6EA">Aa<small>texto grafito</small></div><div class="info"><b>Marfil (neutro)</b><code>#FFF6EA · RGB 255 246 234</code><br><span class="ratio"></span></div></div>
+    <div class="sw"><div class="chip" style="background:#16181D;color:#F25C05" data-fg="#F25C05" data-bg="#16181D">Aa<small>titular</small></div><div class="info"><b>Naranja sobre grafito</b><code>solo titulares grandes</code><br><span class="ratio"></span></div></div>
+  </div>
+
+  <div class="group-t">Impresos y feed</div>
+  <div class="row">
+    <figure class="piece w-a4">
+      <div class="cv a4 a-fly" role="img" aria-label="Boceto flyer A4 concepto A">
+        <div class="in">
+          <div class="top">
+            <span class="logo">Logo AJI<br>(por confirmar)</span>
+            <span class="ics"><span><svg><use href="#i-cart"/></svg></span><span><svg><use href="#i-crate"/></svg></span></span>
+          </div>
+          <div class="band H">¡ESTAMOS CONTRATANDO!</div>
+          <div class="big H">Ventas y Almacén</div>
+          <p class="sub">Corporación AJI · Importadora · Venta por cajón, docena y unidad</p>
+          <div class="blocks">
+            <div class="blk"><h5><svg><use href="#i-cart"/></svg>VENTAS</h5><ul><li>Asesor(a) de ventas mayorista</li><li>Vendedor(a) de mostrador</li></ul></div>
+            <div class="blk"><h5><svg><use href="#i-crate"/></svg>ALMACÉN</h5><ul><li>Auxiliar de almacén</li><li>Encargado(a) de almacén</li></ul></div>
+          </div>
+          <div class="offer"><b>Ofrecemos</b>
+            <ul>
+              <li><svg><use href="#i-check"/></svg><span>Sueldo S/ ___ <span class="pc">por confirmar</span></span></li>
+              <li><svg><use href="#i-check"/></svg><span>Comisiones en ventas <span class="vl">Validar</span></span></li>
+              <li><svg><use href="#i-check"/></svg><span>Beneficios de ley <span class="vl">Validar</span></span></li>
+              <li><svg><use href="#i-check"/></svg><span>Capacitación <span class="vl">Validar</span></span></li>
+            </ul>
+          </div>
+          <div class="data">Horario: <span class="pc">por confirmar</span> · Distrito: <span class="pc">por confirmar</span></div>
+          <div class="cta">
+            <div style="flex:1">
+              <div class="t1">Postula hoy por WhatsApp</div>
+              <div class="t2"><span class="pc">N.º por confirmar</span></div>
+              <div class="t3">Fecha límite: <span class="pc">por confirmar</span></div>
+            </div>
+            <div class="qr"><svg viewBox="0 0 25 25"><use href="#i-qr"/></svg>QR a WhatsApp</div>
+          </div>
+        </div>
+      </div>
+      <figcaption><b>Flyer A4</b> · 210 × 297 mm, sangrado 3 mm. Misma jerarquía para volante A5 (si no entra, dejar solo sueldo en «Ofrecemos»).</figcaption>
+    </figure>
+
+    <figure class="piece w-p45">
+      <div class="cv p45 a-post" role="img" aria-label="Boceto post 4:5 concepto A">
+        <div class="stripe" aria-hidden="true"></div>
+        <svg class="ill" viewBox="0 0 64 72" style="--line:#8A8F99" aria-hidden="true"><use href="#i-shelf"/></svg>
+        <div class="in">
+          <span class="logo">Logo AJI (por confirmar)</span>
+          <div class="h1 H">¡ESTAMOS<br>CONTRATANDO!</div>
+          <div class="h2 H">Ventas y Almacén</div>
+          <div class="ics"><span><svg><use href="#i-cart"/></svg></span><span><svg><use href="#i-crate"/></svg></span></div>
+          <div class="btn"><svg><use href="#i-chat"/></svg>Postula por WhatsApp</div>
+          <div class="num"><span class="pc">N.º por confirmar</span></div>
+        </div>
+      </div>
+      <figcaption><b>Post 4:5</b> · 1080 × 1350 px (Facebook / Instagram). Caption completo en el documento de Neko, código AJI-FB.</figcaption>
+    </figure>
+  </div>
+
+  <div class="group-t">Historia 9:16 · 3 pantallas</div>
+  <div class="row">
+    <figure class="piece w-st">
+      <div class="cv s916 safe a-h1" role="img" aria-label="Historia A pantalla 1">
+        <div class="st-in">
+          <div class="t H">¿BUSCAS<br>CHAMBA?</div>
+          <div class="ics-row"><span style="background:#16181D;color:#FFD23F"><svg><use href="#i-cart"/></svg></span><span style="background:#16181D;color:#FFD23F"><svg><use href="#i-crate"/></svg></span></div>
+        </div>
+      </div>
+      <figcaption><b>H1</b> · gancho</figcaption>
+    </figure>
+    <figure class="piece w-st">
+      <div class="cv s916 safe a-h2" role="img" aria-label="Historia A pantalla 2">
+        <div class="st-in">
+          <div class="t H">Ventas y Almacén</div>
+          <div class="s">Corporación AJI</div>
+          <div class="chip">4 puestos</div>
+          <div class="note">4 tipos de puesto, no 4 vacantes <span class="vl">Validar</span></div>
+        </div>
+      </div>
+      <figcaption><b>H2</b> · qué y quién</figcaption>
+    </figure>
+    <figure class="piece w-st">
+      <div class="cv s916 safe dk a-h3" role="img" aria-label="Historia A pantalla 3">
+        <div class="st-in">
+          <div class="t H">Escríbenos YA →</div>
+          <div class="sticker"><svg><use href="#i-chat"/></svg><span>WhatsApp:<br><span class="pc">por confirmar</span></span></div>
+        </div>
+      </div>
+      <figcaption><b>H3</b> · sticker de enlace</figcaption>
+    </figure>
+  </div>
+
+  <div class="group-t">Storyboard Reel/TikTok · 20 s</div>
+  <div class="row">
+    <figure class="piece w-fr frame">
+      <div class="cv s916"><span class="tc">0–3 s</span>
+        <svg class="scene" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#F25C05"/><circle cx="45" cy="120" r="46" fill="#FFD23F" opacity=".5"/><use href="#i-person-up" x="14" y="66" width="60" height="117"/></svg>
+        <div class="ost">¿BUSCAS CHAMBA?</div>
+      </div>
+      <figcaption><span class="pl">Primer plano, cámara en mano</span>Persona del equipo (con autorización) mira a cámara y señala hacia arriba.</figcaption>
+    </figure>
+    <figure class="piece w-fr frame">
+      <div class="cv s916"><span class="tc">3–8 s</span>
+        <svg class="scene" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#FFF6EA"/><use href="#i-shelf" x="8" y="58" width="74" height="70"/><use href="#i-person" x="30" y="92" width="26" height="56"/><use href="#i-box" x="54" y="110" width="18" height="15"/><rect y="128" width="90" height="32" fill="#EADCC8"/><use href="#i-counter" x="-4" y="122" width="98" height="40"/></svg>
+        <div class="ost sm">VENTAS: asesor(a) mayorista · mostrador</div>
+      </div>
+      <figcaption><span class="pl">Plano medio del mostrador</span>Atiende a un cliente y entrega un paquete.</figcaption>
+    </figure>
+    <figure class="piece w-fr frame">
+      <div class="cv s916"><span class="tc">8–13 s</span>
+        <svg class="scene" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#FFF6EA"/><rect y="138" width="90" height="22" fill="#EADCC8"/><use href="#i-shelf" x="-6" y="66" width="56" height="74"/><use href="#i-shelf" x="44" y="66" width="56" height="74"/><use href="#i-worker" x="12" y="92" width="22" height="48"/><use href="#i-truck" x="48" y="104" width="26" height="40"/><use href="#i-worker" x="66" y="94" width="21" height="46"/></svg>
+        <div class="ost sm">ALMACÉN: auxiliar · encargado(a)</div>
+      </div>
+      <figcaption><span class="pl">Plano general del almacén</span>Equipo acomoda cajas en estantes, con EPP.</figcaption>
+    </figure>
+    <figure class="piece w-fr frame">
+      <div class="cv s916"><span class="tc">13–17 s</span>
+        <svg class="scene" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#16181D"/><use href="#i-clip" x="16" y="80" width="58" height="74"/></svg>
+        <div class="ost sm">Sueldo S/ <span class="pc">___ por confirmar</span> · Beneficios de ley <span class="vl">Validar</span></div>
+      </div>
+      <figcaption><span class="pl">Plano detalle de una lista</span>Una mano marca checks en la pizarra.</figcaption>
+    </figure>
+    <figure class="piece w-fr frame">
+      <div class="cv s916"><span class="tc">17–20 s</span>
+        <svg class="scene" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#F25C05"/><use href="#i-person" x="8" y="84" width="40" height="86"/><use href="#i-phone" x="44" y="86" width="34" height="60"/></svg>
+        <div class="ost sm">Escríbenos: WhatsApp <span class="pc">por confirmar</span></div>
+      </div>
+      <figcaption><span class="pl">Primer plano, vuelve la persona</span>Muestra el celular con WhatsApp abierto.</figcaption>
+    </figure>
+  </div>
+
+  <div class="ficha">
+    <div><h4>Idea</h4><p>«Aviso de oportunidad»: banda diagonal tipo cinta, íconos de carrito (ventas) y caja (almacén), checks en beneficios y QR grande. Puesto, dónde y cómo postular en 2 segundos.</p></div>
+    <div><h4>Tipografías</h4><p><b>Anton</b> (titulares, condensada de impacto) + <b>Archivo</b> (cuerpo y datos, 600). Titular ≥ 8 % del ancho; cuerpo mínimo 9 pt en A5.</p></div>
+    <div><h4>Paleta</h4><p>Naranja señal #F25C05 + amarillo CTA #FFD23F sobre grafito #16181D y marfil #FFF6EA. El naranja solo lleva texto grafito; sobre grafito, solo titulares.</p></div>
+    <div><h4>Cuándo usarlo</h4><p>Volante A5, afiche en puerta, estados y flyer de WhatsApp, portales. Cuando hay que cubrir rápido. Riesgo: se parece a cualquier aviso.</p></div>
+  </div>
+  <div class="neko"><b class="who">Neko recomienda</b><span>Usar A como <b>versión táctica</b> de C: WhatsApp, volanteo y portales, donde manda la rapidez de lectura. «Urgente» solo si hay fecha de ingreso cercana <span class="vl">Validar</span>.</span></div>
+</section>
+
+<!-- =====================================================================
+     CONCEPTO B
+     ===================================================================== -->
+<section class="concept cB" id="concepto-b" aria-labelledby="tb">
+  <div class="c-head">
+    <div>
+      <div class="letter">Concepto B · equipo y crecimiento</div>
+      <h2 id="tb">«Crece con AJI»</h2>
+      <p>No es solo un puesto: es entrar a un equipo y aprender cómo se mueve una importadora por dentro.</p>
+    </div>
+    <span class="badge">Alternativa institucional</span>
+  </div>
+
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#1F5F5B;color:#FFFFFF" data-fg="#FFFFFF" data-bg="#1F5F5B">Aa<small>texto blanco</small></div><div class="info"><b>Verde petróleo</b><code>#1F5F5B · RGB 31 95 91</code><br><span class="ratio"></span></div></div>
+    <div class="sw"><div class="chip" style="background:#E9B44C;color:#1E2A2A" data-fg="#1E2A2A" data-bg="#E9B44C">Aa<small>texto tinta</small></div><div class="info"><b>Mostaza suave</b><code>#E9B44C · RGB 233 180 76</code><br><span class="ratio"></span></div></div>
+    <div class="sw"><div class="chip" style="background:#F6D9C4;color:#1E2A2A" data-fg="#1E2A2A" data-bg="#F6D9C4">Aa<small>texto tinta</small></div><div class="info"><b>Durazno claro</b><code>#F6D9C4 · RGB 246 217 196</code><br><span class="ratio"></span></div></div>
+    <div class="sw"><div class="chip" style="background:#FBF5EC;color:#1F5F5B" data-fg="#1F5F5B" data-bg="#FBF5EC">Aa<small>texto petróleo</small></div><div class="info"><b>Crema (neutro)</b><code>#FBF5EC · RGB 251 245 236</code><br><span class="ratio"></span></div></div>
+    <div class="sw"><div class="chip" style="background:#1E2A2A;color:#FBF5EC" data-fg="#FBF5EC" data-bg="#1E2A2A">Aa<small>texto crema</small></div><div class="info"><b>Tinta (neutro)</b><code>#1E2A2A · RGB 30 42 42</code><br><span class="ratio"></span></div></div>
+  </div>
+
+  <div class="group-t">Impresos y feed</div>
+  <div class="row">
+    <figure class="piece w-a4">
+      <div class="cv a4 b-fly" role="img" aria-label="Boceto flyer A4 concepto B">
+        <div class="in">
+          <div class="top"><span class="logo">Logo AJI<br>(por confirmar)</span><span class="pill">Ventas · Almacén</span></div>
+          <div class="photo">
+            <svg viewBox="0 0 120 30" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="120" height="30" fill="#F6D9C4"/><use href="#i-steps" x="40" y="8" width="76" height="22" style="--step:#FBF5EC"/><use href="#i-person" x="48" y="10" width="7" height="15"/><use href="#i-worker" x="74" y="5" width="7" height="15"/><use href="#i-person" x="99" y="0" width="7" height="15" style="--fig:#1E2A2A"/></svg>
+            <span class="lbl">Foto real del equipo (con autorización): por proveer</span>
+          </div>
+          <div class="big H">Crece con nosotros</div>
+          <div class="big2 H">Súmate al equipo AJI</div>
+          <p class="sub">Únete a Corporación AJI en Ventas o Almacén y aprende cómo se mueve una importadora por dentro.</p>
+          <div class="two">
+            <div class="card"><b>Puestos disponibles</b>Ventas: Asesor(a) de ventas mayorista · Vendedor(a) de mostrador<br>Almacén: Auxiliar de almacén · Encargado(a) de almacén</div>
+            <div class="card"><b>Te ofrecemos</b><ul style="margin:0;padding-left:2.6cqw"><li>Capacitación en productos y venta mayorista <span class="vl">Validar</span></li><li>Posibilidad de línea de carrera <span class="vl">Validar</span></li><li>Sueldo S/ <span class="pc">___ por confirmar</span> y beneficios de ley <span class="vl">Validar</span></li></ul></div>
+          </div>
+          <div class="data">Horario: <span class="pc">por confirmar</span> · Distrito: <span class="pc">por confirmar</span></div>
+          <div class="cta">
+            <div style="flex:1"><div class="t1">Postula: WhatsApp</div><div class="t2"><span class="pc">N.º por confirmar</span> · Fecha límite: <span class="pc">por confirmar</span></div></div>
+            <div class="qr"><svg viewBox="0 0 25 25"><use href="#i-qr"/></svg>QR</div>
+          </div>
+        </div>
+      </div>
+      <figcaption><b>Flyer A4</b> · 210 × 297 mm. La foto real del equipo es la protagonista; las siluetas solo marcan su lugar.</figcaption>
+    </figure>
+
+    <figure class="piece w-p45">
+      <div class="cv p45 b-post" role="img" aria-label="Boceto post 4:5 concepto B">
+        <div class="photo">
+          <svg viewBox="0 0 100 66" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="100" height="66" fill="#F6D9C4"/><use href="#i-steps" x="4" y="22" width="92" height="44" style="--step:#FBF5EC"/><use href="#i-person" x="11" y="26" width="15" height="32"/><use href="#i-worker" x="42" y="10" width="15" height="32"/><use href="#i-person" x="73" y="1" width="15" height="30" style="--fig:#1E2A2A"/></svg>
+          <span class="lbl">Foto real del equipo: por proveer</span>
+        </div>
+        <div class="txt">
+          <div class="bar"></div>
+          <div class="h1 H">Crece con nosotros</div>
+          <div class="h2">Ventas y Almacén · Corporación AJI</div>
+        </div>
+      </div>
+      <figcaption><b>Post 4:5</b> · 1080 × 1350 px. Caption con código AJI-IG en el documento de Neko.</figcaption>
+    </figure>
+  </div>
+
+  <div class="group-t">Historia 9:16 · 3 pantallas</div>
+  <div class="row">
+    <figure class="piece w-st">
+      <div class="cv s916 safe dk b-h1" role="img" aria-label="Historia B pantalla 1">
+        <div class="st-in">
+          <div class="t H">¿Quieres crecer en lo que haces?</div>
+          <svg viewBox="0 0 90 60" style="width:70%" aria-hidden="true"><use href="#i-steps" style="--step:#E9B44C;--line:#FBF5EC"/></svg>
+        </div>
+      </div>
+      <figcaption><b>H1</b> · pregunta</figcaption>
+    </figure>
+    <figure class="piece w-st">
+      <div class="cv s916 safe b-h2" role="img" aria-label="Historia B pantalla 2">
+        <div class="st-in">
+          <div class="t H">Ventas y Almacén</div>
+          <div class="s">en Corporación AJI</div>
+          <div class="s" style="background:#F6D9C4;border-radius:2.4cqw;padding:3cqw 3.4cqw">Te capacitamos <span class="vl">Validar</span></div>
+        </div>
+      </div>
+      <figcaption><b>H2</b> · propuesta</figcaption>
+    </figure>
+    <figure class="piece w-st">
+      <div class="cv s916 safe b-h3" role="img" aria-label="Historia B pantalla 3">
+        <div class="st-in">
+          <div class="t H">Postula aquí →</div>
+          <div class="sticker"><svg><use href="#i-chat"/></svg><span>WhatsApp:<br><span class="pc">por confirmar</span></span></div>
+        </div>
+      </div>
+      <figcaption><b>H3</b> · sticker de enlace</figcaption>
+    </figure>
+  </div>
+
+  <div class="group-t">Storyboard Reel/TikTok · «Un día en el equipo AJI» · 30 s</div>
+  <div class="row">
+    <figure class="piece w-fr frame">
+      <div class="cv s916"><span class="tc">0–3 s</span>
+        <svg class="scene" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#1F5F5B"/><rect y="146" width="90" height="14" fill="#174845"/><use href="#i-door" x="15" y="60" width="60" height="90"/><use href="#i-person" x="38" y="92" width="24" height="54" style="--fig:#1E2A2A"/></svg>
+        <div class="ost sm">¿Y si tu próximo trabajo te enseña un negocio completo?</div>
+      </div>
+      <figcaption><span class="pl">Primer plano</span>Trabajador/a real abre la puerta del local o el portón del almacén.</figcaption>
+    </figure>
+    <figure class="piece w-fr frame">
+      <div class="cv s916"><span class="tc">3–10 s</span>
+        <svg class="scene" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#FBF5EC"/><rect y="138" width="90" height="22" fill="#EBDCCB"/><use href="#i-person" x="4" y="96" width="22" height="48"/><use href="#i-person" x="34" y="90" width="22" height="50" style="--fig:#1E2A2A"/><use href="#i-person" x="64" y="96" width="22" height="48"/><use href="#i-box" x="36" y="112" width="20" height="16"/></svg>
+        <div class="ost sm">Aprendes el catálogo y la venta mayorista <span class="vl">Validar</span></div>
+      </div>
+      <figcaption><span class="pl">Plano medio, 3 cortes</span>Reunión breve del equipo; alguien explica un producto.</figcaption>
+    </figure>
+    <figure class="piece w-fr frame">
+      <div class="cv s916"><span class="tc">10–17 s</span>
+        <svg class="scene" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#FBF5EC"/><rect x="45" width="45" height="160" fill="#F6D9C4"/><rect y="140" width="90" height="20" fill="#EBDCCB"/><use href="#i-shelf" x="0" y="78" width="44" height="62"/><use href="#i-worker" x="10" y="100" width="18" height="40"/><use href="#i-person" x="58" y="98" width="20" height="44" style="--fig:#1E2A2A"/><use href="#i-counter" x="46" y="118" width="46" height="24"/></svg>
+        <div class="ost">Ventas · Almacén</div>
+      </div>
+      <figcaption><span class="pl">General almacén + medio mostrador</span>Almacén coordina un despacho; mostrador atiende.</figcaption>
+    </figure>
+    <figure class="piece w-fr frame">
+      <div class="cv s916"><span class="tc">17–24 s</span>
+        <svg class="scene" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#E9B44C"/><use href="#i-person" x="0" y="92" width="30" height="66"/><use href="#i-person" x="60" y="92" width="30" height="66" style="--fig:#1E2A2A"/><use href="#i-box" x="26" y="104" width="38" height="30"/></svg>
+        <div class="ost sm">Sueldo S/ <span class="pc">___ por confirmar</span> · Beneficios de ley <span class="vl">Validar</span></div>
+      </div>
+      <figcaption><span class="pl">Plano detalle</span>Choque de manos o caja entregada al cliente.</figcaption>
+    </figure>
+    <figure class="piece w-fr frame">
+      <div class="cv s916"><span class="tc">24–30 s</span>
+        <svg class="scene" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#1F5F5B"/><use href="#i-steps" x="-5" y="112" width="100" height="48" style="--step:#174845"/><use href="#i-person" x="2" y="100" width="20" height="44" style="--fig:#E9B44C"/><use href="#i-worker" x="24" y="94" width="20" height="44" style="--fig:#F6D9C4;--hat:#E9B44C"/><use href="#i-person" x="46" y="94" width="20" height="44" style="--fig:#FBF5EC"/><use href="#i-person" x="68" y="100" width="20" height="44" style="--fig:#E9B44C"/></svg>
+        <div class="ost sm">Postula: WhatsApp <span class="pc">por confirmar</span></div>
+      </div>
+      <figcaption><span class="pl">Plano medio, equipo junto</span>Saludan a cámara (solo quienes acepten salir).</figcaption>
+    </figure>
+  </div>
+
+  <div class="ficha">
+    <div><h4>Idea</h4><p>Marca empleadora: la foto real del equipo como protagonista, escalones ascendentes como recurso de crecimiento y espacios en blanco generosos.</p></div>
+    <div><h4>Tipografías</h4><p><b>Nunito</b> 900 (titulares redondeados, cálidos) + <b>Nunito Sans</b> (cuerpo). Misma familia: tono amable sin perder orden.</p></div>
+    <div><h4>Paleta</h4><p>Verde petróleo #1F5F5B (confianza) + mostaza suave #E9B44C (progreso) + durazno #F6D9C4, sobre crema #FBF5EC y tinta #1E2A2A. Menos saturada que A.</p></div>
+    <div><h4>Cuándo usarlo</h4><p>Post 4:5 y Reel de marca empleadora, perfiles que buscan estabilidad. Solo si existe línea de carrera real y fotos autorizadas del equipo.</p></div>
+  </div>
+  <div class="neko"><b class="who">Neko recomienda</b><span>Dejar B como <b>alternativa</b> si la empresa prefiere un tono más institucional. Antes de usar «crecer» hay que confirmar que existe línea de carrera y que el mensaje encaja con la gestión de la gerencia <span class="vl">Validar</span>.</span></div>
+</section>
+
+<!-- =====================================================================
+     CONCEPTO C
+     ===================================================================== -->
+<section class="concept cC" id="concepto-c" aria-labelledby="tc">
+  <div class="c-head">
+    <div>
+      <div class="letter">Concepto C · el mundo de la importación</div>
+      <h2 id="tc">«Por cajón, por docena… y por talento»</h2>
+      <p>El lenguaje propio del negocio: AJI vende por cajón, por docena y por unidad… y contrata por talento. Cajas, cinta y etiquetas de despacho son el escenario.</p>
+    </div>
+    <span class="badge rec">Recomendado · principal</span>
+  </div>
+
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#C99A62;color:#231F1C" data-fg="#231F1C" data-bg="#C99A62">Aa<small>texto tinta</small></div><div class="info"><b>Kraft / cartón</b><code>#C99A62 · RGB 201 154 98</code><br><span class="ratio"></span></div></div>
+    <div class="sw"><div class="chip" style="background:#1D4ED8;color:#FFFFFF" data-fg="#FFFFFF" data-bg="#1D4ED8">Aa<small>texto blanco</small></div><div class="info"><b>Azul despacho (acento)</b><code>#1D4ED8 · RGB 29 78 216</code><br><span class="ratio"></span></div></div>
+    <div class="sw"><div class="chip" style="background:#F4EBDD;color:#1D4ED8" data-fg="#1D4ED8" data-bg="#F4EBDD">Aa<small>titular azul</small></div><div class="info"><b>Papel etiqueta (neutro)</b><code>#F4EBDD · RGB 244 235 221</code><br><span class="ratio"></span></div></div>
+    <div class="sw"><div class="chip" style="background:#231F1C;color:#F4EBDD" data-fg="#F4EBDD" data-bg="#231F1C">Aa<small>texto papel</small></div><div class="info"><b>Tinta de sello (neutro)</b><code>#231F1C · RGB 35 31 28</code><br><span class="ratio"></span></div></div>
+  </div>
+
+  <div class="group-t">Impresos y feed · carrusel de 3 láminas</div>
+  <div class="row">
+    <figure class="piece w-a4">
+      <div class="cv a4 c-fly kraft" role="img" aria-label="Boceto flyer A4 concepto C">
+        <div class="tape" aria-hidden="true"></div>
+        <div class="in">
+          <div class="top"><span class="logo" style="background:rgba(244,235,221,.55)">Logo AJI<br>(por confirmar)</span><span class="arrows" aria-hidden="true"><svg viewBox="0 0 20 28"><use href="#i-up"/></svg><svg viewBox="0 0 20 28"><use href="#i-up"/></svg></span></div>
+          <div class="label">
+            <div class="l1 H">Vendemos por cajón y por docena.</div>
+            <div class="l2 H">Contratamos por talento.</div>
+          </div>
+          <p class="sub">Corporación AJI · Importadora de productos</p>
+          <div class="tiles">
+            <div class="tile"><div class="tt"><svg viewBox="0 0 48 40"><use href="#i-dozen"/></svg><span>Por docena <span class="ar">→</span> Ventas</span></div><ul><li>Asesor(a) de ventas mayorista</li><li>Vendedor(a) de mostrador</li></ul></div>
+            <div class="tile"><div class="tt"><svg viewBox="0 0 40 32"><use href="#i-box"/></svg><span>Por cajón <span class="ar">→</span> Almacén</span></div><ul><li>Auxiliar de almacén</li><li>Encargado(a) de almacén</li></ul></div>
+          </div>
+          <div class="ben">Sueldo S/ <span class="pc">___ por confirmar</span> · Comisiones en ventas <span class="vl">Validar</span> · EPP en almacén <span class="vl">Validar</span> · Beneficios de ley <span class="vl">Validar</span></div>
+          <div class="data">Horario: <span class="pc">por confirmar</span> · Distrito: <span class="pc">por confirmar</span></div>
+          <div class="ship">
+            <div style="flex:1">
+              <div class="t1 H">Haz tu pedido… de trabajo</div>
+              <div class="t2">WhatsApp: <span class="pc">por confirmar</span></div>
+              <div class="t3">Fecha límite: <span class="pc">por confirmar</span></div>
+              <div class="barcode" aria-hidden="true"></div>
+            </div>
+            <div class="qr"><svg viewBox="0 0 25 25"><use href="#i-qr"/></svg>QR</div>
+          </div>
+        </div>
+      </div>
+      <figcaption><b>Flyer A4</b> · 210 × 297 mm. El CTA es una etiqueta de envío; el titular va en una etiqueta de papel sobre cartón.</figcaption>
+    </figure>
+
+    <figure class="piece w-p45s">
+      <div class="cv p45 c-l1 kraft" role="img" aria-label="Carrusel C lámina 1">
+        <span class="pg">1/3</span>
+        <div class="tape" aria-hidden="true"></div>
+        <svg class="ill" viewBox="0 0 40 32" aria-hidden="true"><use href="#i-box"/></svg>
+        <div class="in">
+          <span class="logo" style="align-self:flex-start;font-size:3cqw;background:rgba(244,235,221,.55)">Logo AJI (por confirmar)</span>
+          <div class="label"><div class="l1 H">Vendemos por cajón y por docena.</div><div class="l2 H">Contratamos por talento.</div></div>
+        </div>
+      </div>
+      <figcaption><b>Post 4:5 · L1</b> · 1080 × 1350 px. Portada del carrusel.</figcaption>
+    </figure>
+    <figure class="piece w-p45s">
+      <div class="cv p45 c-l2" role="img" aria-label="Carrusel C lámina 2">
+        <span class="pg">2/3</span>
+        <div class="in" style="justify-content:center">
+          <div class="tile"><div class="tt"><svg viewBox="0 0 48 40"><use href="#i-dozen"/></svg><span>Ventas</span></div><ul><li>Asesor(a) mayorista</li><li>Mostrador</li></ul></div>
+          <div class="tile"><div class="tt"><svg viewBox="0 0 40 32"><use href="#i-box"/></svg><span>Almacén</span></div><ul><li>Auxiliar</li><li>Encargado(a)</li></ul></div>
+        </div>
+      </div>
+      <figcaption><b>L2</b> · puestos por área.</figcaption>
+    </figure>
+    <figure class="piece w-p45s">
+      <div class="cv p45 c-l3" role="img" aria-label="Carrusel C lámina 3">
+        <span class="pg">3/3</span>
+        <div class="in">
+          <div class="t H">Haz tu pedido… de trabajo.</div>
+          <div class="ship"><div style="flex:1"><div class="t2">WhatsApp:<br><span class="pc">por confirmar</span></div><div class="barcode" aria-hidden="true"></div></div><div class="qr"><svg viewBox="0 0 25 25"><use href="#i-qr"/></svg>QR</div></div>
+        </div>
+      </div>
+      <figcaption><b>L3</b> · cierre con CTA.</figcaption>
+    </figure>
+  </div>
+
+  <div class="group-t">Historia 9:16 · 3 pantallas</div>
+  <div class="row">
+    <figure class="piece w-st">
+      <div class="cv s916 safe kraft c-h1" role="img" aria-label="Historia C pantalla 1">
+        <div class="st-in">
+          <div class="t H">¿Cuántas cajas puedes mover?</div>
+          <div class="poll"><div class="q">Encuesta</div><span>Muchas</span><span>Todas</span></div>
+        </div>
+      </div>
+      <figcaption><b>H1</b> · sticker de encuesta</figcaption>
+    </figure>
+    <figure class="piece w-st">
+      <div class="cv s916 safe c-h2" role="img" aria-label="Historia C pantalla 2">
+        <div class="st-in">
+          <svg viewBox="0 0 48 40" style="width:46%" aria-hidden="true"><use href="#i-dozen"/></svg>
+          <div class="t H">Buscamos <em>Ventas</em> y <em>Almacén</em></div>
+          <div class="s">Corporación AJI</div>
+        </div>
+      </div>
+      <figcaption><b>H2</b> · qué y quién</figcaption>
+    </figure>
+    <figure class="piece w-st">
+      <div class="cv s916 safe dk c-h3" role="img" aria-label="Historia C pantalla 3">
+        <div class="st-in">
+          <div class="t H">Haz tu pedido… de trabajo →</div>
+          <div class="sticker"><svg><use href="#i-chat"/></svg><span>WhatsApp:<br><span class="pc">por confirmar</span></span></div>
+        </div>
+      </div>
+      <figcaption><b>H3</b> · sticker de enlace</figcaption>
+    </figure>
+  </div>
+
+  <div class="group-t">Storyboard Reel/TikTok · 25 s (versión corta 15 s: viñetas 1–3 + 6)</div>
+  <div class="row">
+    <figure class="piece w-fr frame">
+      <div class="cv s916"><span class="tc">0–3 s</span>
+        <svg class="scene" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#8C6A4A"/><path d="M0 40h90M0 80h90M0 120h90" stroke="#7A5C40" stroke-width="1.2"/><use href="#i-box-top" x="14" y="84" width="62" height="52"/><rect x="38" y="132" width="16" height="30" rx="7" fill="#3A3430"/></svg>
+        <div class="ost">Por cajón…</div>
+      </div>
+      <figcaption><span class="pl">Cenital sobre una mesa</span>Una mano pone un cajón cerrado con fuerza (golpe seco).</figcaption>
+    </figure>
+    <figure class="piece w-fr frame">
+      <div class="cv s916"><span class="tc">3–6 s</span>
+        <svg class="scene" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#8C6A4A"/><path d="M0 40h90M0 80h90M0 120h90" stroke="#7A5C40" stroke-width="1.2"/><use href="#i-dozen" x="14" y="84" width="62" height="52"/></svg>
+        <div class="ost">…por docena…</div>
+      </div>
+      <figcaption><span class="pl">Cenital, mismo encuadre</span>Se abre el cajón: productos agrupados en docenas.</figcaption>
+    </figure>
+    <figure class="piece w-fr frame">
+      <div class="cv s916"><span class="tc">6–9 s</span>
+        <svg class="scene" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#8C6A4A"/><path d="M0 40h90M0 80h90M0 120h90" stroke="#7A5C40" stroke-width="1.2"/><use href="#i-dozen" x="14" y="84" width="62" height="52"/><g transform="rotate(-8 45 108)"><rect x="24" y="96" width="42" height="24" rx="1.5" fill="#F4EBDD" stroke="#231F1C" stroke-width="1"/><text x="45" y="112" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-weight="700" font-size="9" fill="#1D4ED8">Postula</text></g><rect x="56" y="114" width="14" height="30" rx="6" fill="#3A3430" transform="rotate(-20 63 129)"/></svg>
+        <div class="ost bl">…y por TALENTO.</div>
+      </div>
+      <figcaption><span class="pl">Cenital, mismo encuadre</span>Una mano deja un papel que dice «Postula».</figcaption>
+    </figure>
+    <figure class="piece w-fr frame">
+      <div class="cv s916"><span class="tc">9–15 s</span>
+        <svg class="scene" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#F4EBDD"/><rect y="140" width="90" height="20" fill="#DCCDB6"/><use href="#i-shelf" x="-4" y="70" width="54" height="72"/><use href="#i-worker" x="46" y="96" width="20" height="44"/><use href="#i-truck" x="62" y="100" width="28" height="44"/><g color="#1D4ED8"><use href="#i-arrow-r" x="48" y="82" width="20" height="10"/></g></svg>
+        <div class="ost sm">ALMACÉN: auxiliar · encargado(a)</div>
+      </div>
+      <figcaption><span class="pl">Plano general almacén (timelapse)</span>Mercadería entra, se cuenta y se acomoda; equipo con EPP.</figcaption>
+    </figure>
+    <figure class="piece w-fr frame">
+      <div class="cv s916"><span class="tc">15–21 s</span>
+        <svg class="scene" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#C99A62"/><rect y="138" width="90" height="22" fill="#A87A44"/><use href="#i-person" x="12" y="92" width="22" height="48"/><use href="#i-box" x="44" y="96" width="24" height="19"/><use href="#i-box" x="58" y="108" width="24" height="19"/><use href="#i-counter" x="-4" y="120" width="98" height="40"/><use href="#i-clip" x="38" y="124" width="14" height="18"/></svg>
+        <div class="ost sm">VENTAS: asesor(a) mayorista · mostrador</div>
+      </div>
+      <figcaption><span class="pl">Medio mostrador + detalle de pedido</span>Atención a un cliente; se cierra un pedido por cajones.</figcaption>
+    </figure>
+    <figure class="piece w-fr frame">
+      <div class="cv s916"><span class="tc">21–25 s</span>
+        <svg class="scene" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#8C6A4A"/><path d="M0 40h90M0 80h90M0 120h90" stroke="#7A5C40" stroke-width="1.2"/><use href="#i-box-top" x="10" y="92" width="70" height="58"/><use href="#i-phone" x="32" y="96" width="26" height="46"/></svg>
+        <div class="ost sm bl">Haz tu pedido… de trabajo · WhatsApp: <span class="pc">por confirmar</span></div>
+      </div>
+      <figcaption><span class="pl">Cenital, vuelve la mesa</span>La mano pone el celular sobre el cajón con WhatsApp abierto.</figcaption>
+    </figure>
+  </div>
+
+  <div class="ficha">
+    <div><h4>Idea</h4><p>El idioma del negocio hecho pieza: cartón kraft, cinta de embalaje, etiqueta de papel para el titular y etiqueta de envío para el CTA. «Por docena» = ventas, «por cajón» = almacén.</p></div>
+    <div><h4>Tipografías</h4><p><b>Big Shoulders Display</b> 900 (titulares, rotulado industrial condensado) + <b>IBM Plex Sans</b> (cuerpo y datos, muy legible en tamaños chicos).</p></div>
+    <div><h4>Paleta</h4><p>Kraft #C99A62 + azul despacho #1D4ED8 (único acento: titular y CTA) sobre papel #F4EBDD y tinta #231F1C. El azul nunca va sobre kraft (contraste insuficiente).</p></div>
+    <div><h4>Cuándo usarlo</h4><p>Concepto principal: afiche, carrusel, historias y Reel. Es el único que solo puede decir AJI. Con fotos reales de estantes y despacho si el cliente las provee.</p></div>
+  </div>
+  <div class="neko"><b class="who">Neko recomienda</b><span>C como <b>concepto principal</b>: se diferencia en grupos y portales, explica qué hace la empresa y se adapta por área. Condición: el juego de palabras siempre acompañado de puesto, lugar y contacto en tamaño grande.</span></div>
+</section>
+
+<footer class="notes">
+  <b>Notas de diseño</b>
+  <ul>
+    <li>Paletas <b>provisionales</b>: no hay logo ni colores oficiales de Corporación AJI. No se usó rojo ni un ají como ícono. Al recibir el manual de marca se ajusta el concepto elegido.</li>
+    <li>Contrastes verificados (WCAG AA ≥ 4.5:1 para texto normal); la relación de cada muestra se calcula en esta misma página.</li>
+    <li>Ilustraciones genéricas (cajas, estantes, carretilla, siluetas neutras). En la versión final se priorizan fotos reales del local y del equipo, con autorización de uso de imagen.</li>
+    <li>Siguiente paso: Izumi elige concepto(s) → se completan los datos «por confirmar» con el cliente → artes finales en 1080 × 1350, 1080 × 1920, 1080 × 1080 y A4/A5 con sangrado.</li>
+  </ul>
+</footer>
+</div>
+
+<script>
+/* Calcula el contraste WCAG de cada muestra y lo escribe debajo */
+(function(){
+  function lum(hex){hex=hex.replace('#','');var c=[0,2,4].map(function(i){var v=parseInt(hex.substr(i,2),16)/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]}
+  document.querySelectorAll('.sw .chip').forEach(function(ch){
+    var a=lum(ch.dataset.fg),b=lum(ch.dataset.bg),r=(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
+    var out=ch.parentNode.querySelector('.ratio');
+    out.textContent='Contraste '+r.toFixed(1).replace('.',',')+':1 · '+(r>=7?'AAA':r>=4.5?'AA':'solo texto grande');
+    if(r<4.5){out.style.color='#8A4B00'}
+  });
+})();
+</script>
+</body>
+</html>
