@@ -1,6 +1,6 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-07T10:56:25-05:00",
+  "actualizado": "2026-12-07T10:56:51-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
@@ -38,18 +38,18 @@
     {
       "id": "especialista-marketing",
       "nombre": "Neko",
-      "estado": "cafeteria",
-      "tarea": "Esperando la elección de concepto de Izumi",
+      "estado": "reunion",
+      "tarea": "Junta con Shiro: ajuste de marca (rojo AJI)",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T09:33:25-05:00"
+      "desde": "2026-12-07T10:56:51-05:00"
     },
     {
       "id": "especialista-diseno",
       "nombre": "Shiro",
-      "estado": "descansando",
-      "tarea": "Sin tarea asignada",
+      "estado": "trabajando",
+      "tarea": "Bocetos v2 en rojo AJI + propuesta de rediseño de logo",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T09:33:25-05:00"
+      "desde": "2026-12-07T10:56:51-05:00"
     },
     {
       "id": "analista-datos",
