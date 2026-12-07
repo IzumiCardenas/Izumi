@@ -636,7 +636,7 @@ No cobramos nada por postular. [VALIDAR]
 
 ### 4.12 Respuestas tipo a comentarios y objeciones frecuentes
 
-> **Reglas:** responder en público **en las primeras horas** (un comentario sin respuesta se lee como «no contestan»), de «tú», corto, y llevar el detalle al WhatsApp. **Nunca** escribir datos personales de nadie en comentarios. **Nunca** mencionar beneficios de ley, CTS, gratificación, EsSalud ni planilla como algo que se ofrece. No borrar críticas: solo insultos, spam o datos personales. Estos textos son **consistentes con el proceso v2 de Teru**; si cambia la modalidad, se actualizan los dos documentos.
+> **Reglas:** responder en público **en las primeras horas** (un comentario sin respuesta se lee como «no contestan»), de «tú», corto, y llevar el detalle al WhatsApp. **Nunca** escribir datos personales de nadie en comentarios. **Nunca** mencionar beneficios de ley, CTS, gratificación, EsSalud ni planilla como algo que se ofrece. No borrar críticas: solo insultos, spam o datos personales. Estos textos son **consistentes con el proceso v2 de Teru**; si cambia la modalidad, se actualizan los dos documentos. «Largo» = caracteres con espacios de la respuesta, sin la nota interna entre paréntesis.
 
 | # | Comentario o pregunta | Respuesta tipo (copiar) | Largo |
 |---|---|---|---|
