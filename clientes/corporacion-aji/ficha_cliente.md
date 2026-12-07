@@ -22,3 +22,10 @@
 ## Notas de la relación comercial
 - Necesidad de contratar personal de **ventas** y de **almacén** (campaña de reclutamiento en curso).
 - Equipo directivo de origen chino: considerar comunicación intercultural en documentos y onboarding [VALIDAR idioma preferido de la gerencia].
+
+## Datos para reclutamiento y selección (confirmados por Izumi, 2026-12-07)
+- **Contacto para postular (WhatsApp/teléfono):** 966 378 988
+- **Horario de los puestos:** lunes a sábado (horas exactas `[VALIDAR]`).
+- **Modalidad:** no es por planilla. En los avisos **no** se colocan «beneficios de ley» (CTS, gratificación, EsSalud, etc.).
+- **Gancho salarial autorizado:** «sueldo mayor al mercado» (monto exacto `[VALIDAR]`).
+- ⚠️ Nota de Legal (Hisaki): un puesto subordinado con horario fijo y control de asistencia pagado por recibo por honorarios tiene riesgo de desnaturalización (ver reporte legal de jornada). Recomendado revisar la modalidad con abogado `[REVISIÓN LEGAL]`.
