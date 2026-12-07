@@ -1,0 +1,7 @@
+
+# Datos personales de clientes: NUNCA al repositorio (es público)
+clientes/*/insumos/*
+!clientes/*/insumos/.gitkeep
+clientes/*/entregables/*tareo*.xlsx
+clientes/*/entregables/*asistencia*.xlsx
+clientes/*/trabajo/privado/

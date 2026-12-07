@@ -1,23 +1,23 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-07T09:33:25-05:00",
+  "actualizado": "2026-12-07T10:43:38-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
       "id": "maki-directora",
       "nombre": "Maki",
-      "estado": "descansando",
-      "tarea": "Esperando decisiones de Izumi (concepto y .dat)",
+      "estado": "reunion",
+      "tarea": "Junta con Kira y Kuro: tareo diciembre",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T09:33:25-05:00"
+      "desde": "2026-12-07T10:43:38-05:00"
     },
     {
       "id": "especialista-planillas",
       "nombre": "Kira",
-      "estado": "cafeteria",
-      "tarea": "En espera del .dat de hoy (USB) para correr el tareo",
+      "estado": "trabajando",
+      "tarea": "Procesando tareo con el .dat y el reporte del biométrico",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T09:21:19-05:00"
+      "desde": "2026-12-07T10:43:38-05:00"
     },
     {
       "id": "especialista-talento",
@@ -54,10 +54,10 @@
     {
       "id": "analista-datos",
       "nombre": "Kuro",
-      "estado": "descansando",
-      "tarea": "Siesta (dejó una propuesta por iniciativa propia)",
+      "estado": "trabajando",
+      "tarea": "Analizando la estructura del TAREO_2026 para replicarla",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T09:19:17-05:00"
+      "desde": "2026-12-07T10:43:38-05:00"
     }
   ],
   "historial": [
