@@ -1,6 +1,6 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-07T09:18:57-05:00",
+  "actualizado": "2026-12-07T09:19:17-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
@@ -55,12 +55,18 @@
       "id": "analista-datos",
       "nombre": "Kuro",
       "estado": "descansando",
-      "tarea": "Durmiendo (siesta autorizada)",
-      "cliente": "",
-      "desde": "2026-12-07T09:17:59-05:00"
+      "tarea": "Siesta (dejó una propuesta por iniciativa propia)",
+      "cliente": "corporacion-aji",
+      "desde": "2026-12-07T09:19:17-05:00"
     }
   ],
   "historial": [
+    {
+      "fecha": "2026-12-07T09:19:17-05:00",
+      "agente": "analista-datos",
+      "cliente": "corporacion-aji",
+      "entrega": "Propuesta de iniciativas de analítica (por iniciativa propia)"
+    },
     {
       "fecha": "2026-12-05T18:00:00-05:00",
       "agente": "maki-directora",
