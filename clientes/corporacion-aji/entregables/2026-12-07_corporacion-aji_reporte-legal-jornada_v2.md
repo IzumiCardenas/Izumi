@@ -541,6 +541,14 @@ Verificar la vigencia de la RMV, la UIT 2026, las tablas de multas y las modific
 | 23 | Régimen MYPE / REMYPE | Régimen laboral especial para micro y pequeñas empresas inscritas en el registro REMYPE. Tiene beneficios y multas menores. No cambia la jornada máxima. |
 | 24 | Contingencia / pasivo laboral | Deuda posible con trabajadores o con el Estado que puede exigirse en el futuro. |
 | 25 | Prescripción | Plazo para reclamar. En lo laboral: 4 años desde el fin de la relación de trabajo. |
+| 26 | Horas netas | Horas de trabajo efectivo: permanencia menos refrigerio. Es la cifra que se compara con el límite de 48 h. Cifra base de este reporte: 54 h por semana. |
+| 27 | Permanencia bruta | Tiempo entre la hora de entrada y la de salida, con el refrigerio incluido. |
+| 28 | Contrato sujeto a modalidad por necesidad de mercado | Contrato de trabajo a plazo fijo para atender un aumento temporal de la demanda. Exige una causa escrita y comprobable. |
+| 29 | Contrato de temporada | Contrato de trabajo para una actividad que se repite cada año en las mismas fechas. |
+| 30 | Contrato a tiempo parcial | Contrato de trabajo de menos de 4 horas diarias en promedio. Tiene beneficios reducidos. |
+| 31 | Periodo de prueba | Primeros 3 meses del contrato de trabajo. Durante ese tiempo no hay indemnización por despido arbitrario. |
+| 32 | Seguro Vida Ley | Seguro de vida que el empleador contrata para sus trabajadores en planilla. |
+| 33 | Aviso de privacidad | Texto que informa a una persona para qué se usarán sus datos, quién los verá y cómo pedir su corrección o eliminación. |
 
 ---
 
