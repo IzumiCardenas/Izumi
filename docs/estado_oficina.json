@@ -1,6 +1,6 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-07T09:21:56-05:00",
+  "actualizado": "2026-12-07T09:23:14-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
@@ -30,10 +30,10 @@
     {
       "id": "especialista-legal-comercial",
       "nombre": "Hisaki",
-      "estado": "trabajando",
-      "tarea": "Documentación legal laboral y políticas",
+      "estado": "cafeteria",
+      "tarea": "Pausa: espera a Teru para cuadrar el índice",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T09:17:59-05:00"
+      "desde": "2026-12-07T09:23:14-05:00"
     },
     {
       "id": "especialista-marketing",
@@ -61,6 +61,12 @@
     }
   ],
   "historial": [
+    {
+      "fecha": "2026-12-07T09:23:14-05:00",
+      "agente": "especialista-legal-comercial",
+      "cliente": "corporacion-aji",
+      "entrega": "Contratos modelo, políticas internas y carta de inicio del servicio"
+    },
     {
       "fecha": "2026-12-07T09:21:56-05:00",
       "agente": "especialista-marketing",
