@@ -17,6 +17,10 @@ CODIGO del dia (ASIST / TARD. / FALTA...). Si solo uno de los dos libros la tien
 el codigo se compara al nivel de la cuadricula en ambos (MARCA / DSO / FALTA ...),
 para que la comparacion sea justa.
 
+Rotulos bilingues (v3 de Kira, ES / zh-CN): los encabezados «ES\n中文» o «ES 中文»
+y los nombres de hoja «DICIEMBRE 12月», «PERSONAL 全体人员»... se reconocen por su
+parte en espanol (norm_enc). Retrocompatible: sin caracteres chinos nada cambia.
+
 Emparejamiento de trabajadores: por ID del huellero; los que no tienen ID se
 emparejan por nombre normalizado (mayusculas, sin tildes, espacios simples).
 
@@ -93,6 +97,24 @@ def norm_txt(v):
     return re.sub(r"\s+", " ", s).strip()
 
 
+RE_CJK = re.compile(r"[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]")
+
+
+def norm_enc(v):
+    """Encabezados y nombres de hoja: como norm_txt, pero sin la parte en chino.
+    «MIN TARD.\n迟到分钟数» -> «MIN TARD.»; «PERSONAL 全体人员» -> «PERSONAL»;
+    «Faltas\n1-15\n旷工\n1-15日» -> «FALTAS 1-15». Sin chino = norm_txt (v1/v2)."""
+    if v is None:
+        return ""
+    s = str(v)
+    if RE_CJK.search(s):
+        lineas = [x for x in s.split("\n") if not RE_CJK.search(x)]
+        if not lineas:  # todo en una linea: «ES 中文» -> se quita desde el primer caracter chino
+            lineas = [RE_CJK.split(s, 1)[0]]
+        s = "\n".join(lineas)
+    return norm_txt(s)
+
+
 def norm_id(v):
     if v is None:
         return ""
@@ -156,18 +178,21 @@ class ErrorEstructura(Exception):
 
 def elegir_hoja(wb, preferida, mes_nombre):
     if preferida:
-        if preferida not in wb.sheetnames:
-            raise ErrorEstructura("La hoja '%s' no existe. Hojas: %s"
-                                  % (preferida, ", ".join(wb.sheetnames)))
-        return preferida
+        if preferida in wb.sheetnames:
+            return preferida
+        for n in wb.sheetnames:  # «PERSONAL» tambien encuentra «PERSONAL 全体人员»
+            if norm_enc(n) == norm_enc(preferida):
+                return n
+        raise ErrorEstructura("La hoja '%s' no existe. Hojas: %s"
+                              % (preferida, ", ".join(wb.sheetnames)))
     for cand in (mes_nombre, "PERSONAL", "TAREO"):
         for n in wb.sheetnames:
-            if norm_txt(n) == cand:
+            if norm_enc(n) == cand:
                 return n
     for n in wb.sheetnames:  # primera hoja con encabezado ID / APELLIDOS
         ws = wb[n]
         for fila in ws.iter_rows(min_row=1, max_row=15, values_only=True):
-            if any(norm_txt(c) in ("ID", "ID HUELLERO", "ID_HUELLERO") for c in fila):
+            if any(norm_enc(c) in ("ID", "ID HUELLERO", "ID_HUELLERO") for c in fila):
                 return n
     raise ErrorEstructura("No se encontro una hoja de tareo (con columna ID).")
 
@@ -179,14 +204,14 @@ def leer_cuadricula(wb, hoja, desde, hasta):
     # 1) fila de encabezado
     h = None
     for i, fila in enumerate(filas[:20]):
-        nf = [norm_txt(c) for c in fila]
+        nf = [norm_enc(c) for c in fila]
         if any(c in ("ID", "ID HUELLERO", "ID_HUELLERO") for c in nf) or \
                 any(c.startswith("APELLIDOS") for c in nf):
             h = i
             break
     if h is None:
         raise ErrorEstructura("Hoja '%s': no se hallo la fila de encabezado (ID / APELLIDOS)." % hoja)
-    enc = [norm_txt(c) for c in filas[h]]
+    enc = [norm_enc(c) for c in filas[h]]
     col_id = next((j for j, c in enumerate(enc) if c in ("ID", "ID HUELLERO", "ID_HUELLERO")), None)
     col_nom = next((j for j, c in enumerate(enc)
                     if c.startswith("APELLIDOS") or c in ("NOMBRE", "NOMBRES", "TRABAJADOR")), None)
@@ -230,7 +255,7 @@ def leer_cuadricula(wb, hoja, desde, hasta):
     # 4) filas de datos
     inicio = max(h, fila_dias) + 1
     while inicio < len(filas) and doble and \
-            norm_txt(_celda(filas[inicio], cols[0])) in ("I", "INGRESO"):
+            norm_enc(_celda(filas[inicio], cols[0])) in ("I", "INGRESO"):
         inicio += 1
     trabajadores = []
     for nfila, fila in enumerate(filas[inicio:], inicio + 1):
@@ -290,7 +315,7 @@ def codigo_grid(ing, sal):
 
 def leer_base_diaria(wb, desde, hasta):
     """Lee BASE_DIARIA si existe: {(clave_id|nombre): {fecha: {codigo, horas}}}."""
-    nombre = next((n for n in wb.sheetnames if norm_txt(n) in ("BASE_DIARIA", "BASE DIARIA")), None)
+    nombre = next((n for n in wb.sheetnames if norm_enc(n) in ("BASE_DIARIA", "BASE DIARIA")), None)
     if not nombre:
         return None
     ws = wb[nombre]
@@ -299,7 +324,7 @@ def leer_base_diaria(wb, desde, hasta):
     res_id, res_nom = {}, {}
     for fila in ws.iter_rows(values_only=True):
         if cab is None:
-            nf = [norm_txt(c) for c in fila]
+            nf = [norm_enc(c) for c in fila]
             if "FECHA" in nf and "CODIGO" in nf:
                 cab = nf
                 for clave, alias in (("fecha", ("FECHA",)), ("codigo", ("CODIGO",)),

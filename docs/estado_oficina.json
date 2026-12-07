@@ -1,6 +1,6 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-07T14:32:51-05:00",
+  "actualizado": "2026-12-07T14:37:22-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
@@ -22,10 +22,10 @@
     {
       "id": "especialista-talento",
       "nombre": "Teru",
-      "estado": "reunion",
-      "tarea": "Junta de mejora continua: Analítica, Legal y Talento",
+      "estado": "cafeteria",
+      "tarea": "Esperando acta de la junta",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T14:32:51-05:00"
+      "desde": "2026-12-07T14:37:22-05:00"
     },
     {
       "id": "especialista-legal-comercial",
@@ -69,6 +69,12 @@
     }
   ],
   "historial": [
+    {
+      "fecha": "2026-12-07T14:37:22-05:00",
+      "agente": "especialista-talento",
+      "cliente": "corporacion-aji",
+      "entrega": "Proceso de selección v2 por WhatsApp + notas de mejora"
+    },
     {
       "fecha": "2026-12-07T14:31:37-05:00",
       "agente": "especialista-marketing",

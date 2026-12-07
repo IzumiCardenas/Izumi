@@ -107,3 +107,41 @@ Totales: ASIST 72 frente a 118; TARD. 53 frente a 13; minutos de tardanza 636 fr
 5. **Fichas:** falta el DNI del periodo P036 (ID 1) y la empresa empleadora de P015 (ID 14) y P026 (NC), ambos en planilla.
 6. **ID 10, 02/12:** tiene 3 marcas y se toman la primera y la última, sin descontar refrigerio. ¿Se registra la marca que falta?
 7. Siguen vigentes las preguntas de la v1 sobre el sábado del biométrico (19:30 frente a 18:00 del horario), el horario de más de 48 h y los 15 RxH con control de asistencia (que revise Legal).
+
+---
+
+# v3: rótulos bilingües ES / zh-CN (07/12/2026)
+
+> Script: `kira_tareo_diciembre.py --bilingue` (requiere `--modo v2`, que es el predeterminado). Sin `--bilingue` la salida sigue siendo la v2.
+> Salidas: `entregables/2026-12-07_corporacion-aji_tareo-diciembre-kira_v3.xlsx` y `..._reporte-asistencia-jefes-kira_v3.xlsx`. Cuadre de Kuro: `..._cuadre-tareo-kuro_v3.xlsx`.
+> Tabla de rótulos para revisión de Itachi: `trabajo/kira_rotulos_es-zh.md`.
+
+## Resumen ejecutivo
+- La v3 tiene **los mismos datos que la v2**. Solo cambian los títulos, los nombres de hoja («DICIEMBRE 12月», «PERSONAL 全体人员»…), los encabezados «ES↵中文», la leyenda y las notas fijas. Además, cada libro trae la hoja nueva **CODIGOS 代码说明**. Los códigos de las celdas, los nombres, los ID y las horas no se traducen.
+- **Cuadre de Kuro (TAREO_2026 vs. tareo v3): 100 % en código y 100 % en total** (189 celdas, 27 trabajadores, 0 diferencias). Sumas de control sin diferencias: días asistidos 131, ASIST 118, TARD. 13, minutos de tardanza 151, injustificados 69, faltas 1, SING 1, exceso de refrigerio 41, total de días 133 y HORAS 1 262,43.
+- Reporte para jefes v3 contra el de Izumi (prueba fuera de entregables): 100 % en PERSONAL (189), PLANILLA (84) y RXH (105). Asist. 131, Tard. 10, Min. tard. 69, Just. 3.
+- **Regresión:** generé el modo sin `--bilingue` en una carpeta temporal y lo comparé celda por celda (valor, estilo, anchos, altos, combinadas y comentarios) con la v2 entregada: **0 diferencias**, sin contar la fecha y hora de proceso.
+
+## Códigos confirmados con CONTROL_ASISTENCIA (hoja LISTAS)
+Respondí las dudas `[CONSULTAR PLANILLAS]` del acta (sección 2.6) en `kira_rotulos_es-zh.md`. Cambios frente a la propuesta preliminar:
+- FALTA = falta **injustificada**, con 旷工 en lugar de 缺勤.
+- FER = feriado **no laborado**, con 节假日休息.
+- LCG / LSG = **licencias** (permisos) con o sin goce, con 带薪事假 / 无薪事假, para no confundirlas con las vacaciones.
+- VAC = 带薪年假, igual que el glosario n.º 14.
+- Se confirman: DSO = descanso semanal (domingo en H1/H2); SING = día anterior al ingreso; FJ = falta justificada. REV no es una revisión genérica: se usa cuando no vino en un feriado canjeado. DC (feriado trabajado) es distinto de DSC (canje).
+
+## Cómo funciona el modo bilingüe
+- **Diccionario único:** `ROTULOS_ZH`, `CODIGOS_ZH`, `CONVENCIONES_ZH` y `LEEME_HOJAS_ZH`, en el bloque «RÓTULOS BILINGÜES» del script. `B()` arma «ES↵中文» y `HOJA()` arma «ES 中文». Si falta una traducción, la consola lo indica en «Rotulos sin traduccion» (hoy no falta ninguna).
+- **Fuente:** las celdas con chino usan «Microsoft YaHei». Si el equipo no la tiene, Excel la reemplaza por otra fuente CJK. Los datos siguen en Calibri. `[VALIDAR]` abrir el archivo en una PC de la gerencia.
+- **Anchos:** `ajustar_bilingue()` ensancha la columna para la línea china (1 carácter chino ≈ 2 latinos, con tope; el resto envuelve) sin partir palabras de hasta 12 letras en español, y sube el alto de la fila. Lo revisé en una vista PDF con LibreOffice.
+- No se tradujeron los textos largos de criterio (valores de LEEME, SUPUESTOS, detalle de ALERTAS, notas por persona). LEEME y SUPUESTOS lo indican en una línea bilingüe.
+
+## Cambio en el comparador de Kuro (`kuro_comparar_tareos.py`, retrocompatible)
+- El comparador original no reconocía la v3 (código 3: «No se encontro una hoja de tareo»), porque la hoja se llama «DICIEMBRE 12月» y los encabezados tienen chino.
+- Agregué `norm_enc()`, que lee encabezados y nombres de hoja **sin la parte en chino**. Se usa en: elección de hoja (también con `--hoja-cand PERSONAL` → «PERSONAL 全体人员»), fila de encabezado, columnas de totales, fila I/S y BASE_DIARIA. Los datos (nombres, códigos, horas) se siguen normalizando igual que antes.
+- **Prueba de retrocompatibilidad:** comparé el comparador original con el modificado sobre la v2 (tareo y reporte para jefes): salidas idénticas, 0 diferencias.
+- Solo se generó un cuadre nuevo (`_cuadre-tareo-kuro_v3.xlsx`). Las pruebas se hicieron fuera de `entregables/`. Los cuadres v1 y v2 se conservan porque corresponden a versiones anteriores ya entregadas.
+
+## Pendientes
+- Itachi debe revisar los términos marcados `[REVISAR ITACHI]` en `kira_rotulos_es-zh.md` (旷工, 带薪事假 / 无薪事假, 考勤号, 计入天数, 毛工时 / 净工时, 用工类型) y confirmar si la gerencia ya usa sus propios términos para «planilla», «tareo» y «RXH». Si hay cambios, se editan en el diccionario y se genera un v4 (no se sobrescribe el v3 ya enviado).
+- Siguen abiertas las preguntas de la v2 para Izumi (tolerancia general o individual del 02 al 04/12, permiso del ID 19, horas brutas o netas, baja de los ID 17, 25 y 27, fichas de P036, P015 y NC, ID 10 con 3 marcas).

@@ -340,7 +340,7 @@ def ajustar_bilingue(wb):
                     # ancho para la línea china más larga (tope 14 car.: el resto envuelve)
                     # y que ninguna palabra en español se parta (p. ej. «CESADO»)
                     nec = max(min(max(_ancho_txt(x) for x in lineas if RE_CJK.search(x)), 14),
-                              max(len(w) for w in v.split()) * 1.1) * sz + 1.5
+                              min(max(len(w) for w in v.split()), 12) * 1.1) * sz + 1.5
                 else:
                     nec = min(_ancho_txt(v), 70) * sz + 1.5
                 nec /= cols_m
@@ -1168,7 +1168,7 @@ def hoja_codigos(wb):
     filas = [[cod, es, zl, None] for cod, (es, zc, zl) in CODIGOS_ZH.items()]
     filas += [[cod, es, zh, "Convencion de la cuadricula / 表格标记"] for cod, es, zh in CONVENCIONES_ZH]
     notas_cod = {
-        "ASIST": "TARD. aparte; DIAS ASISTIDOS = ASIST + TARD. + INC / 出勤天数 = 按时出勤 + 迟到 + 打卡不完整",
+        "ASIST": "DIAS ASISTIDOS cuenta todos los dias con marca (ASIST, TARD., INC, FERL) / 出勤天数 = 所有有打卡的日子",
         "TARD.": "Se mantiene TARD. aunque la tardanza este justificada / 迟到即使获批仍记为 TARD.",
         "FALTA": "En el reporte para jefes se ve como F / 主管报告中显示为 F",
         "DSO": "Dia de descanso segun el horario (H1/H2: domingo) / 按排班的休息日（H1/H2：周日）",
@@ -1181,7 +1181,7 @@ def hoja_codigos(wb):
     for f in filas:
         f[3] = f[3] or notas_cod.get(f[0])
     tabla(ws, 4, [B("CODIGO"), B("SIGNIFICADO"), B("SIGNIFICADO EN CHINO"), B("NOTA")], filas,
-          [16, 52, 40, 70])
+          [16, 52, 40, 100])
     for i, f in enumerate(filas, 5):
         c = ws.cell(i, 1)
         c.font = font(True)
