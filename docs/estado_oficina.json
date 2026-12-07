@@ -1,6 +1,6 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-07T14:45:23-05:00",
+  "actualizado": "2026-12-07T14:46:01-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
@@ -38,10 +38,10 @@
     {
       "id": "especialista-marketing",
       "nombre": "Neko",
-      "estado": "trabajando",
-      "tarea": "Plan de difusión, calendario y piezas listas para publicar",
+      "estado": "descansando",
+      "tarea": "Sin tarea asignada",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-07T14:37:52-05:00"
+      "desde": "2026-12-07T14:46:01-05:00"
     },
     {
       "id": "especialista-diseno",
@@ -69,6 +69,12 @@
     }
   ],
   "historial": [
+    {
+      "fecha": "2026-12-07T14:46:01-05:00",
+      "agente": "especialista-marketing",
+      "cliente": "corporacion-aji",
+      "entrega": "Plan de difusión de 14 días con todas las piezas listas"
+    },
     {
       "fecha": "2026-12-07T14:45:23-05:00",
       "agente": "especialista-planillas",
