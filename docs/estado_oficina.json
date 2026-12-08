@@ -1,6 +1,6 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-08T10:14:58-05:00",
+  "actualizado": "2026-12-08T10:55:13-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
@@ -9,7 +9,7 @@
       "estado": "descansando",
       "tarea": "Feriado: día libre",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-08T10:14:58-05:00"
+      "desde": "2026-12-08T10:55:13-05:00"
     },
     {
       "id": "especialista-planillas",
@@ -69,6 +69,12 @@
     }
   ],
   "historial": [
+    {
+      "fecha": "2026-12-08T10:55:13-05:00",
+      "agente": "maki-directora",
+      "cliente": "corporacion-aji",
+      "entrega": "Todos los entregables de AJI exportados a PDF"
+    },
     {
       "fecha": "2026-12-07T19:14:10-05:00",
       "agente": "especialista-diseno",

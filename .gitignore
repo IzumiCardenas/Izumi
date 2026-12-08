@@ -6,3 +6,6 @@ clientes/*/entregables/*tareo*.xlsx
 clientes/*/entregables/*asistencia*.xlsx
 clientes/*/trabajo/privado/
 __pycache__/
+clientes/*/entregables/pdf/*tareo*.pdf
+clientes/*/entregables/pdf/*asistencia*.pdf
+clientes/*/entregables/pdf/*.zip
