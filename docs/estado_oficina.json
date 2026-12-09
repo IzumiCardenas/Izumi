@@ -1,15 +1,15 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-09T13:10:00-05:00",
+  "actualizado": "2026-12-09T13:20:20-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
       "id": "maki-directora",
       "nombre": "Maki",
-      "estado": "reunion",
-      "tarea": "Recibiendo pautas de Izumi para el video",
+      "estado": "trabajando",
+      "tarea": "Dirección del video de captación de clientes",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-09T13:10:00-05:00"
+      "desde": "2026-12-09T13:20:20-05:00"
     },
     {
       "id": "especialista-planillas",
@@ -38,18 +38,18 @@
     {
       "id": "especialista-marketing",
       "nombre": "Neko",
-      "estado": "reunion",
-      "tarea": "Esperando pautas de Izumi para el video",
+      "estado": "trabajando",
+      "tarea": "Video vertical de captación de clientes (Reels/TikTok)",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-09T13:10:00-05:00"
+      "desde": "2026-12-09T13:20:20-05:00"
     },
     {
       "id": "especialista-diseno",
       "nombre": "Shiro",
-      "estado": "reunion",
-      "tarea": "Esperando pautas de Izumi para el video",
+      "estado": "trabajando",
+      "tarea": "Video vertical de captación de clientes (Reels/TikTok)",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-09T13:10:00-05:00"
+      "desde": "2026-12-09T13:20:20-05:00"
     },
     {
       "id": "analista-datos",
@@ -66,6 +66,14 @@
       "tarea": "Feriado: día libre",
       "cliente": "corporacion-aji",
       "desde": "2026-12-08T10:14:58-05:00"
+    },
+    {
+      "id": "especialista-audio",
+      "nombre": "Oto",
+      "estado": "trabajando",
+      "tarea": "Video vertical de captación de clientes (Reels/TikTok)",
+      "cliente": "corporacion-aji",
+      "desde": "2026-12-09T13:20:20-05:00"
     }
   ],
   "historial": [

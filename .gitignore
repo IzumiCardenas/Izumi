@@ -9,3 +9,6 @@ __pycache__/
 clientes/*/entregables/pdf/*tareo*.pdf
 clientes/*/entregables/pdf/*asistencia*.pdf
 clientes/*/entregables/pdf/*.zip
+# Fotos reales del local procesadas para video (contienen personas reales)
+clientes/*/trabajo/*/fotos/
+clientes/*/trabajo/**/*.mp4

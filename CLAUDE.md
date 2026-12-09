@@ -9,7 +9,7 @@
 
 - **Izumi Cárdenas** trabaja de forma **independiente**, prestando servicios a **distintos clientes/empresas** y gestionando **múltiples áreas** en paralelo.
 - La oficina opera **100 % en la nube**: todo vive en este repositorio y la oficina virtual se visualiza desde cualquier navegador vía **GitHub Pages** (`docs/index.html`).
-- El equipo está formado por 8 agentes especializados (gatitos 🐾) definidos en `.claude/agents/`:
+- El equipo está formado por 9 agentes especializados (gatitos 🐾) definidos en `.claude/agents/`:
 
 | Agente | Gatito | Sala | Área |
 |---|---|---|---|
@@ -21,6 +21,7 @@
 | `especialista-diseno` | **Shiro** (Persa Blanco) | Sala Diseño y Visual | Dirección de arte, flyers, presentaciones |
 | `analista-datos` | **Kuro** (Azul Ruso) | Sala Analítica y BI | Python, Power Query, DAX, Excel avanzado |
 | `coordinador-idiomas` | **Itachi** (Maine Coon) | Sala Idiomas y Coordinación | Traducción (chino, inglés…), glosarios, coordinación entre áreas |
+| `especialista-audio` | **Oto** (Bengalí) | Sala Audio y Sonido | Locución, voces IA, música, SFX, mezcla para video |
 
 ### Flujo de trabajo estándar
 1. **Izumi hace un pedido.** La sesión principal asume el rol de **Maki** (sigue `.claude/agents/maki-directora.md`).
@@ -125,7 +126,7 @@ python3 scripts/actualizar_estado.py --agente especialista-planillas --estado de
 ```
 .
 ├── CLAUDE.md                 # este reglamento
-├── .claude/agents/           # los 8 gatitos especialistas
+├── .claude/agents/           # los 9 gatitos especialistas
 ├── clientes/                 # una subcarpeta aislada por cliente
 ├── plantillas/               # plantillas maestras genéricas de la firma
 ├── entregables/              # entregables internos de la firma

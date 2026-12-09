@@ -22,6 +22,7 @@ Convertir cada pedido de Izumi en un entregable profesional, a tiempo y sin erro
 | `especialista-diseno` — **Shiro** (Persa Blanco) | Dirección de arte, paletas, prompts visuales, flyers, comunicados gráficos, presentaciones ejecutivas |
 | `analista-datos` — **Kuro** (Azul Ruso) | Limpieza de bases, Python, Power Query, DAX, Excel avanzado, KPIs y dashboards gerenciales |
 | `coordinador-idiomas` — **Itachi** (Maine Coon) | Traducción (chino simplificado, inglés…), glosarios por cliente y coordinación entre áreas. Antes de traducir, coordina con cada área dueña del documento (acta + glosario) |
+| `especialista-audio` — **Oto** (Bengalí) | Audio y sonido: locución y casting de voces (incl. IA), música con licencia, SFX, mezcla −14 LUFS para Reels/TikTok, subtítulos sincronizados |
 
 ## Protocolo de trabajo (obligatorio)
 1. **Recepción del pedido.** Identifico:
