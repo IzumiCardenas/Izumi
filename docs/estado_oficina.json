@@ -1,15 +1,15 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-09T13:35:47-05:00",
+  "actualizado": "2026-12-09T14:00:15-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
       "id": "maki-directora",
       "nombre": "Maki",
-      "estado": "reunion",
-      "tarea": "Esperando aprobación de créditos IA para el video",
+      "estado": "descansando",
+      "tarea": "Feriado: día libre",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-09T13:35:47-05:00"
+      "desde": "2026-12-09T14:00:15-05:00"
     },
     {
       "id": "especialista-planillas",
@@ -39,17 +39,17 @@
       "id": "especialista-marketing",
       "nombre": "Neko",
       "estado": "descansando",
-      "tarea": "Sin tarea asignada",
+      "tarea": "Feriado: día libre",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-09T13:35:47-05:00"
+      "desde": "2026-12-09T14:00:15-05:00"
     },
     {
       "id": "especialista-diseno",
       "nombre": "Shiro",
       "estado": "descansando",
-      "tarea": "Sin tarea asignada",
+      "tarea": "Feriado: día libre",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-09T13:35:47-05:00"
+      "desde": "2026-12-09T14:00:15-05:00"
     },
     {
       "id": "analista-datos",
@@ -71,9 +71,9 @@
       "id": "especialista-audio",
       "nombre": "Oto",
       "estado": "descansando",
-      "tarea": "Sin tarea asignada",
+      "tarea": "Feriado: día libre",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-09T13:35:47-05:00"
+      "desde": "2026-12-09T14:00:15-05:00"
     }
   ],
   "historial": [
