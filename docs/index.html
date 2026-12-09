@@ -35,7 +35,7 @@
   main{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;padding:18px 20px 24px;max-width:1680px;margin:0 auto}
   .stage{position:relative;background:#120f19;border:1px solid var(--line);border-radius:var(--radius);padding:10px;
     align-self:start;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-  #office{display:block;width:100%;height:auto;aspect-ratio:512/320;image-rendering:pixelated;border-radius:8px;cursor:default}
+  #office{display:block;width:100%;height:auto;aspect-ratio:512/400;image-rendering:pixelated;border-radius:8px;cursor:default}
   .legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 4px 2px;color:var(--muted);font-size:12.5px}
   .legend span{display:inline-flex;align-items:center;gap:6px}
   .dot{width:9px;height:9px;border-radius:2px;display:inline-block}
@@ -88,7 +88,7 @@
     <div class="logo"><canvas id="logoCat" width="19" height="17"></canvas></div>
     <div>
       <h1>Oficina de Izumi Cárdenas</h1>
-      <div class="sub">Consultoría y gestión · RR. HH. · Marketing · Diseño · Analítica de Datos · Legal/Comercial · Idiomas</div>
+      <div class="sub">Consultoría y gestión · RR. HH. · Marketing · Diseño · Analítica de Datos · Legal/Comercial · Idiomas · Audio</div>
     </div>
   </div>
   <div class="controls">
@@ -135,7 +135,7 @@
 /* =========================================================
    CONFIGURACIÓN GENERAL
    ========================================================= */
-const W = 512, H = 320, S = 3;            // resolución lógica y escala de render
+const W = 512, H = 400, S = 3;            // resolución lógica y escala de render
 const REFRESH_MS = 15000;
 const ESTADOS = ["trabajando", "reunion", "descansando", "cafeteria"];
 const ESTADO_LABEL = { trabajando: "Trabajando", reunion: "En reunión", descansando: "Descansando", cafeteria: "Cafetería" };
@@ -150,6 +150,7 @@ const AGENTS = [
   { id: "especialista-diseno", nombre: "Shiro", raza: "Persa Blanco", breed: "persa", room: "diseno", sala: "Diseño y Visual" },
   { id: "analista-datos", nombre: "Kuro", raza: "Azul Ruso", breed: "azul", room: "analitica", sala: "Analítica y BI" },
   { id: "coordinador-idiomas", nombre: "Itachi", raza: "Maine Coon", breed: "mainecoon", room: "idiomas", sala: "Idiomas y Coordinación" },
+  { id: "especialista-audio", nombre: "Oto", raza: "Bengalí", breed: "bengali", room: "audio", sala: "Audio y Sonido" },
 ];
 
 const FRASES = {
@@ -161,6 +162,7 @@ const FRASES = {
   "especialista-diseno": ["Paleta lista", "El flyer respira", "Contraste AA ok"],
   "analista-datos": ["Base limpia y cuadrada", "Dashboard actualizado", "Medida DAX lista"],
   "coordinador-idiomas": ["你好！Coordinemos primero", "Glosario ES⇄中文 listo", "¿Cada área sabe qué hacer?", "Traducción revisada"],
+  "especialista-audio": ["¡Silencio, grabando!", "Voz limpia, sin ruido", "Mezcla a -14 LUFS", "Sube la música en el gancho", "El antipop salva vidas"],
 };
 
 /* =========================================================
@@ -176,6 +178,8 @@ const BREEDS = {
   azul:    { fur: "#7f90a8", shade: "#6b7c95", light: "#98a8be", nose: "#7a6676", eye: "#55d16f", pupil: "#0f3317", ear: "#9a8da0" },
   british: { fur: "#8b96a5", shade: "#77818f", light: "#a4aebb", nose: "#5f6470", eye: "#f0a23a", pupil: "#3a2205", ear: "#a3929c" },
   mainecoon: { fur: "#8a5a32", dark: "#4a2e18", cream: "#f1dfc0", nose: "#c9827a", eye: "#e0a02a", pupil: "#2b1a05", ear: "#e8b7a0" },
+  bengali: { fur: "#e09a3c", rust: "#b8651e", spot: "#4a2a12", cream: "#f7dcab", nose: "#d27a64", eye: "#6cc04a", pupil: "#12300a", ear: "#f0b89a",
+             phone: "#1d1d27", band: "#d9343a", shine: "#ff8a8a" },
 };
 // Plantilla 15x16 (vista frontal sentada). O contorno, E oreja, e oreja interna, F pelaje cabeza,
 // Y ojo, K pupila, M hocico, N nariz, B cuerpo, C pecho, P patitas.
@@ -301,6 +305,28 @@ const FUR = {
     if (ch === "T") return (x + y) % 3 === 0 ? P.dark : P.fur;
     return P.fur;
   },
+  bengali(ch, x, y, P) { // dorado-anaranjado con rosetas marrón oscuro
+    if (ch === "M" || ch === "C" || ch === "P") return P.cream;
+    if (ch === "E") return P.rust;
+    if (ch === "F") {
+      if (y === 3 && (x === 5 || x === 9)) return P.spot;                       // rayitas de la frente
+      if (y === 4 && (x === 4 || x === 7 || x === 10)) return P.spot;
+      if (y === 5 && (x === 1 || x === 13)) return P.spot;                      // rosetas de mejillas
+      if (y === 6 && (x === 2 || x === 12)) return P.rust;
+      if (y === 8 && (x === 3 || x === 11)) return P.spot;
+      return P.fur;
+    }
+    if (ch === "B") {   // rosetas: centro rojizo con borde marrón oscuro
+      const ros = [[4, 11], [10, 11], [5, 13], [9, 13], [3, 13], [11, 13]];
+      for (const [rx, ry] of ros) {
+        if (x === rx && y === ry) return P.rust;
+        if (Math.abs(x - rx) + Math.abs(y - ry) === 1 && (x === rx + 1 || y === ry + 1)) return P.spot;
+      }
+      return P.fur;
+    }
+    if (ch === "T") return (x + y) % 3 === 0 ? P.spot : P.fur;
+    return P.fur;
+  },
   british(ch, x, y, P) { // gris afelpado, mejillas redondas
     if (ch === "E" || ch === "P") return P.shade;
     if (ch === "M" || ch === "C") return P.light;
@@ -363,6 +389,15 @@ function drawCatSprite(g, breed, ox, oy, o = {}) {
     for (const [x, y] of [[1, 8], [2, 9], [3, 9], [2, 10]]) { px(x, y, P.cream); px(14 - x, y, P.cream); }
     if (rows >= 10) { px(1, 10, OUT); px(13, 10, OUT); }
   }
+  if (breed === "bengali") { // audífonos grandes: vincha roja y auriculares negros
+    const P = BREEDS.bengali, px = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(ox + x, oy + y, w, h); };
+    px(4, -1, 7, 1, OUT); px(3, 0, 1, 2, OUT); px(11, 0, 1, 2, OUT);         // contorno de la vincha
+    px(4, 0, 7, 1, P.band); px(5, 0, 2, 1, P.shine);
+    for (const x of [-1, 13]) {                                               // auriculares a cada lado
+      px(x - 1, 4, 5, 6, OUT); px(x, 5, 3, 4, P.phone); px(x + (x < 0 ? 2 : 0), 5, 1, 4, P.band);
+    }
+    px(1, 2, 1, 2, P.band); px(13, 2, 1, 2, P.band);                          // arco que baja hacia los auriculares
+  }
   if (breed === "british") { // cara más redonda
     g.fillStyle = OUT;
     g.fillRect(ox - 1, oy + 5, 1, 3); g.fillRect(ox + 15, oy + 5, 1, 3);
@@ -392,26 +427,27 @@ function drawLoaf(g, breed, cx, by, t, flip) {
    PLANO DE LA OFICINA
    ========================================================= */
 const ROOMS = {
-  planillas: { x: 0, y: 0, w: 150, h: 107, wing: "L", name: "Sala Planillas y Nómina", floor: ["#cfae84", "#c4a277"], kind: "wood", accent: "#c7663f" },
-  talento:   { x: 0, y: 107, w: 150, h: 106, wing: "L", name: "Sala Talento y Cultura", floor: ["#e9cdbd", "#dfc1b0"], kind: "tile", accent: "#d9607e" },
-  legal:     { x: 0, y: 213, w: 150, h: 107, wing: "L", name: "Sala Atención al Cliente y Legal", floor: ["#b9c4d6", "#aeb9cc"], kind: "tile", accent: "#3f5f9a" },
-  marketing: { x: 362, y: 0, w: 150, h: 107, wing: "R", name: "Sala Marketing y Contenido", floor: ["#f0d7a8", "#e6cb98"], kind: "wood", accent: "#e0703a" },
-  diseno:    { x: 362, y: 107, w: 150, h: 106, wing: "R", name: "Sala Diseño y Visual", floor: ["#d4e8d2", "#c8dec5"], kind: "tile", accent: "#4f9a83" },
-  analitica: { x: 362, y: 213, w: 150, h: 107, wing: "R", name: "Sala Analítica y BI", floor: ["#c6cde3", "#bac2da"], kind: "tile", accent: "#4a5bb5" },
+  planillas: { x: 0, y: 0, w: 150, h: 133, wing: "L", name: "Sala Planillas y Nómina", floor: ["#cfae84", "#c4a277"], kind: "wood", accent: "#c7663f" },
+  talento:   { x: 0, y: 133, w: 150, h: 134, wing: "L", name: "Sala Talento y Cultura", floor: ["#e9cdbd", "#dfc1b0"], kind: "tile", accent: "#d9607e" },
+  legal:     { x: 0, y: 267, w: 150, h: 133, wing: "L", name: "Sala Atención al Cliente y Legal", floor: ["#b9c4d6", "#aeb9cc"], kind: "tile", accent: "#3f5f9a" },
+  marketing: { x: 362, y: 0, w: 150, h: 133, wing: "R", name: "Sala Marketing y Contenido", floor: ["#f0d7a8", "#e6cb98"], kind: "wood", accent: "#e0703a" },
+  diseno:    { x: 362, y: 133, w: 150, h: 134, wing: "R", name: "Sala Diseño y Visual", floor: ["#d4e8d2", "#c8dec5"], kind: "tile", accent: "#4f9a83" },
+  analitica: { x: 362, y: 267, w: 150, h: 133, wing: "R", name: "Sala Analítica y BI", floor: ["#c6cde3", "#bac2da"], kind: "tile", accent: "#4a5bb5" },
   direccion: { x: 170, y: 0, w: 90, h: 90, name: "Dirección General", floor: ["#a77a55", "#9c704c"], kind: "wood", accent: "#b8862f" },
   idiomas:   { x: 260, y: 0, w: 82, h: 90, name: "Idiomas y Coordinación", floor: ["#e6d3a6", "#dbc795"], kind: "wood", accent: "#b5452f" },
   juntas:    { x: 170, y: 90, w: 172, h: 115, name: "Sala de Juntas", floor: ["#d8cfbf", "#cec4b3"], kind: "wood", accent: "#6b5a8e" },
   lounge:    { x: 170, y: 205, w: 86, h: 115, name: "Cat Lounge", floor: ["#ecc8d6", "#e2bccb"], kind: "tile", accent: "#c25a86" },
   cafe:      { x: 256, y: 205, w: 86, h: 115, name: "Cafetería", floor: ["#f3f0e9", "#e0dbd0"], kind: "tile", accent: "#8b5a3c" },
-  corL:      { x: 150, y: 0, w: 20, h: 320, floor: ["#9a96a8", "#928ea1"], kind: "tile" },
-  corR:      { x: 342, y: 0, w: 20, h: 320, floor: ["#9a96a8", "#928ea1"], kind: "tile" },
+  audio:     { x: 170, y: 320, w: 172, h: 80, name: "Sala Audio y Sonido", floor: ["#5b5272", "#544a6a"], kind: "tile", accent: "#d9343a" },
+  corL:      { x: 150, y: 0, w: 20, h: H, floor: ["#9a96a8", "#928ea1"], kind: "tile" },
+  corR:      { x: 342, y: 0, w: 20, h: H, floor: ["#9a96a8", "#928ea1"], kind: "tile" },
 };
 // huecos de puertas en muros verticales {x del muro, y centro}
 const GAPS = [
-  [150, 84], [150, 191], [150, 297],
-  [170, 74], [170, 194], [170, 234],
-  [342, 74], [342, 194], [342, 234],
-  [362, 84], [362, 191], [362, 297],
+  ...["planillas", "talento", "legal"].map((k) => [150, ROOMS[k].y + 84]),
+  [170, 74], [170, 194], [170, 234], [170, 384],
+  [342, 74], [342, 194], [342, 234], [342, 384],
+  ...["marketing", "diseno", "analitica"].map((k) => [362, ROOMS[k].y + 84]),
   [256, 300],
 ];
 
@@ -438,6 +474,10 @@ node("hub_idiomas", 318, 74); node("dR_idiomas", 344, 74); link("hub_idiomas", "
 node("hub_lounge", 208, 262); node("dL_lounge", 172, 234); link("hub_lounge", "dL_lounge"); link("dL_lounge", corridor("L", 234));
 node("hub_cafe", 300, 262); node("dR_cafe", 344, 234); link("hub_cafe", "dR_cafe"); link("dR_cafe", corridor("R", 234));
 node("d_lc", 258, 300); link("hub_lounge", "d_lc"); link("hub_cafe", "d_lc");
+// Sala Audio y Sonido (puertas a ambos pasillos)
+node("hub_audio", 300, 386);
+node("dL_audio", 172, 384); link("hub_audio", "dL_audio"); link("dL_audio", corridor("L", 384));
+node("dR_audio", 344, 384); link("hub_audio", "dR_audio"); link("dR_audio", corridor("R", 384));
 for (const side of ["L", "R"]) {
   const list = corridorNodes[side].sort((a, b) => NODES[a].y - NODES[b].y);
   for (let i = 1; i < list.length; i++) link(list[i - 1], list[i]);
@@ -470,16 +510,18 @@ const MEET = {
   "analista-datos": { x: 256, y: 180, via: [[256, 194]] },
   "especialista-diseno": { x: 280, y: 180, via: [[280, 194]] },
   "coordinador-idiomas": { x: 308, y: 158, via: [[308, 194]] },
+  "especialista-audio": { x: 318, y: 182, via: [[318, 194]] },
 };
-const CAFE = [[272, 246], [298, 246], [324, 246], [284, 287], [324, 287], [270, 313], [312, 313], [268, 270]];
+const CAFE = [[272, 246], [298, 246], [324, 246], [284, 287], [324, 287], [270, 313], [312, 313], [268, 270], [330, 268]];
 const REST = [
   { x: 245, y: 228, tree: true }, { x: 194, y: 262 }, { x: 226, y: 264 }, { x: 192, y: 292 },
-  { x: 222, y: 294 }, { x: 196, y: 314 }, { x: 232, y: 314 }, { x: 244, y: 280 },
+  { x: 222, y: 294 }, { x: 196, y: 314 }, { x: 232, y: 314 }, { x: 244, y: 280 }, { x: 208, y: 238 },
 ];
 AGENTS.forEach((a, i) => {
   const r = ROOMS[a.room];
   if (a.room === "direccion") SPOTS["trabajando:" + a.id] = { x: 224, y: 50, room: "direccion", via: [[192, 60]] };
   else if (a.room === "idiomas") SPOTS["trabajando:" + a.id] = { x: 301, y: 50, room: "idiomas", via: [[332, 60]] };
+  else if (a.room === "audio") SPOTS["trabajando:" + a.id] = { x: 246, y: 364, room: "audio", via: [[288, 364]] };
   else {
     const sx = r.x + 75, sy = r.y + 50;
     SPOTS["trabajando:" + a.id] = { x: sx, y: sy, room: a.room, via: [[r.wing === "L" ? r.x + 112 : r.x + 38, sy]] };
@@ -593,7 +635,7 @@ function buildBackground() {
   for (const r of Object.values(ROOMS)) drawFloor(g, r);
 
   // Corredores: alfombra central
-  for (const x of [156, 348]) for (let y = 10; y < 312; y += 12) rect(g, x, y, 8, 8, "rgba(255,255,255,.07)");
+  for (const x of [156, 348]) for (let y = 10; y < H - 8; y += 12) rect(g, x, y, 8, 8, "rgba(255,255,255,.07)");
 
   // Decoración de oficinas
   for (const k of ["planillas", "talento", "legal", "marketing", "diseno", "analitica"]) officeDecor(g, k, ROOMS[k]);
@@ -646,6 +688,7 @@ function buildBackground() {
   for (const x of [232, 256, 280]) chairBack(g, x, 136, "#6b5a8e");
   for (const x of [232, 256, 280]) { rect(g, x - 7, 172, 14, 9, OUT); rect(g, x - 6, 173, 12, 7, "#6b5a8e"); }
   chairBack(g, 204, 158, "#4e3f73"); chairBack(g, 308, 158, "#4e3f73");
+  rect(g, 311, 174, 14, 9, OUT); rect(g, 312, 175, 12, 7, "#4e3f73");   // banquito extra (Oto)
   plant(g, 316, 98); plant(g, 176, 98);
 
   // Cat Lounge
@@ -663,6 +706,28 @@ function buildBackground() {
   // Cafetería
   plant(g, 330, 296);
   sign(g, 297, 300, "☕", "#8b5a3c");
+
+  // Sala Audio y Sonido (Oto)
+  { rug(g, 210, 344, 74, 30, "#3a3350", "#2b2540");
+    // paneles de espuma acústica en la pared del fondo
+    for (let i = 0; i < 6; i++) { const fx = 222 + i * 8; rect(g, fx, 329, 7, 13, OUT); rect(g, fx + 1, 330, 5, 11, i % 2 ? "#3c3552" : "#47405f");
+      for (let k = 0; k < 3; k++) rect(g, fx + 1 + (k % 2) * 2, 331 + k * 4, 2, 2, "rgba(255,255,255,.08)"); }
+    // parlantes de piso (monitores de estudio)
+    for (const sx of [178, 318]) { rect(g, sx, 336, 15, 28, OUT); rect(g, sx + 1, 337, 13, 26, "#2d2d3a");
+      rect(g, sx + 4, 339, 7, 7, "#15151e"); rect(g, sx + 6, 341, 3, 3, "#6b6b80");
+      rect(g, sx + 2, 349, 11, 11, "#15151e"); rect(g, sx + 4, 351, 7, 7, "#3c3c4e"); rect(g, sx + 6, 353, 3, 3, "#8a8aa0");
+      rect(g, sx + 1, 364, 13, 2, "#1a1a22"); }
+    // micrófono de condensador con filtro antipop en su pie
+    rect(g, 205, 343, 1, 30, "#7a7a8c"); rect(g, 201, 372, 9, 2, "#3a3a46");
+    rect(g, 206, 343, 5, 1, "#7a7a8c");
+    rect(g, 202, 335, 6, 9, OUT); rect(g, 203, 336, 4, 7, "#c8c8d4"); rect(g, 203, 337, 4, 1, "#9a9aac"); rect(g, 203, 339, 4, 1, "#9a9aac");
+    g.strokeStyle = OUT; g.lineWidth = 1; g.beginPath(); g.arc(213.5, 339.5, 4.5, 0, Math.PI * 2); g.stroke();   // antipop
+    g.fillStyle = "rgba(200,200,215,.45)"; g.beginPath(); g.arc(213.5, 339.5, 3.6, 0, Math.PI * 2); g.fill();
+    rect(g, 210, 344, 1, 2, "#7a7a8c");
+    // cables en el piso
+    rect(g, 193, 366, 8, 1, "#15151e"); rect(g, 293, 368, 25, 1, "#15151e");
+    plant(g, 324, 375);
+  }
 
   // Muros horizontales (techo de cada sala)
   for (const r of Object.values(ROOMS)) hWall(g, r.x, r.y, r.w);
@@ -726,6 +791,22 @@ function buildProps() {
     rect(g, 316, 42, 6, 3, "#b5452f"); rect(g, 316, 39, 6, 3, "#3f5f9a"); rect(g, 317, 40, 4, 1, "#f1dfc0");
     rect(g, 291, 57, 20, 5, "#b5452f"); rect(g, 292, 58, 18, 3, "#f0b3a3");
     g.font = "bold 3px 'Trebuchet MS',sans-serif"; g.fillStyle = "#5b2418"; g.textBaseline = "middle"; g.fillText("ITACHI", 294, 59.8);
+  });
+  // Consola de mezcla de Oto (Audio y Sonido)
+  desk(246, 364, 28, (g, t) => {
+    rect(g, 254, 356, 20, 11, OUT); rect(g, 255, 357, 18, 9, "#3a3a4c"); rect(g, 255, 357, 18, 1, "#5a5a70");
+    const oto = cats.find((c) => c.id === "especialista-audio");
+    const on = !!oto && oto.state === "trabajando" && !oto.walking;
+    for (let i = 0; i < 4; i++) {                       // faders que se mueven al mezclar
+      const fy = on ? Math.round((Math.sin(t * 2.2 + i * 0.8) + 1) * 1.5) : 1;
+      rect(g, 257 + i * 3, 359, 1, 6, "#15151e"); rect(g, 256 + i * 3, 359 + fy, 3, 2, ["#d9343a", "#f2b880", "#5fcf8a", "#7fb3ff"][i]);
+    }
+    for (let i = 0; i < 2; i++) {                       // vúmetros
+      const lv = on ? 2 + Math.round((Math.sin(t * 9 + i * 1.7) + Math.sin(t * 5.3 + i)) * 1.2) : 0;
+      for (let k = 0; k < 6; k++) rect(g, 269 + i * 2, 364 - k, 1, 1, k < lv ? (k >= 5 ? "#ff4a4a" : k >= 3 ? "#f2c14e" : "#5fcf8a") : "#22222c");
+    }
+    rect(g, 236, 368, 20, 5, "#d9343a"); rect(g, 237, 369, 18, 3, "#f3a3a6");
+    g.font = "bold 3px 'Trebuchet MS',sans-serif"; g.fillStyle = "#5b1418"; g.textBaseline = "middle"; g.fillText("OTO", 242, 370.8);
   });
   // Mesa de la Sala de Juntas
   PROPS.push({ key: 162, draw(g) {
@@ -866,7 +947,7 @@ function drawOverlay(g, t) {
       rect(g, Math.min(bx, x), by + 2, Math.abs(bx - x), 1, col);
     }
     // etiqueta de nombre o burbuja
-    const lift = c.breed === "mainecoon" ? 3 : 0;   // deja ver los penachos del Maine Coon
+    const lift = c.breed === "mainecoon" ? 3 : c.breed === "bengali" ? 2 : 0;   // deja ver los penachos del Maine Coon y los audífonos de Oto
     if (c === speaker) bubble(g, x, y - 20 - lift, FRASES[c.id][Math.floor(t / 3 / Math.max(1, meeting.length)) % FRASES[c.id].length]);
     else nameTag(g, x, (pose === "sleep" ? y - 16 : y - 19) - lift, c.nombre, ESTADO_COLOR[c.state]);
     if (selected === c.id) { const pulse = 2 + Math.round((Math.sin(t * 6) + 1) * 1.5); g.strokeStyle = "#f2b880"; g.lineWidth = 0.7;
@@ -914,6 +995,13 @@ function drawAnimatedDecor(g, t) {
   const h = limaHour();
   const sky = h >= 19 || h < 6 ? "#2b3a6b" : h >= 17 ? "#f2a07a" : "#8fd3ff";
   for (const wx of [236]) { rect(g, wx, 1, 18, 5, "#e8e2f2"); rect(g, wx + 1, 2, 16, 3, sky); }
+  // letrero ON AIR de la Sala Audio y Sonido: se enciende cuando Oto está trabajando
+  const oto = cats.find((c) => c.id === "especialista-audio");
+  const onAir = !!oto && oto.state === "trabajando" && !oto.walking;
+  if (onAir) { g.fillStyle = `rgba(255,70,70,${0.22 + Math.sin(t * 3) * 0.08})`; g.fillRect(277, 326, 36, 15); }
+  rect(g, 280, 329, 30, 9, OUT); rect(g, 281, 330, 28, 7, onAir ? "#e8262f" : "#4a2a2e");
+  g.font = "bold 5px 'Trebuchet MS', Verdana, sans-serif"; g.textBaseline = "middle";
+  g.fillStyle = onAir ? "#fff4f4" : "#7a5a5e"; g.fillText("ON AIR", 283, 333.8);
 }
 
 /* =========================================================
@@ -1053,6 +1141,7 @@ const DEMO_TAREAS = {
   "especialista-marketing": ["Guion de Reel 9:16 de convocatoria", "Aviso de convocatoria de alto impacto", "Calendario de contenidos", "Copies para LinkedIn", "Estrategia de marca empleadora"],
   "especialista-diseno": ["Flyer de convocatoria", "Paleta de color de campaña", "Prompts de generación visual", "Presentación ejecutiva", "Comunicado gráfico interno"],
   "coordinador-idiomas": ["Ronda de coordinación entre áreas", "Glosario bilingüe ES⇄中文", "Traducción de propuesta al chino", "Acta de coordinación: quién hace qué", "Revisión de traducción ES→EN"],
+  "especialista-audio": ["Grabación de locución en off", "Limpieza de ruido y respiraciones", "Mezcla y masterización del video", "Selección de música libre de derechos", "Diseño sonoro del Reel 9:16"],
   "analista-datos": ["Limpieza de base de personal", "Dashboard de rotación y ausentismo", "Medidas DAX de costo de planilla", "Consulta Power Query de tareos", "Automatización Python de reportes"],
 };
 const DEMO_JUNTAS = ["Junta: campaña de reclutamiento", "Junta: cierre de planilla mensual", "Junta: propuesta para nuevo cliente", "Junta: tablero de indicadores"];
