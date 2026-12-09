@@ -1,15 +1,15 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-09T13:20:20-05:00",
+  "actualizado": "2026-12-09T13:35:47-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
       "id": "maki-directora",
       "nombre": "Maki",
-      "estado": "trabajando",
-      "tarea": "Dirección del video de captación de clientes",
+      "estado": "reunion",
+      "tarea": "Esperando aprobación de créditos IA para el video",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-09T13:20:20-05:00"
+      "desde": "2026-12-09T13:35:47-05:00"
     },
     {
       "id": "especialista-planillas",
@@ -38,18 +38,18 @@
     {
       "id": "especialista-marketing",
       "nombre": "Neko",
-      "estado": "trabajando",
-      "tarea": "Video vertical de captación de clientes (Reels/TikTok)",
+      "estado": "descansando",
+      "tarea": "Sin tarea asignada",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-09T13:20:20-05:00"
+      "desde": "2026-12-09T13:35:47-05:00"
     },
     {
       "id": "especialista-diseno",
       "nombre": "Shiro",
-      "estado": "trabajando",
-      "tarea": "Video vertical de captación de clientes (Reels/TikTok)",
+      "estado": "descansando",
+      "tarea": "Sin tarea asignada",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-09T13:20:20-05:00"
+      "desde": "2026-12-09T13:35:47-05:00"
     },
     {
       "id": "analista-datos",
@@ -70,13 +70,31 @@
     {
       "id": "especialista-audio",
       "nombre": "Oto",
-      "estado": "trabajando",
-      "tarea": "Video vertical de captación de clientes (Reels/TikTok)",
+      "estado": "descansando",
+      "tarea": "Sin tarea asignada",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-09T13:20:20-05:00"
+      "desde": "2026-12-09T13:35:47-05:00"
     }
   ],
   "historial": [
+    {
+      "fecha": "2026-12-09T13:35:47-05:00",
+      "agente": "especialista-audio",
+      "cliente": "corporacion-aji",
+      "entrega": "Plan de audio, 14 efectos de sonido propios y maquetas a -14 LUFS"
+    },
+    {
+      "fecha": "2026-12-09T13:35:47-05:00",
+      "agente": "especialista-diseno",
+      "cliente": "corporacion-aji",
+      "entrega": "Plan visual del video y fotos del local en 9:16 anonimizadas"
+    },
+    {
+      "fecha": "2026-12-09T13:35:47-05:00",
+      "agente": "especialista-marketing",
+      "cliente": "corporacion-aji",
+      "entrega": "Guion v2 y diálogo del video de captación de clientes (30 s y 15 s)"
+    },
     {
       "fecha": "2026-12-08T10:55:13-05:00",
       "agente": "maki-directora",

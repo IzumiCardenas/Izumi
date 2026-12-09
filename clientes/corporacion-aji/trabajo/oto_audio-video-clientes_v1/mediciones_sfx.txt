@@ -1,0 +1,15 @@
+archivo                        dur_s     Hz   ch pico_dBFS   TP_dBTP   RMS_dB    I_LUFS    M_max
+barrido_franjas.wav            0.300  48000    2     -3.00      -3.0    -21.9     -70.0      n/a
+campanitas.wav                 0.800  48000    2     -3.00      -3.0    -22.6     -17.2    -14.8
+ding_1.wav                     0.500  48000    2     -3.00      -3.0    -12.7     -10.5     -9.2
+ding_2.wav                     0.500  48000    2     -3.00      -3.0    -17.0     -14.5    -12.9
+ding_ding.wav                  0.600  48000    2     -3.00      -3.0    -14.8     -11.7    -10.6
+pasos_escalera.wav             1.400  48000    2     -3.00      -3.0    -21.3     -19.8    -17.9
+pasos_escalera_corto.wav       1.200  48000    2     -3.00      -2.9    -21.5     -19.7    -17.9
+pop_chip.wav                   0.150  48000    2     -3.00      -3.0    -16.5     -70.0      n/a
+rueditas_carrito.wav           1.200  48000    2     -3.00      -3.0    -21.0     -18.3    -17.1
+sparkle.wav                    0.500  48000    2     -3.00      -2.5    -17.7     -11.2    -10.8
+swish_zoom.wav                 0.300  48000    2     -3.00      -2.8    -20.9     -70.0      n/a
+whoosh.wav                     0.300  48000    2     -3.00      -3.0    -18.2     -70.0      n/a
+whoosh_logo.wav                0.400  48000    2     -3.00      -3.0    -20.1     -14.4    -14.4
+whoosh_suave.wav               0.300  48000    2     -3.00      -2.9    -19.1     -70.0      n/a

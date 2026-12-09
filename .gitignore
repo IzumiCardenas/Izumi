@@ -12,3 +12,5 @@ clientes/*/entregables/pdf/*.zip
 # Fotos reales del local procesadas para video (contienen personas reales)
 clientes/*/trabajo/*/fotos/
 clientes/*/trabajo/**/*.mp4
+# Maquetas de audio regenerables (armar_maquetas.py)
+clientes/*/trabajo/oto_*/maqueta/

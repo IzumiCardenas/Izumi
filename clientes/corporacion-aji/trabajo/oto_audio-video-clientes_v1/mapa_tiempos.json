@@ -1,0 +1,70 @@
+{
+  "_nota": "Fuente única de tiempos (s, al centésimo) para voz, música y SFX. Base: neko_guion-video-clientes_v2.md §4, §5 y §9. Los tiempos de voz son ESTIMADOS (≈5,5–6 sílabas/s) hasta tener la locución real; se re-sincronizan después. CTA = alternativo sin WhatsApp porque el número de ventas sigue [VALIDAR].",
+  "sr": 48000,
+  "versiones": {
+    "30s": {
+      "duracion": 30.0,
+      "musica": {"bpm": 100, "primer_pulso": 0.10, "primer_downbeat": 1.90, "drop": 11.50,
+                  "golpe_final": 28.30},
+      "voz": [
+        {"esc": "1", "ini": 0.15, "fin": 1.75, "pj": "P1", "cam": true,  "texto": "¿Por unidad o por mayor?"},
+        {"esc": "2", "ini": 2.20, "fin": 4.70, "pj": "P1", "cam": false, "texto": "En Ají Importaciones China tienes las dos."},
+        {"esc": "3", "ini": 5.25, "fin": 8.75, "pj": "P1", "cam": true,  "texto": "Primer piso: para tu casa y para regalar esta Navidad."},
+        {"esc": "4", "ini": 9.30, "fin": 11.25, "pj": "P2", "cam": true,  "texto": "Señorita, ¿y para mi bodega?"},
+        {"esc": "5", "ini": 11.75, "fin": 14.25, "pj": "P1", "cam": false, "texto": "¡Sube al segundo piso! Ventas por mayor."},
+        {"esc": "6", "ini": 15.00, "fin": 18.85, "pj": "P1", "cam": false, "texto": "Menaje, organizadores, decoración, regalos… para surtir tu negocio."},
+        {"esc": "7", "ini": 19.20, "fin": 20.60, "pj": "P2", "cam": true,  "texto": "¡Uy, cuánta variedad!"},
+        {"esc": "8", "ini": 21.30, "fin": 25.55, "pj": "P1", "cam": true,  "texto": "Primer piso para tu casa. Segundo piso para tu negocio."},
+        {"esc": "9", "ini": 26.30, "fin": 29.20, "pj": "P1", "cam": true,  "texto": "Ven a Ají. ¡Te esperamos en los dos pisos!"}
+      ],
+      "sfx": [
+        {"t": 0.00,  "sfx": "ding_1",              "db": -4,  "nota": "botón 1"},
+        {"t": 1.00,  "sfx": "ding_2",              "db": -4,  "nota": "botón 2 (más agudo)"},
+        {"t": 2.00,  "sfx": "whoosh",              "db": -8,  "nota": "transición a foto 01"},
+        {"t": 2.00,  "sfx": null,                  "db": null, "nota": "ambiente de calle 2,00–3,50: NO sintetizado; grabar en el local o banco CC0 [PENDIENTE]"},
+        {"t": 3.50,  "sfx": "swish_zoom",          "db": -12, "nota": "zoom al letrero (bajo voz)"},
+        {"t": 5.00,  "sfx": "barrido_franjas",     "db": -8,  "nota": "barrido de escalera"},
+        {"t": 5.10,  "sfx": "campanitas",          "db": -14, "nota": "bajo la voz «Primer piso»"},
+        {"t": 9.00,  "sfx": "rueditas_carrito",    "db": -12, "nota": "P2 entra por la izquierda"},
+        {"t": 11.50, "sfx": "ding_2",              "db": -4,  "nota": "piso 2 (coincide con el drop)"},
+        {"t": 11.60, "sfx": "pasos_escalera",      "db": -14, "nota": "bajo la voz"},
+        {"t": 15.00, "sfx": "pop_chip",            "db": -10, "nota": "MENAJE"},
+        {"t": 15.80, "sfx": "pop_chip",            "db": -10, "nota": "ORGANIZADORES"},
+        {"t": 16.50, "sfx": "whoosh_suave",        "db": -14, "nota": "foto 04 → 07"},
+        {"t": 16.60, "sfx": "pop_chip",            "db": -10, "nota": "DECORACIÓN"},
+        {"t": 17.40, "sfx": "pop_chip",            "db": -10, "nota": "REGALOS"},
+        {"t": 19.00, "sfx": "sparkle",             "db": -10, "nota": "antes de «¡Uy…!»"},
+        {"t": 21.00, "sfx": "whoosh",              "db": -8,  "nota": "pantalla partida"},
+        {"t": 21.20, "sfx": "ding_1",              "db": -7,  "nota": "ilumina piso 1"},
+        {"t": 23.60, "sfx": "ding_2",              "db": -7,  "nota": "ilumina piso 2 (pausa de voz)"},
+        {"t": 26.00, "sfx": "whoosh_logo",         "db": -8,  "nota": "entrada del logo"},
+        {"t": 29.40, "sfx": "ding_ding",           "db": -2,  "nota": "firma sonora final"}
+      ]
+    },
+    "15s": {
+      "duracion": 15.0,
+      "musica": {"bpm": 100, "primer_pulso": 0.20, "primer_downbeat": 0.20, "drop": 5.00,
+                  "golpe_final": 13.40},
+      "voz": [
+        {"esc": "A", "ini": 0.15, "fin": 1.75, "pj": "P1", "cam": true,  "texto": "¿Por unidad o por mayor?"},
+        {"esc": "B", "ini": 2.25, "fin": 4.70, "pj": "P1", "cam": true,  "texto": "En Ají, primer piso: para tu casa."},
+        {"esc": "C", "ini": 5.20, "fin": 8.70, "pj": "P1", "cam": false, "texto": "Segundo piso: ventas por mayor para surtir tu negocio."},
+        {"esc": "D", "ini": 9.20, "fin": 10.60, "pj": "P2", "cam": true,  "texto": "¡Uy, cuánta variedad!"},
+        {"esc": "E", "ini": 11.30, "fin": 14.20, "pj": "P1", "cam": true,  "texto": "Ven a Ají. ¡Te esperamos en los dos pisos!"}
+      ],
+      "sfx": [
+        {"t": 0.00,  "sfx": "ding_1",               "db": -4,  "nota": "botón 1"},
+        {"t": 1.00,  "sfx": "ding_2",               "db": -4,  "nota": "botón 2"},
+        {"t": 2.00,  "sfx": "barrido_franjas",      "db": -8,  "nota": "barrido"},
+        {"t": 2.10,  "sfx": "campanitas",           "db": -14, "nota": "bajo la voz"},
+        {"t": 5.00,  "sfx": "ding_2",               "db": -4,  "nota": "piso 2 (drop)"},
+        {"t": 5.10,  "sfx": "pasos_escalera_corto", "db": -14, "nota": "5,10–6,30 bajo la voz"},
+        {"t": 7.00,  "sfx": "pop_chip",             "db": -10, "nota": "chip MENAJE"},
+        {"t": 7.60,  "sfx": "pop_chip",             "db": -10, "nota": "chip ORGANIZADORES"},
+        {"t": 9.00,  "sfx": "sparkle",              "db": -10, "nota": "antes de «¡Uy…!»"},
+        {"t": 11.00, "sfx": "whoosh_logo",          "db": -8,  "nota": "entrada del logo"},
+        {"t": 14.40, "sfx": "ding_ding",            "db": -2,  "nota": "firma sonora final"}
+      ]
+    }
+  }
+}

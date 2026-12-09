@@ -1,0 +1,5 @@
+archivo                        dur_s     Hz   ch pico_dBFS   TP_dBTP   RMS_dB    I_LUFS    M_max
+maqueta_15s.wav               15.000  48000    2     -0.99      -1.0    -16.9     -14.3     -7.1
+maqueta_30s.wav               30.000  48000    2     -0.99      -1.0    -17.0     -14.1     -7.0
+stem_sfx_15s.wav              15.000  48000    2     -5.00      -5.0    -26.4     -19.6    -12.6
+stem_sfx_30s.wav              30.000  48000    2     -5.00      -5.0    -28.3     -20.7    -12.6
