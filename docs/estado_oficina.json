@@ -1,15 +1,15 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-12T12:45:27-05:00",
+  "actualizado": "2026-12-12T12:48:40-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
       "id": "maki-directora",
       "nombre": "Maki",
-      "estado": "trabajando",
-      "tarea": "Consolidar información pendiente por aprobar",
+      "estado": "descansando",
+      "tarea": "Esperando aprobaciones de Izumi",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-12T12:36:38-05:00"
+      "desde": "2026-12-12T12:48:40-05:00"
     },
     {
       "id": "especialista-planillas",
@@ -77,6 +77,12 @@
     }
   ],
   "historial": [
+    {
+      "fecha": "2026-12-12T12:48:40-05:00",
+      "agente": "maki-directora",
+      "cliente": "corporacion-aji",
+      "entrega": "Consolidado de pendientes por aprobar (99 decisiones)"
+    },
     {
       "fecha": "2026-12-12T12:45:27-05:00",
       "agente": "especialista-marketing",
@@ -250,12 +256,6 @@
       "agente": "especialista-legal-comercial",
       "cliente": "corporacion-aji",
       "entrega": "Contratos modelo, políticas internas y carta de inicio del servicio"
-    },
-    {
-      "fecha": "2026-12-07T09:21:56-05:00",
-      "agente": "especialista-marketing",
-      "cliente": "corporacion-aji",
-      "entrega": "3 conceptos creativos de convocatoria (ventas y almacén)"
     }
   ]
 }
