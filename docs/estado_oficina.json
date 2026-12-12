@@ -1,6 +1,6 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-12T12:36:38-05:00",
+  "actualizado": "2026-12-12T12:40:26-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
@@ -22,10 +22,10 @@
     {
       "id": "especialista-talento",
       "nombre": "Teru",
-      "estado": "trabajando",
-      "tarea": "Proceso de selección v3 (mensajes de WhatsApp)",
+      "estado": "descansando",
+      "tarea": "Sin tarea asignada",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-12T12:36:38-05:00"
+      "desde": "2026-12-12T12:40:26-05:00"
     },
     {
       "id": "especialista-legal-comercial",
@@ -77,6 +77,12 @@
     }
   ],
   "historial": [
+    {
+      "fecha": "2026-12-12T12:40:26-05:00",
+      "agente": "especialista-talento",
+      "cliente": "corporacion-aji",
+      "entrega": "Proceso de selección v3: lunes a sábado, detalles en entrevista"
+    },
     {
       "fecha": "2026-12-09T13:35:47-05:00",
       "agente": "especialista-audio",
@@ -250,12 +256,6 @@
       "agente": "analista-datos",
       "cliente": "corporacion-aji",
       "entrega": "Propuesta de iniciativas de analítica (por iniciativa propia)"
-    },
-    {
-      "fecha": "2026-12-05T18:00:00-05:00",
-      "agente": "maki-directora",
-      "cliente": "oficina-interna",
-      "entrega": "Reglamento interno (CLAUDE.md) y 7 agentes especialistas configurados"
     }
   ]
 }
