@@ -103,16 +103,16 @@ def page():
     car = carousel()
     sto = stories()
     defs = all_defs(c_post_symbol() + volante_front_symbol())
-    post_use = '<svg class="art" viewBox="0 0 1080 1350" role="img" aria-label="Post 4:5 del concepto C: etiqueta de despacho sobre caja kraft. Vendemos por cajón y por docena; sello POR TALENTO sobre POR CAJÓN y POR DOCENA tachados. Remite: Importaciones China AJI. Destino: TÚ. Contenido: 1 puesto en Ventas o Almacén. Sueldo por encima del mercado, S/ por validar. Lunes a sábado. Distrito por validar. Haz tu pedido… de trabajo: WhatsApp 966 378 988. Código AJI-FB."><use href="#c-post"/></svg>'
+    post_use = '<svg class="art" viewBox="0 0 1080 1350" role="img" aria-label="Post 4:5 del concepto C: etiqueta de despacho sobre caja kraft. Vendemos por cajón y por docena; sello POR TALENTO sobre POR CAJÓN y POR DOCENA tachados. Remite: Importaciones China AJI. Destino: TÚ. Contenido: 1 puesto en Ventas o Almacén. Sueldo por encima del mercado. Lunes a sábado. Te damos todos los detalles en la entrevista. Haz tu pedido… de trabajo: WhatsApp 966 378 988. Código AJI-FB."><use href="#c-post"/></svg>'
     caption = ('<p><b>importacioneschinaaji</b> Vendemos por cajón y por docena… y contratamos por talento.</p>'
-               '<p>En Importaciones China AJI buscamos personas para Almacén, Ventas mayorista y Mostrador. Sueldo por encima del mercado: S/ ___ <span class="vl">VALIDAR</span> … <span class="more">más</span></p>')
+               '<p>En Importaciones China AJI buscamos personas para Almacén, Ventas mayorista y Mostrador. Sueldo por encima del mercado, de lunes a sábado. Te damos todos los detalles en la entrevista. … <span class="more">más</span></p>')
     slides = "".join(f'<li class="slide" id="sl{i+1}"><div class="sl-in">{s}</div><p><b>{t}</b></p></li>' for i, (t, s) in enumerate(car))
     stories_html = "".join(story_phone(s, i, 3, t) for i, (t, s) in enumerate(sto))
 
     wa_msg = ('📦 Vendemos por cajón y por docena… y contratamos por talento.\n\nImportaciones China AJI busca:\n• Almacén: auxiliar y encargado(a)\n• Ventas: asesor(a) mayorista y vendedor(a) de mostrador\n\n'
-              '💰 Sueldo por encima del mercado: S/ ___\nLunes a sábado (horas ___) · Distrito: ___\nNo necesitas saber chino. [VALIDAR]\n\n👉 Haz tu pedido… de trabajo: escribe AJI-WA y el puesto al WhatsApp 966 378 988\nSi conoces a alguien que busca chamba, reenvíale este mensaje.')
-    wa_html = esc(wa_msg).replace("\n", "<br>").replace("[VALIDAR]", '<span class="vl">VALIDAR</span>').replace("S/ ___", 'S/ ___ <span class="vl">VALIDAR</span>')
-    wa_phone = (f'<div class="phone wa"><div class="screen">{STATUS}<div class="wa-bar">{ic("back")}{AV}<div><b>Importaciones China AJI</b><small>Cuenta de empresa <span class="vl dark">VALIDAR</span></small></div></div>'
+              '💰 Sueldo por encima del mercado\n🗓️ Lunes a sábado\nTe damos todos los detalles en la entrevista.\nNo necesitas saber chino. [PC]\n\n👉 Haz tu pedido… de trabajo: escribe AJI-WA y el puesto al WhatsApp 966 378 988\nSi conoces a alguien que busca chamba, reenvíale este mensaje.')
+    wa_html = esc(wa_msg).replace("\n", "<br>").replace("[PC]", '<span class="pc">por confirmar</span>')
+    wa_phone = (f'<div class="phone wa"><div class="screen">{STATUS}<div class="wa-bar">{ic("back")}{AV}<div><b>Importaciones China AJI</b><small>Cuenta de empresa</small></div></div>'
                 f'<div class="wa-body"><div class="bub in"><div class="bimg"><svg class="art" viewBox="0 0 1050 1490" role="img" aria-label="Volante A5 digital (tiro) adjunto"><use href="#vol-front"/></svg></div><p>{wa_html}</p><time>10:00</time></div>'
                 f'<div class="bub out"><p>AJI-WA · Almacén</p><time>10:04 <svg viewBox="0 0 24 14" aria-hidden="true"><use href="#i-check2"/></svg></time></div>'
                 f'<p class="wa-note">Respuesta de ejemplo: así llega el código de canal.</p></div>'
@@ -144,8 +144,8 @@ def page():
 <html lang="es-PE">
 <head>
 <meta charset="utf-8">
-<title>AJI · Bocetos convocatoria v3</title>
-<meta name="claude:search" content="Bocetos v3 convocatoria Ventas y Almacén Importaciones China AJI: pieza estrella caja kraft, carrusel, historias, reel animado, volante A5, conceptos A y B, fichas de diseño">
+<title>AJI · Bocetos convocatoria v4</title>
+<meta name="claude:search" content="Bocetos v4 convocatoria Ventas y Almacén Importaciones China AJI: pieza estrella caja kraft, carrusel, historias, reel animado, volante A5, conceptos A y B, fichas de diseño">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -160,8 +160,8 @@ def page():
     <div class="cover-txt">
       <p class="kick">Importaciones China AJI · Convocatoria Ventas y Almacén</p>
       <h1>El aviso viaja como la mercadería</h1>
-      <p class="lead">Bocetos v3 de la campaña: tres conceptos dibujados como piezas reales. C completo; A y B con su propia composición. <b>Decide el cliente.</b></p>
-      <ul class="meta"><li>Diseño: Shiro</li><li>Copy: brief v2 de Neko</li><li>07/12/2026 · v3</li></ul>
+      <p class="lead">Bocetos v4 de la campaña, con las decisiones de Izumi del 12/12: el aviso dice lo justo (sueldo por encima del mercado, lunes a sábado y WhatsApp) y <b>todo lo demás se cuenta en la entrevista</b>.</p>
+      <ul class="meta"><li>Diseño: Shiro</li><li>Copy: brief v2 de Neko + regla del 12/12</li><li>12/12/2026 · v4</li></ul>
       <nav class="toc" aria-label="Secciones"><a href="#c">C · recomendado</a><a href="#a">A · ¡Chamba YA!</a><a href="#b">B · Crece con AJI</a><a href="#personas">Personas</a><a href="#ficha">Fichas y comparativa</a></nav>
     </div>
     <figure class="hero">
@@ -175,10 +175,10 @@ def page():
 <section class="wrap resumen" aria-labelledby="rs-t">
   <h2 id="rs-t" class="sr">Resumen ejecutivo</h2>
   <ol>
-    <li><b>Recomendación:</b> C «Por cajón, por docena… y por talento» como campaña principal y A como versión táctica (puerta y WhatsApp), según el brief de Neko.</li>
-    <li><b>El dato duro manda:</b> sueldo, días, distrito y WhatsApp van siempre sobre papel liso (etiqueta, ticket u hoja), nunca sobre textura.</li>
-    <li><b>Sin planilla:</b> ninguna pieza ofrece condiciones de planilla; el gancho es «Sueldo por encima del mercado».</li>
-    <li><b>Para publicar faltan:</b> monto del sueldo, horas y distrito <span class="vl">VALIDAR</span>. El QR ya funciona y lleva al WhatsApp 966 378 988.</li>
+    <li><b>Recomendación:</b> C «Por cajón, por docena… y por talento» como campaña principal y A como versión táctica (puerta y WhatsApp).</li>
+    <li><b>Tres datos y una promesa:</b> «Sueldo por encima del mercado» (sin monto), «Lunes a sábado» (sin horas) y WhatsApp 966 378 988. Todo lo demás: <i>«Te damos todos los detalles en la entrevista»</i>.</li>
+    <li><b>Listas para publicar:</b> ya no hay campos en blanco. Solo cuatro frases opcionales llevan la marca <span class="pc">por confirmar</span>.</li>
+    <li><b>Sin planilla ni dueños:</b> ninguna pieza menciona planilla, CTS ni gratificación, y los dueños no aparecen en ninguna pieza.</li>
   </ol>
 </section>
 
@@ -199,7 +199,7 @@ def page():
           <li>La <b>cinta roja</b> es semitransparente, con brillo, arrugas y corte dentado; pasa por debajo de la etiqueta.</li>
           <li>Si se fotografía: caja real + etiqueta impresa (10 × 15 cm) + sello de goma. Este boceto es el plan B ilustrado.</li>
         </ul>
-        <div class="vbox"><b>Pendiente antes de publicar</b> Monto del sueldo, horario (horas) y distrito. Se dejan como «___» en una capa de texto aparte. <span class="vl">VALIDAR</span></div>
+        <div class="okbox"><b>Lista para publicar</b> La etiqueta lleva solo lo confirmado: sueldo por encima del mercado, lunes a sábado y WhatsApp. El resto se cuenta en la entrevista.</div>
       </div>
     </div>
 
@@ -228,8 +228,8 @@ def page():
     <div class="duo wa-duo">
       {wa_phone}
       <div class="wall" aria-label="Volante A5 pegado en una cortina metálica">
-        <figure class="sheet s1"><svg class="art" viewBox="0 0 1050 1490" role="img" aria-label="Volante A5, tiro: caja kraft, cinta roja, sello POR TALENTO, etiqueta con DESTINO: TÚ, puestos en Almacén y Ventas, sueldo por encima del mercado, lunes a sábado, distrito por validar, QR a WhatsApp con código AJI-QR y número 966 378 988."><use href="#vol-front"/></svg><figcaption>Tiro</figcaption></figure>
-        <figure class="sheet s2">{svg(1050, 1490, volante_back(), "Volante A5, retiro: ticket térmico largo con el detalle del pedido: auxiliar de almacén, encargado(a) de almacén, asesor(a) de ventas mayorista y vendedor(a) de mostrador; sueldo por encima del mercado; horario de lunes a sábado; lugar y fecha límite por validar; WhatsApp 966 378 988.")}<figcaption>Retiro</figcaption></figure>
+        <figure class="sheet s1"><svg class="art" viewBox="0 0 1050 1490" role="img" aria-label="Volante A5, tiro: caja kraft, cinta roja, sello POR TALENTO, etiqueta con DESTINO: TÚ, puestos en Almacén y Ventas, sueldo por encima del mercado, lunes a sábado, te damos todos los detalles en la entrevista, QR a WhatsApp con código AJI-QR y número 966 378 988."><use href="#vol-front"/></svg><figcaption>Tiro</figcaption></figure>
+        <figure class="sheet s2">{svg(1050, 1490, volante_back(), "Volante A5, retiro: ticket térmico largo con el detalle del pedido: auxiliar de almacén, encargado(a) de almacén, asesor(a) de ventas mayorista y vendedor(a) de mostrador; sueldo por encima del mercado; lunes a sábado; te damos todos los detalles en la entrevista; WhatsApp 966 378 988.")}<figcaption>Retiro</figcaption></figure>
       </div>
     </div>
     <p class="sz">Volante: 148 × 210 mm + 3 mm de sangrado, tiro y retiro, PDF de imprenta; PNG 1080 × 1528 px del tiro para WhatsApp. QR de 4,7 cm de lado en el A5 (mínimo pedido: 2,5 cm).</p>
@@ -245,7 +245,7 @@ def page():
       <figure class="art-card a2">{a_story()}<figcaption><b>Historia 9:16</b> Cartulina sobre cortina metálica.</figcaption></figure>
       <figure class="art-card a3">{a_hook()}<figcaption><b>Gancho de reel · 0–3 s</b> Una mano pega la cinta.</figcaption></figure>
     </div>
-    <p class="vbox">«YA» y «urgente» solo si hay fecha de ingreso cercana real. <span class="vl">VALIDAR</span></p>
+    <p class="note-q">Nota de uso: «YA» se mantiene solo mientras haya ingreso cercano; nunca se añade «urgente».</p>
   </div>
 </section>
 
@@ -258,13 +258,13 @@ def page():
       <figure class="art-card b2">{b_story()}<figcaption><b>Historia 9:16</b> La cuarta caja cae sobre la pila.</figcaption></figure>
       <figure class="art-card b3">{b_post()}<figcaption><b>Post 4:5</b> Escalera de cajas; el ají brota arriba.</figcaption></figure>
     </div>
-    <p class="vbox">«Crecer» habla de aprender el negocio, no de ascensos. Mencionar línea de carrera solo si la gerencia la confirma. <span class="vl">VALIDAR</span></p>
+    <p class="note-q">Nota de uso: «Crecer» habla de aprender el negocio, no de ascensos; la pieza no promete línea de carrera.</p>
   </div>
 </section>
 
 <section id="personas" class="wrap block" aria-labelledby="p-t">
   <h2 id="p-t">Personas ilustradas</h2>
-  <p>Figuras geométricas con carácter: distintas edades, géneros y tonos de piel, sin clichés. En almacén, todas con <b>chaleco de alta visibilidad, guantes y zapatos de seguridad</b> y carga en postura segura. Para publicar se prefieren fotos reales del equipo con autorización de uso de imagen (Ley N.° 29733) <span class="vl">VALIDAR</span>.</p>
+  <p>Figuras geométricas con carácter: distintas edades, géneros y tonos de piel, sin clichés. En almacén, todas con <b>chaleco de alta visibilidad, guantes y zapatos de seguridad</b> y carga en postura segura. Si luego se usan fotos reales del equipo, solo con autorización de uso de imagen (Ley N.° 29733). Los dueños no aparecen en ninguna pieza.</p>
   <div class="people">{people_cards}</div>
 </section>
 
@@ -273,7 +273,7 @@ def page():
   <div>
     <h2 id="q-t">QR real y verificado</h2>
     <p>Abre <code>https://wa.me/51966378988</code> (WhatsApp 966 378 988). Generado con la librería <b>segno</b> (nivel de corrección M) y comprobado al decodificarlo con <b>OpenCV</b>: desde el PNG de origen y desde una captura del volante dentro de esta página.</p>
-    <p>Antes de imprimir: probarlo con 3 celulares (plan de difusión, checklist). Opcional: usar <code>https://wa.me/51966378988?text=AJI-QR</code> para que el código de canal llegue escrito solo <span class="vl">VALIDAR</span>.</p>
+    <p>Antes de imprimir: probarlo con 3 celulares (plan de difusión, checklist). Opcional: usar <code>https://wa.me/51966378988?text=AJI-QR</code> para que el código de canal llegue escrito solo.</p>
   </div>
 </section>
 
@@ -306,7 +306,7 @@ def page():
       <tr><td>Puerta del local y almacén</td><td>Afiche</td><td>A3 y A4</td><td>297 × 420 mm y 210 × 297 mm + 3 mm, PDF</td><td>QR ≥ 8 cm en A3, ≥ 5 cm en A4</td></tr>
       <tr><td>Rodaje del reel</td><td>Etiqueta y ticket</td><td>10 × 15 cm · tira de 80 mm</td><td>PDF</td><td>Para imprimir y grabar en el almacén</td></tr>
     </tbody></table></div>
-  <p class="note">Medidas de trabajo habituales; confirmar en la ayuda de cada red al exportar <span class="vl">VALIDAR</span>.</p>
+  <p class="note">Medidas de trabajo habituales de cada red.</p>
 
   <h3 class="sub-h">Comparativa A · B · C</h3>
   <div class="tw"><table class="tbl cmp">
@@ -329,17 +329,29 @@ def page():
 </section>
 
 <section class="wrap block pend" aria-labelledby="pe-t">
-  <h2 id="pe-t">Supuestos y pendientes</h2>
-  <ul>
-    <li>Monto del sueldo, horas de entrada y salida, distrito y fecha límite <span class="vl">VALIDAR</span>. Ningún monto se inventa.</li>
-    <li>Usuario de Instagram de las maquetas: de ejemplo. Los «Me gusta» se muestran sin cifras <span class="vl">VALIDAR cuenta real</span>.</li>
-    <li>«EPP y capacitación en seguridad» y «¿Sabes chino? Suma. ¿No sabes? No es requisito.» <span class="vl">VALIDAR con la gerencia</span>.</li>
-    <li>Tipografías de Google Fonts (licencia abierta); si no cargan, la página usa fuentes del sistema <span class="vl">VALIDAR licencia vigente</span>.</li>
-    <li>Personas ilustradas; para la versión final, fotos reales con autorización de uso de imagen.</li>
-  </ul>
+  <h2 id="pe-t">Regla de copy y frases por confirmar</h2>
+  <div class="rule-grid">
+    <div class="rule"><h3>Regla de copy (12/12)</h3>
+      <dl class="rl">
+        <dt>Sueldo</dt><dd>«Sueldo por encima del mercado». Sin monto.</dd>
+        <dt>Horario</dt><dd>Solo «Lunes a sábado». Sin horas ni turnos.</dd>
+        <dt>Todo lo demás</dt><dd>«Te damos todos los detalles en la entrevista»: monto, horario exacto, beneficios, distrito, vacantes y contrato.</dd>
+        <dt>Contacto</dt><dd>WhatsApp 966 378 988 y QR real a wa.me/51966378988.</dd>
+        <dt>Nunca</dt><dd>«Beneficios de ley», planilla, CTS, gratificación ni a los dueños en las piezas.</dd>
+      </dl></div>
+    <div class="rule"><h3>Frases opcionales <span class="pc">por confirmar</span></h3>
+      <p>Pueden usarse solo cuando Izumi y el cliente las confirmen. Mientras tanto, llevan esta marca en los bocetos.</p>
+      <ul class="pcl">
+        <li>«No cobramos por postular»</li>
+        <li>«Con EPP y capacitación en seguridad» <small>(carrusel, lámina 3)</small></li>
+        <li>«¿Sabes chino? Suma. ¿No sabes? No es requisito» <small>(carrusel, lámina 4, y WhatsApp)</small></li>
+        <li>«Domingos libres»</li>
+      </ul></div>
+  </div>
+  <p class="note">Notas de producción: el usuario de Instagram de las maquetas es de ejemplo y los «Me gusta» van sin cifras. Las tipografías son de Google Fonts (licencia abierta). Las personas son ilustradas.</p>
 </section>
 </main>
-<footer class="wrap foot">Sala Diseño y Visual · Shiro · Bocetos de dirección; no publicar sin completar los campos «___».</footer>
+<footer class="wrap foot">Sala Diseño y Visual · Shiro · Bocetos de dirección v4 · 12/12/2026. Las frases «por confirmar» se retiran o se confirman antes de publicar.</footer>
 <script>{JS}</script>
 </body>
 </html>''')
@@ -548,6 +560,29 @@ code{font-family:'IBM Plex Mono',monospace;font-size:.92em;background:rgba(35,31
 .lgbig{width:200px;background:#fff;padding:18px;border-radius:12px}
 .pend ul{padding-left:20px;display:grid;gap:6px}
 .foot{padding:30px 24px 40px;font-size:14px;color:var(--mut)}
+
+/* ---- v4: más aire y jerarquía; marca discreta «por confirmar» ---- */
+body{line-height:1.6}
+.resumen{margin-top:40px}
+.resumen ol{padding:24px 28px 24px 48px;gap:12px;font-size:17px}
+.concept{padding:76px 0 60px}
+.chead{margin-bottom:36px}
+.sub-h{margin:64px 0 10px}
+.ticks{gap:14px}
+.block{padding:68px 24px 16px}
+.pc{display:inline-block;font:600 13.5px/1.4 'IBM Plex Sans',Arial,sans-serif;color:#6B5F55;background:#F3EEE6;border:1px dotted #9C8F84;border-radius:999px;padding:0 9px;vertical-align:2px;white-space:nowrap;letter-spacing:.01em}
+.okbox{background:#F1F6EE;border-left:5px solid #2E7D27;border-radius:10px;padding:14px 18px;font-size:15px;color:#22311F}
+.okbox b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#2E7D27;margin-bottom:2px}
+.note-q{margin-top:34px;max-width:680px;font-size:15px;color:var(--mut);border-left:3px solid #CFC4B6;padding:4px 0 4px 14px}
+.rule-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;margin-top:8px}
+.rule{background:#fff;border-radius:14px;padding:24px 26px;box-shadow:0 2px 0 rgba(0,0,0,.05)}
+.rule h3{font:700 20px/1.2 'IBM Plex Sans',sans-serif;margin-bottom:14px}
+.rl{display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;margin:0}
+.rl dt{font:700 13px/1.7 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--red)}
+.rl dd{margin:0}
+.pcl{margin:12px 0 0;padding-left:20px;display:grid;gap:8px}
+.pcl small{color:var(--mut)}
+@media (max-width:960px){.rule-grid{grid-template-columns:1fr}}
 
 @media (max-width:1100px){
   .people{grid-template-columns:repeat(3,minmax(0,1fr))}

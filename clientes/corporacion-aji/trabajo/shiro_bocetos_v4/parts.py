@@ -143,6 +143,17 @@ def validar(x, y, fs=40, text="VALIDAR", anchor="start"):
     return (f'<g><rect x="{xx:.1f}" y="{y - fs*.95:.1f}" width="{wch:.1f}" height="{fs*1.32:.1f}" rx="{fs*.2:.1f}" fill="#FFFFFF" stroke="{INK}" stroke-width="{fs*.06:.1f}" stroke-dasharray="{fs*.22:.1f} {fs*.14:.1f}"/>'
             f'<text x="{xx + fs*.45:.1f}" y="{y:.1f}" class="mono" font-weight="700" font-size="{fs}" fill="{INK}">{text}</text></g>')
 
+def por_confirmar(x, y, fs=40, anchor="start"):
+    """Marca discreta (v4) para frases a confirmar: pastilla gris cálido, borde punteado, sin rojo."""
+    t = "por confirmar"
+    f = fs * .58
+    wch = len(t) * f * .56 + f * 1.3
+    xx = x if anchor == "start" else x - wch
+    return (f'<g class="pc-svg"><rect x="{xx:.1f}" y="{y - f*1.05:.1f}" width="{wch:.1f}" height="{f*1.45:.1f}" rx="{f*.72:.1f}" fill="#F3EEE6" stroke="#9C8F84" stroke-width="{max(1.2, f*.06):.1f}" stroke-dasharray="{f*.12:.1f} {f*.14:.1f}"/>'
+            f'<text x="{xx + f*.65:.1f}" y="{y - f*.05:.1f}" class="sans" font-weight="600" font-size="{f:.1f}" fill="#6B5F55">{t}</text></g>')
+
+DETALLE = "Te damos todos los detalles en la entrevista."
+
 def mono_w(text, fs):
     return len(text) * fs * .6
 

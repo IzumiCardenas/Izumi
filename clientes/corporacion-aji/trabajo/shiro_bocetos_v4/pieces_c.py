@@ -57,7 +57,7 @@ def cutter(x, y, w, angle):
 # ======================================================================== HERO (portada, horizontal)
 def hero():
     W, H = 1200, 860
-    o = [f'<svg class="art" viewBox="0 0 {W} {H}" role="img" aria-label="Pieza estrella del concepto C: caja kraft vista desde arriba, cinta roja AJI en diagonal, etiqueta de despacho con DESTINO: TÚ, sueldo por encima del mercado, lunes a sábado, WhatsApp 966 378 988 y código AJI-FB; sello rojo POR TALENTO sobre POR CAJÓN y POR DOCENA tachados.">']
+    o = [f'<svg class="art" viewBox="0 0 {W} {H}" role="img" aria-label="Pieza estrella del concepto C: caja kraft vista desde arriba, cinta roja AJI en diagonal, etiqueta de despacho con DESTINO: TÚ, sueldo por encima del mercado, lunes a sábado, te damos todos los detalles en la entrevista, WhatsApp 966 378 988 y código AJI-FB; sello rojo POR TALENTO sobre POR CAJÓN y POR DOCENA tachados.">']
     o.append(table(W, H))
     o.append(tape_roll(1168, 40, 92))
     o.append(cutter(-30, 830, 300, -14))
@@ -76,8 +76,9 @@ def hero():
         dict(k="inline", name="REMITE", val="Importaciones China AJI", vfs=30),
         dict(k="big", name="DESTINO", val="TÚ", bfs=150, bc=True),
         dict(k="inline", name="CONTENIDO", val="1 puesto en Ventas o Almacén", vfs=26),
-        dict(k="inline", name="SUELDO", val="POR ENCIMA DEL MERCADO", cls="mono", vfs=29, more=[dict(t="S/ ___", validar=True)]),
-        dict(k="pair", n1="HORARIO", v1="LUNES A SÁBADO", n2="DISTRITO", v2="___", validar2=True),
+        dict(k="inline", name="SUELDO", val="POR ENCIMA DEL MERCADO", cls="mono", vfs=29),
+        dict(k="inline", name="DÍAS", val="LUNES A SÁBADO", cls="mono", vfs=29),
+        dict(k="text", lines=["Te damos todos los detalles", "en la entrevista."], fs=27, fw=600, color="#4A4038"),
         dict(k="wa"),
     ], angle=2.2, fs=29, code="AJI-FB")
     o.append(lab)
@@ -104,8 +105,9 @@ def c_post_symbol():
         dict(k="inline", name="REMITE", val="Importaciones China AJI", vfs=44),
         dict(k="big", name="DESTINO", val="TÚ", bfs=150, bc=True, bcw=420),
         dict(k="inline", name="CONTENIDO", val="1 puesto en Ventas o Almacén", vfs=42, vx=318),
-        dict(k="inline", name="SUELDO", val="POR ENCIMA DEL MERCADO", cls="mono", vfs=42, vx=318, more=[dict(t="S/ ___", validar=True)]),
-        dict(k="pair", n1="HORARIO", v1="LUNES A SÁBADO", n2="DISTRITO", v2="___", validar2=True),
+        dict(k="inline", name="SUELDO", val="POR ENCIMA DEL MERCADO", cls="mono", vfs=42, vx=318),
+        dict(k="inline", name="DÍAS", val="LUNES A SÁBADO", cls="mono", vfs=42, vx=318),
+        dict(k="text", lines=[DETALLE], fs=38, fw=600, color="#4A4038"),
         dict(k="wa"),
     ], angle=1.0, fs=42, code="AJI-FB")
     o.append(lab)

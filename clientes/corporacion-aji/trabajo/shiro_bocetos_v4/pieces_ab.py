@@ -30,14 +30,15 @@ def a_post():
              f'<text x="136" y="152" class="sans" font-weight="600" font-size="42" fill="{INK}">asesor(a) mayorista · mostrador</text>'
              f'<use href="#i-box" x="36" y="186" width="80" height="80" style="color:{RED}"/><text x="136" y="246" class="an" font-size="66" fill="{INK}">ALMACÉN</text>'
              f'<text x="136" y="302" class="sans" font-weight="600" font-size="42" fill="{INK}">auxiliar · encargado(a)</text>'
-             f'<line x1="36" x2="884" y1="336" y2="336" stroke="{INK}" stroke-width="3"/>'
-             f'<text x="36" y="400" class="sans" font-weight="700" font-size="50" fill="{INK}">Sueldo por encima del mercado</text>'
-             f'<text x="36" y="462" class="sans" font-weight="600" font-size="44" fill="{INK}">Lunes a sábado · Distrito ___</text>' + validar(640, 462, 40) +
-             f'<rect x="36" y="494" width="848" height="110" rx="14" fill="{RED}"/><use href="#i-chat" x="60" y="514" width="70" height="70" style="color:#fff"/>'
-             f'<text x="150" y="576" fill="#fff"><tspan class="sans" font-weight="700" font-size="46">WhatsApp </tspan><tspan class="an" font-size="72">966 378 988</tspan></text>')
+             f'<line x1="36" x2="884" y1="332" y2="332" stroke="{INK}" stroke-width="3"/>'
+             f'<text x="36" y="392" class="sans" font-weight="700" font-size="50" fill="{INK}">Sueldo por encima del mercado</text>'
+             f'<text x="36" y="446" class="sans" font-weight="700" font-size="44" fill="{INK}">Lunes a sábado</text>'
+             f'<text x="36" y="492" class="sans" font-weight="600" font-size="35" fill="#4A4038">Te damos todos los detalles en la entrevista.</text>'
+             f'<rect x="36" y="514" width="848" height="100" rx="14" fill="{RED}"/><use href="#i-chat" x="60" y="530" width="68" height="68" style="color:#fff"/>'
+             f'<text x="150" y="590" fill="#fff"><tspan class="sans" font-weight="700" font-size="46">WhatsApp </tspan><tspan class="an" font-size="70">966 378 988</tspan></text>')
     o += plate(80, 700, 920, 630, 1.2, inner=inner)
     o += clear_tape(60, 712, 140, 50, -35) + clear_tape(900, 700, 140, 50, 35)
-    return svg(W, H, o, "Concepto A, post 4:5: dos cintas rojas ¡SE BUSCA! cruzadas en X sobre cartulina amarilla; en el cruce, ¡CHAMBA YA! con YA escrito a plumón y subrayado dos veces. Debajo, hoja limpia: Ventas (asesor(a) mayorista, mostrador), Almacén (auxiliar, encargado(a)), sueldo por encima del mercado, lunes a sábado, distrito por validar, WhatsApp 966 378 988.")
+    return svg(W, H, o, "Concepto A, post 4:5: dos cintas rojas ¡SE BUSCA! cruzadas en X sobre cartulina amarilla; en el cruce, ¡CHAMBA YA! con YA escrito a plumón y subrayado dos veces. Debajo, hoja limpia: Ventas (asesor(a) mayorista, mostrador), Almacén (auxiliar, encargado(a)), sueldo por encima del mercado, lunes a sábado, te damos todos los detalles en la entrevista, WhatsApp 966 378 988.")
 
 def a_story():
     W, H = 1080, 1920

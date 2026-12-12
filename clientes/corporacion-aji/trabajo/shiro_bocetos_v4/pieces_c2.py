@@ -71,11 +71,11 @@ def carousel():
         if i == 3: yy += 26
         inner += f'<text x="40" y="{yy}" class="sans" font-weight="{fw}" font-size="44" fill="{INK}">{t}</text>'; yy += 58
     yy += 30
-    inner += f'<text x="40" y="{yy}" class="sans" font-weight="700" font-size="44" fill="{INK}">Con EPP y capacitación</text><text x="40" y="{yy+58}" class="sans" font-weight="700" font-size="44" fill="{INK}">en seguridad</text>' + validar(330, yy + 58, 45)
+    inner += f'<text x="40" y="{yy}" class="sans" font-weight="700" font-size="44" fill="{INK}">Con EPP y capacitación</text><text x="40" y="{yy+58}" class="sans" font-weight="700" font-size="44" fill="{INK}">en seguridad</text>' + por_confirmar(330, yy + 56, 50)
     o += plate(400, 300, 660, yy + 110, 2, inner=inner)
     o += f'<g transform="translate(694,282) rotate(2)"><rect x="0" y="0" width="120" height="44" rx="8" fill="#3A3D44"/><path d="M14 0 q46 -70 92 0" stroke="#9CA3AB" stroke-width="8" fill="none"/></g>'
     o += f'<g transform="translate(10,890) scale(1.1)"><use href="#p-aux2" width="350" height="400"/></g>'
-    L.append(("L3 · almacén", svg(W, H, o, "Lámina 3: dentro de la caja, paquete CAJÓN y packing list. Por cajón, almacén. Auxiliar de almacén: recibes, cuentas, ubicas y despachas mercadería. Encargado(a) de almacén: lideras al equipo y controlas el inventario. Con EPP y capacitación en seguridad, por validar. Al margen, un auxiliar con chaleco y guantes mueve una transpaleta.")))
+    L.append(("L3 · almacén", svg(W, H, o, "Lámina 3: dentro de la caja, paquete CAJÓN y packing list. Por cajón, almacén. Auxiliar de almacén: recibes, cuentas, ubicas y despachas mercadería. Encargado(a) de almacén: lideras al equipo y controlas el inventario. Con EPP y capacitación en seguridad (por confirmar). Al margen, un auxiliar con chaleco y guantes mueve una transpaleta.")))
     # L4 ventas: DOCENA + UNIDAD + ticket
     o = interior(W, H) + docena(60, 60, 1.1, -5) + unidad(800, 40, 1.15, 6)
     tk, th = ticket(150, 370, 800, [
@@ -85,21 +85,21 @@ def carousel():
         {"t": "Atiendes a quien compra", "fs": 42}, {"t": "por unidad en tienda.", "fs": 42}, "---",
         {"t": "¿Sabes chino? Suma.", "fs": 42, "fw": 700}, {"t": "¿No sabes? No es requisito.", "fs": 42, "fw": 700},
     ], angle=-1.5, fs=42)
-    o += tk + validar(560, 370 + th - 40, 45)
-    L.append(("L4 · ventas", svg(W, H, o, "Lámina 4: paquete por docena y una bolsa por unidad; sale un ticket térmico. Por docena, ventas mayorista: atiendes a negocios que compran por cajón y docena. Por unidad, mostrador: atiendes a quien compra por unidad en tienda. ¿Sabes chino? Suma. ¿No sabes? No es requisito (por validar).")))
+    o += tk + por_confirmar(800, 370 + th + 50, 50, anchor="end")
+    L.append(("L4 · ventas", svg(W, H, o, "Lámina 4: paquete por docena y una bolsa por unidad; sale un ticket térmico. Por docena, ventas mayorista: atiendes a negocios que compran por cajón y docena. Por unidad, mostrador: atiendes a quien compra por unidad en tienda. ¿Sabes chino? Suma. ¿No sabes? No es requisito (por confirmar).")))
     # L5 CTA: etiqueta a toda la lámina
     o = table(W, H) + '<g filter="url(#f-sh)">' + box_top(20, 20, 1040, 1310) + '</g>'
     lab, lh = ship_label(56, 70, 968, [
         dict(k="big", name="DESTINO", val="TÚ", bfs=170, bc=True, bcw=440),
-        dict(k="inline", name="SUELDO", val="POR ENCIMA DEL MERCADO", cls="mono", vfs=44, vx=250, more=[dict(t="S/ ___", validar=True)]),
-        dict(k="pair", n1="DÍAS", v1="LUNES A SÁBADO", n2="DISTRITO", v2="___", validar2=True),
-        dict(k="inline", name="FECHA LÍMITE", val="___", cls="mono", vfs=44, vx=400, validar=True),
+        dict(k="inline", name="SUELDO", val="POR ENCIMA DEL MERCADO", cls="mono", vfs=44, vx=250),
+        dict(k="inline", name="DÍAS", val="LUNES A SÁBADO", cls="mono", vfs=44, vx=250),
+        dict(k="text", lines=["Te damos todos los detalles", "en la entrevista."], fs=48, fw=600, color="#4A4038"),
         dict(k="text", lines=["HAZ TU PEDIDO… DE TRABAJO"], fs=70, cls="st", color=RED_D),
         dict(k="wa", pre="Escribe AJI-IG al"),
     ], angle=-1, fs=44, code="AJI-IG")
     o += lab
     o += f'<g style="color:{INK}" transform="translate(200,{70+lh+20})"><use href="#i-up" width="64" height="90"/><use href="#i-up" x="80" width="64" height="90"/><text x="170" y="70" class="st" font-size="70" fill="{INK}">ESTE LADO ARRIBA ↑</text></g>'
-    L.append(("L5 · CTA", svg(W, H, o, "Lámina 5: etiqueta de despacho a toda la lámina. Destino: TÚ. Sueldo por encima del mercado, S/ por validar. Lunes a sábado. Distrito y fecha límite por validar. Haz tu pedido… de trabajo: escribe AJI-IG al WhatsApp 966 378 988. Código de barras AJI-IG. ESTE LADO ARRIBA, flecha hacia el WhatsApp.")))
+    L.append(("L5 · CTA", svg(W, H, o, "Lámina 5: etiqueta de despacho a toda la lámina. Destino: TÚ. Sueldo por encima del mercado. Lunes a sábado. Te damos todos los detalles en la entrevista. Haz tu pedido… de trabajo: escribe AJI-IG al WhatsApp 966 378 988. Código de barras AJI-IG. ESTE LADO ARRIBA, flecha hacia el WhatsApp.")))
     return L
 
 # ======================================================================== HISTORIAS 9:16
@@ -133,10 +133,11 @@ def stories():
         dict(k="big", name="DESTINO", val="TÚ", bfs=230, bc=True, bcw=420),
         dict(k="field", name="SUELDO", val=["POR ENCIMA", "DEL MERCADO"], cls="st", vfs=96, fw=900),
         dict(k="field", name="DÍAS", val=["LUNES A SÁBADO"], cls="st", vfs=96, fw=900),
+        dict(k="text", lines=["Te damos todos los detalles", "en la entrevista."], fs=50, fw=600, color="#4A4038"),
     ], angle=1.5, fs=46, code="AJI-IG")
     o += lab
     o += f'<g transform="translate(140,{330+lh+70}) rotate(-3)"><rect width="800" height="130" rx="30" fill="#000" opacity=".3" filter="url(#f-soft2)" transform="translate(5,10)"/><rect width="800" height="130" rx="30" fill="#fff"/><use href="#i-link" x="40" y="33" width="64" height="64" style="color:#2B6CB0"/><text x="128" y="84" class="sans" font-weight="700" font-size="48" fill="#2B6CB0">HAZ TU PEDIDO… DE TRABAJO</text></g>'
-    S.append(("H3 · Enlace", svg(W, H, o, "Historia 3: etiqueta de despacho a pantalla completa. Destino: TÚ. Sueldo por encima del mercado. Lunes a sábado. Sticker de enlace a WhatsApp: Haz tu pedido… de trabajo.")))
+    S.append(("H3 · Enlace", svg(W, H, o, "Historia 3: etiqueta de despacho a pantalla completa. Destino: TÚ. Sueldo por encima del mercado. Lunes a sábado. Te damos todos los detalles en la entrevista. Sticker de enlace a WhatsApp: Haz tu pedido… de trabajo.")))
     return S
 
 # ======================================================================== REEL: 7 escenas
@@ -213,8 +214,9 @@ def reel_scenes():
     tk, th = ticket(170, 360, 740, [
         {"t": "PEDIDO: 1 PUESTO", "cls": "st", "fs": 80, "c": INK, "a": "start"}, "---",
         {"t": "SUELDO POR ENCIMA", "cls": "st", "fs": 80, "c": RED_D}, {"t": "DEL MERCADO", "cls": "st", "fs": 80, "c": RED_D},
-        {"t": "S/ ___", "fs": 56, "fw": 700, "validar": True}, "---",
-        {"t": "LUNES A SÁBADO", "fs": 56, "fw": 700}, {"t": "DISTRITO ___", "fs": 56, "fw": 700, "validar": True},
+        "---",
+        {"t": "LUNES A SÁBADO", "cls": "st", "fs": 80, "c": INK}, "---",
+        {"t": "Te damos todos los detalles", "cls": "sans", "fs": 46, "fw": 600}, {"t": "en la entrevista.", "cls": "sans", "fs": 46, "fw": 600},
     ], fs=52)
     o += f'<g class="anim print">{tk}</g>'
     o += f'<g filter="url(#f-sh)"><rect x="110" y="{360+th-20}" width="860" height="320" rx="40" fill="#2A2D33"/><rect x="150" y="{360+th+10}" width="780" height="40" rx="20" fill="#121316"/><circle cx="880" cy="{360+th+180}" r="22" fill="#3FA535"/><rect x="170" y="{360+th+150}" width="300" height="60" rx="12" fill="#3A3E46"/></g>'
@@ -244,8 +246,8 @@ def volante_front_symbol():
     o.append(stamp(210, 380, 320, 112, -7))
     lab, lh = ship_label(50, 450, 950, [
         dict(k="big", name="DESTINO", val="TÚ", bfs=150, bc=False),
-        dict(k="text", lines=["Puestos en Almacén y Ventas", "Sueldo por encima del mercado"], fs=46),
-        dict(k="pair", n1="DÍAS", v1="LUNES A SÁBADO", n2="DISTRITO", v2="___", validar2=True),
+        dict(k="text", lines=["Puestos en Almacén y Ventas", "Sueldo por encima del mercado", "Lunes a sábado"], fs=46),
+        dict(k="text", lines=[DETALLE], fs=36, fw=600, color="#4A4038"),
         dict(k="qr", size=340, lines=[("ESCANEA Y", "st", 66), ("ESCRIBE", "st", 66), ("AJI-QR", "mono", 56, RED_D), ("WhatsApp", "sans", 42), ("966 378 988", "mono", 50)]),
         dict(k="space", h=20),
     ], angle=0, fs=42, code="AJI-QR")
@@ -259,11 +261,9 @@ def volante_back():
     o = kraft(0, 0, W, H) + f'<rect width="{W}" height="{H}" fill="url(#g-light2)"/>'
     tk, th = ticket(95, 60, 860, [
         {"t": "DETALLE DEL PEDIDO", "cls": "st", "fs": 76, "c": INK, "a": "middle"}, "---",
-        "1 x Auxiliar de almacén", "1 x Encargado(a) de almacén", "1 x Asesor(a) de ventas", "\u00a0\u00a0\u00a0\u00a0mayorista", "1 x Vendedor(a) de mostrador",
-        {"t": "(número de vacantes: ___)", "validar": False}, "---",
-        "Sueldo: por encima del mercado", {"t": "(S/ ___)", "validar": True},
-        "Horario: lunes a sábado,", {"t": "___ a ___", "validar": True},
-        {"t": "Lugar: ___", "validar": True}, {"t": "Fecha límite: ___", "validar": True}, "---",
+        "· Auxiliar de almacén", "· Encargado(a) de almacén", "· Asesor(a) de ventas mayorista", "· Vendedor(a) de mostrador", "---",
+        {"t": "Sueldo: por encima del mercado", "fw": 700}, {"t": "Días: lunes a sábado", "fw": 700}, "---",
+        {"t": "Te damos todos los detalles", "a": "middle"}, {"t": "en la entrevista.", "a": "middle"}, "---",
         {"t": "HAZ TU PEDIDO… DE TRABAJO", "cls": "st", "fs": 64, "c": RED_D, "a": "middle"},
         {"t": "WhatsApp: 966 378 988", "fs": 46, "fw": 700, "a": "middle"},
         {"t": "Importaciones China AJI", "fs": 42, "a": "middle"},
