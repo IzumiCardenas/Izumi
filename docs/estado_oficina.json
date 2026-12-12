@@ -1,6 +1,6 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-12T12:42:44-05:00",
+  "actualizado": "2026-12-12T12:45:27-05:00",
   "cliente_activo": "corporacion-aji",
   "agentes": [
     {
@@ -38,10 +38,10 @@
     {
       "id": "especialista-marketing",
       "nombre": "Neko",
-      "estado": "trabajando",
-      "tarea": "Convocatoria v3: horario lunes a sábado, detalles en entrevista",
+      "estado": "descansando",
+      "tarea": "Sin tarea asignada",
       "cliente": "corporacion-aji",
-      "desde": "2026-12-12T12:36:38-05:00"
+      "desde": "2026-12-12T12:45:27-05:00"
     },
     {
       "id": "especialista-diseno",
@@ -77,6 +77,12 @@
     }
   ],
   "historial": [
+    {
+      "fecha": "2026-12-12T12:45:27-05:00",
+      "agente": "especialista-marketing",
+      "cliente": "corporacion-aji",
+      "entrega": "Conceptos de convocatoria v3 y plan de difusión v2 (14/12 al 27/12)"
+    },
     {
       "fecha": "2026-12-12T12:42:44-05:00",
       "agente": "especialista-diseno",
@@ -250,12 +256,6 @@
       "agente": "especialista-marketing",
       "cliente": "corporacion-aji",
       "entrega": "3 conceptos creativos de convocatoria (ventas y almacén)"
-    },
-    {
-      "fecha": "2026-12-07T09:21:19-05:00",
-      "agente": "especialista-planillas",
-      "cliente": "corporacion-aji",
-      "entrega": "Procesador de tareo .dat listo y probado"
     }
   ]
 }
