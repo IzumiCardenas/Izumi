@@ -1290,10 +1290,10 @@ function entregar(catId) {
    ========================================================= */
 const INICIALES = ["especialista-planillas", "especialista-talento", "especialista-marketing", "especialista-diseno"];
 const CONTRATOS = {
-  "especialista-legal-comercial": { dia: 2, costo: 200, funcion: "Contratos, cotizaciones y políticas internas" },
-  "analista-datos": { dia: 2, costo: 200, funcion: "Excel, Power BI y reportes automáticos" },
-  "coordinador-idiomas": { dia: 3, costo: 350, funcion: "Traducciones al chino y al inglés" },
-  "especialista-audio": { dia: 3, costo: 350, funcion: "Locución, música y sonido para videos" },
+  "especialista-legal-comercial": { dia: 2, costo: 30, funcion: "Contratos, cotizaciones y políticas internas" },
+  "analista-datos": { dia: 2, costo: 30, funcion: "Excel, Power BI y reportes automáticos" },
+  "coordinador-idiomas": { dia: 3, costo: 50, funcion: "Traducciones al chino y al inglés" },
+  "especialista-audio": { dia: 3, costo: 50, funcion: "Locución, música y sonido para videos" },
 };
 const UMBRALES = [0, 3, 7, 12, 18];          // entregas acumuladas para llegar a los niveles 1–5
 const NIVEL_MAX = UMBRALES.length;
@@ -1309,17 +1309,19 @@ function refrescarVisibles() {
   for (const c of TODOS_GATOS) if (c.id === "maki-directora" || G.gatos[c.id].contratado) cats.push(c);
 }
 function resetEquipo() {
-  for (const a of TRABAJADORES) Object.assign(G.gatos[a.id], { contratado: INICIALES.includes(a.id), xp: 0, estado: "libre", encargo: null, energia: 3 });
+  for (const a of TRABAJADORES) Object.assign(G.gatos[a.id], { contratado: INICIALES.includes(a.id) || (T.equipo || []).includes(a.id), xp: 0, estado: "libre", encargo: null, energia: 3 });
   Object.assign(AQ, { xp: 0, mision: null, ladra: 0 }); G.alerta = null;
   refrescarVisibles();
 }
+const diaMax = () => Math.max(T.diaMax || 1, G.dia);
+const desbloqueado = (id) => diaMax() >= CONTRATOS[id].dia;
 function contratar(id) {
   const k = CONTRATOS[id], g = G.gatos[id];
-  if (!k || g.contratado || G.dia < k.dia || G.monedas < k.costo) return;
-  G.monedas -= k.costo; Object.assign(g, { contratado: true, xp: 0, estado: "libre", encargo: null, energia: energiaMax(id) });
+  if (!k || g.contratado || !desbloqueado(id) || T.monedas < k.costo) return;
+  T.monedas -= k.costo; T.equipo = [...(T.equipo || []), id]; guardarTienda(); actualizarMonedas(); Object.assign(g, { contratado: true, xp: 0, estado: "libre", encargo: null, energia: energiaMax(id) });
   refrescarVisibles(); sincronizar();
   sfx("nivel"); setTimeout(() => efectoTexto(id, "¡Hola, equipo!", "#bff5d3"), 400);
-  aviso(`🎉 Contrataste a ${nombreDe(id)}. Desde ahora llegan encargos de ${AGENTS.find((a) => a.id === id).sala}.`, "bien");
+  aviso(`🎉 Contrataste a ${nombreDe(id)}. Ya es parte del equipo para siempre: desde ahora llegan encargos de ${AGENTS.find((a) => a.id === id).sala}.`, "bien");
   renderPanel();
 }
 function ganarXp(id, cant) {
@@ -1826,16 +1828,17 @@ function empezarDia() {
   G.diaEntregados = 0; G.diaVencidos = 0; G.diaMonedas = 0;
   for (const [id, g] of Object.entries(G.gatos)) Object.assign(g, { estado: "libre", restante: 0, encargo: null, energia: energiaMax(id) });
   G.alerta = null; G.proxAlerta = G.dia === 1 ? 50 : 15 + Math.random() * 15; AQ.mision = null; AQ.ladra = 0;
-  const nuevos = TRABAJADORES.filter((a) => CONTRATOS[a.id] && !G.gatos[a.id].contratado && CONTRATOS[a.id].dia === G.dia);
+  const nuevos = TRABAJADORES.filter((a) => CONTRATOS[a.id] && !G.gatos[a.id].contratado && CONTRATOS[a.id].dia === G.dia && (T.diaMax || 1) < G.dia);
+  if (G.dia > (T.diaMax || 1)) { T.diaMax = G.dia; guardarTienda(); }
   ocultarCapa(); sincronizar(); renderPanel();
-  aviso(nuevos.length ? `Día ${G.dia}: ya puedes contratar a ${nuevos.map((a) => a.nombre).join(" y ")} en «Contratar gatitos».` : ritmo().pista ? `Día ${G.dia}: cada encargo muestra su área. ¡Aprende quién hace qué!` : `Día ${G.dia}: desde hoy los encargos ya no dicen el área.`, "");
+  aviso(nuevos.length ? `Día ${G.dia}: desbloqueaste a ${nuevos.map((a) => a.nombre).join(" y ")}: ${nuevos.length > 1 ? "contrátalos" : "contrátalo"} con 🪙 monedas en «Contratar gatitos».` : ritmo().pista ? `Día ${G.dia}: cada encargo muestra su área. ¡Aprende quién hace qué!` : `Día ${G.dia}: desde hoy los encargos ya no dicen el área.`, "");
 }
 function finDia() {
   sfx("findia"); G.fase = "findia"; ganarMonedas(5); G.alerta = null; if (AQ.mision === "ir") AQ.mision = "volver"; for (const e of G.cola) if (e.junta) liberarJunta(e); G.cola = []; G.sel = null; guardarMejor(); renderPanel();
   mostrarCapa(`Fin del día ${G.dia}`, `
     <div class="resumen"><div><b>${G.diaEntregados}</b><small>Entregados</small></div><div><b>${G.diaVencidos}</b><small>Vencidos</small></div><div><b>${fmtSoles(G.diaMonedas)}</b><small>Ganado hoy</small></div></div>
     <p>Reputación: <b>${G.reputacion}/100</b> · Caja total: <b>${fmtSoles(G.monedas)}</b> · Monedero: <b>🪙 ${T.monedas}</b> (+5 por cerrar el día)</p>
-    <p class="nota">Mañana llegan más encargos y con menos tiempo${G.dia === 1 ? ", y ya no dirán el área" : ""}.${(() => { const c = TRABAJADORES.filter((a) => CONTRATOS[a.id] && !G.gatos[a.id].contratado && CONTRATOS[a.id].dia === G.dia + 1); return c.length ? ` Mañana podrás contratar a ${c.map((a) => a.nombre).join(" y ")}.` : ""; })()}</p>`,
+    <p class="nota">Mañana llegan más encargos y con menos tiempo${G.dia === 1 ? ", y ya no dirán el área" : ""}.${(() => { const c = TRABAJADORES.filter((a) => CONTRATOS[a.id] && !G.gatos[a.id].contratado && CONTRATOS[a.id].dia === G.dia + 1); return c.length ? ` Mañana se desbloquea ${c.map((a) => a.nombre).join(" y ")}.` : ""; })()}</p>`,
     `Empezar el día ${G.dia + 1}`, () => { G.dia++; empezarDia(); });
   sincronizar();
 }
@@ -1939,14 +1942,14 @@ function renderCandidatos() {
   const pend = TRABAJADORES.filter((a) => CONTRATOS[a.id] && !G.gatos[a.id].contratado);
   const card = document.getElementById("cardContratar"); card.hidden = !pend.length;
   const ul = document.getElementById("candidatos");
-  const firma = pend.map((a) => a.id + (G.dia >= CONTRATOS[a.id].dia) + (G.monedas >= CONTRATOS[a.id].costo)).join() + G.fase;
+  const firma = pend.map((a) => a.id + desbloqueado(a.id) + (T.monedas >= CONTRATOS[a.id].costo)).join() + T.monedas;
   if (ul.dataset.firma === firma) return; ul.dataset.firma = firma; ul.innerHTML = "";
   for (const a of pend) {
-    const k = CONTRATOS[a.id], abierto = G.dia >= k.dia, alcanza = G.monedas >= k.costo;
+    const k = CONTRATOS[a.id], abierto = desbloqueado(a.id), alcanza = T.monedas >= k.costo;
     const li = document.createElement("li"); li.className = "member candidato" + (abierto ? "" : " bloq");
     li.innerHTML = `<div class="avatar"></div><div style="min-width:0"><div class="row1"><span class="name">${esc(a.nombre)} <span class="breed">· ${esc(a.raza)}</span></span></div>
       <div class="task">${esc(k.funcion)}</div>
-      <div class="row2">${abierto ? `<button class="contratar" type="button" ${alcanza && G.fase === "jugando" ? "" : "disabled"}>Contratar · ${fmtSoles(k.costo)}</button>${alcanza ? "" : `<span class="falta">Te faltan ${fmtSoles(k.costo - G.monedas)}</span>`}` : `<span class="falta">🔒 Disponible desde el día ${k.dia}</span>`}</div></div>`;
+      <div class="row2">${abierto ? `<button class="contratar" type="button" ${alcanza ? "" : "disabled"}>Contratar · 🪙 ${k.costo}</button>${alcanza ? "" : `<span class="falta">Te faltan 🪙 ${k.costo - T.monedas}</span>`}` : `<span class="falta">🔒 Se desbloquea al llegar al día ${k.dia} · 🪙 ${k.costo}</span>`}</div></div>`;
     li.querySelector(".avatar").appendChild(avatarCanvas(a.breed));
     li.querySelector(".contratar")?.addEventListener("click", () => contratar(a.id));
     ul.appendChild(li);
@@ -2014,7 +2017,7 @@ const AYUDA = `<ol class="reglas">
   <li>Haz clic en un encargo (o pulsa 1–6) y luego en el <b>gatito correcto</b>: en el plano o en la lista del equipo.</li>
   <li>Acertar da <b>soles y reputación</b>; asignarlo rápido da un bono. Equivocarte de gatito o dejar vencer un encargo te quita reputación.</li>
   <li>Las <b>juntas 👥</b> necesitan a varios gatitos: elige la junta y luego haz clic en cada gatito que haga falta. Empieza cuando están todos y paga más.</li>
-  <li><b>Contrata más gatitos</b> con lo que ganas: cada uno trae una función nueva y sus encargos. Se desbloquean con los días.</li>
+  <li><b>Contrata más gatitos con 🪙 monedas</b>: cada uno trae una función nueva y sus encargos, y se queda en tu equipo para siempre. Se desbloquean al llegar a ciertos días.</li>
   <li>Cada entrega da experiencia: los gatitos <b>suben de nivel</b> (hasta el 5), trabajan más rápido, ganan energía y desbloquean <b>dudas reales</b> de su área (botón ❓).</li>
   <li><b>Aquiles</b> 🐕, el Schnauzer vigilante, patrulla la oficina. Cuando salte una alerta de seguridad, haz clic en él para que corra a resolverla.</li>
   <li>Con tus <b>🪙 monedas</b> compras <b>skins</b> en la Tienda 🛍️ (algunas son regalo). La oficina se <b>decora sola</b> en Navidad, Año Nuevo y Fiestas Patrias.</li>
