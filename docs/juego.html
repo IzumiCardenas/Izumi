@@ -108,6 +108,10 @@
   .encargo.urge .plazo span{background:#e86a6a}
   .energia{font-size:11.5px;color:#ffd29a}.energia span{color:#4a4166}
   .member.asignable{border-color:#5d7a52}
+  .stage.shake{animation:shake .32s}
+  @keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+  .member.ok{animation:pulso .5s}
+  @keyframes pulso{50%{box-shadow:0 0 0 3px #5fcf8a}}
   a.btnlink{font-size:13px;color:var(--text);text-decoration:none;background:var(--card2);border:1px solid #4a4166;padding:7px 12px;border-radius:999px}
 </style>
 </head>
@@ -123,6 +127,7 @@
   <div class="controls">
     <span class="clock" id="clock">Lima --:--</span>
     <button id="btnAyuda" type="button">¿Cómo se juega?</button>
+    <button id="btnSonido" type="button" aria-pressed="true">🔊 Sonido</button>
     <button id="btnPausa" type="button">❚❚ Pausa</button>
     <a class="btnlink" href="index.html">Ver la oficina</a>
   </div>
@@ -1065,6 +1070,7 @@ function frame(now) {
   items.sort((a, b) => a.k - b.k).forEach((it) => it.d());
   drawSigns(ctx);
   drawOverlay(ctx, t);
+  if (typeof drawEfectos === "function") drawEfectos(ctx, dt);
   const h = limaHour();
   if (h >= 19 || h < 6) { ctx.fillStyle = "rgba(20,20,70,.16)"; ctx.fillRect(0, 0, W, H); }
   requestAnimationFrame(frame);
@@ -1120,6 +1126,7 @@ function nuevoEncargo() {
   const area = pick(TRABAJADORES);
   G.cola.push({ id: G.siguienteId++, area: area.id, titulo: pick(ENCARGOS[area.id]), cliente: pick(CLIENTES),
     plazo: r.plazo, restante: r.plazo, pago: 40 + Math.floor(Math.random() * 9) * 10 });
+  sfx("llega");
 }
 
 function cambiarRep(d) { G.reputacion = Math.max(0, Math.min(100, G.reputacion + d)); }
@@ -1135,7 +1142,7 @@ function asignar(catId) {
   if (g.estado === "trabajando") { aviso(`${ag.nombre} está ocupado. Espera a que entregue.`, ""); return; }
   if (g.estado === "cafe") { aviso(`${ag.nombre} está en la cafetería recargando energía.`, ""); return; }
   if (enc.area !== catId) {
-    G.errores++; cambiarRep(-4);
+    G.errores++; cambiarRep(-4); sfx("error"); sfx("miau"); sacudir(); efectoTexto(catId, "¿?  −4", "#ff8a8a");
     const correcto = AGENTS.find((a) => a.id === enc.area);
     aviso(`${ag.nombre}: «¡Eso no es lo mío!» (−4 reputación)` + (ritmo().pista ? ` Le toca a ${correcto.nombre}.` : ""), "mal");
     seleccionarGato(catId); sincronizar(); return;
@@ -1143,7 +1150,7 @@ function asignar(catId) {
   const r = ritmo();
   G.cola = G.cola.filter((e) => e !== enc); G.sel = null;
   Object.assign(g, { estado: "trabajando", restante: r.trabajo, total: r.trabajo, encargo: enc, bonus: enc.restante / enc.plazo > 0.5 });
-  aviso(`${ag.nombre} empezó: ${enc.titulo}.`, "bien");
+  aviso(`${ag.nombre} empezó: ${enc.titulo}.`, "bien"); sfx("asigna"); efectoTexto(catId, "¡Voy!", "#bff5d3");
   seleccionarGato(catId); sincronizar();
 }
 
@@ -1151,26 +1158,80 @@ function entregar(catId) {
   const g = G.gatos[catId], enc = g.encargo, ag = AGENTS.find((a) => a.id === catId);
   const pago = enc.pago + (g.bonus ? 20 : 0);
   G.monedas += pago; G.diaMonedas += pago; G.entregados++; G.diaEntregados++;
-  cambiarRep(g.bonus ? 5 : 3);
+  cambiarRep(g.bonus ? 5 : 3); sfx("moneda"); efectoTexto(catId, "+" + fmtSoles(pago), "#ffd29a");
   g.energia--; g.encargo = null;
-  if (g.energia <= 0) { g.estado = "cafe"; g.restante = 9; g.total = 9; aviso(`${ag.nombre} entregó (+${fmtSoles(pago)}) y se fue a la cafetería.`, "bien"); }
+  if (g.energia <= 0) { setTimeout(() => sfx("cafe"), 350); g.estado = "cafe"; g.restante = 9; g.total = 9; aviso(`${ag.nombre} entregó (+${fmtSoles(pago)}) y se fue a la cafetería.`, "bien"); }
   else { g.estado = "libre"; aviso(`${ag.nombre} entregó «${enc.titulo}» a ${enc.cliente}: +${fmtSoles(pago)}${g.bonus ? " (¡rápido!)" : ""}.`, "bien"); }
   sincronizar();
 }
+
+/* ---------- Sonido (sintetizado en el navegador, sin archivos) ---------- */
+const MUTE_KEY = "oficinaIzumi.juego.mute";
+let audioCtx = null, mute = localStorage.getItem(MUTE_KEY) === "1";
+function ac() { if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch { return null; } } if (audioCtx.state === "suspended") audioCtx.resume(); return audioCtx; }
+function tono(f, dur, { tipo = "square", vol = 0.08, desde = 0, hasta = null } = {}) {
+  const a = ac(); if (!a || mute) return;
+  const t0 = a.currentTime + desde, o = a.createOscillator(), g = a.createGain();
+  o.type = tipo; o.frequency.setValueAtTime(f, t0); if (hasta) o.frequency.exponentialRampToValueAtTime(hasta, t0 + dur);
+  g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+}
+const SFX = {
+  clic: () => tono(880, 0.05, { vol: 0.05 }),
+  llega: () => { tono(660, 0.08, { tipo: "triangle" }); tono(990, 0.1, { tipo: "triangle", desde: 0.08 }); },
+  asigna: () => { tono(523, 0.07); tono(784, 0.09, { desde: 0.07 }); },
+  error: () => { tono(220, 0.18, { tipo: "sawtooth", vol: 0.07, hasta: 140 }); tono(180, 0.2, { tipo: "sawtooth", vol: 0.06, desde: 0.12, hasta: 110 }); },
+  miau: () => tono(700, 0.28, { tipo: "triangle", vol: 0.07, hasta: 420 }),
+  moneda: () => { tono(988, 0.07, { vol: 0.06 }); tono(1319, 0.18, { vol: 0.06, desde: 0.07 }); },
+  vence: () => { tono(392, 0.12, { tipo: "triangle" }); tono(330, 0.12, { tipo: "triangle", desde: 0.12 }); tono(262, 0.25, { tipo: "triangle", desde: 0.24 }); },
+  cafe: () => { for (let i = 0; i < 4; i++) tono(300 + Math.random() * 200, 0.05, { tipo: "sine", vol: 0.05, desde: i * 0.06 }); },
+  tic: () => tono(1200, 0.03, { vol: 0.03 }),
+  findia: () => [523, 659, 784, 1047].forEach((f, i) => tono(f, 0.16, { tipo: "triangle", desde: i * 0.12 })),
+  fin: () => [392, 349, 311, 262].forEach((f, i) => tono(f, 0.3, { tipo: "triangle", desde: i * 0.22 })),
+};
+function sfx(n) { try { SFX[n](); } catch {} }
+function toggleMute() {
+  mute = !mute; try { localStorage.setItem(MUTE_KEY, mute ? "1" : "0"); } catch {}
+  const b = document.getElementById("btnSonido"); b.textContent = mute ? "🔇 Sonido" : "🔊 Sonido"; b.setAttribute("aria-pressed", String(!mute));
+  if (!mute) sfx("clic");
+}
+
+/* ---------- Efectos visuales sobre el plano ---------- */
+const EFECTOS = [];   // { x, y, texto, color, vida, total }
+let temblor = 0;
+function efectoTexto(catId, texto, color) {
+  const c = cats.find((k) => k.id === catId); if (!c) return;
+  EFECTOS.push({ x: c.x, y: c.y - 22, texto, color, vida: 1.6, total: 1.6 });
+}
+function drawEfectos(g, dt) {
+  g.save(); g.font = "bold 8px ui-monospace,Menlo,Consolas,monospace"; g.textAlign = "center";
+  for (let i = EFECTOS.length - 1; i >= 0; i--) {
+    const e = EFECTOS[i]; e.vida -= dt; if (e.vida <= 0) { EFECTOS.splice(i, 1); continue; }
+    const k = 1 - e.vida / e.total, y = e.y - k * 16;
+    g.globalAlpha = Math.min(1, e.vida * 2);
+    g.fillStyle = "#1b1626"; g.fillText(e.texto, e.x + 1, y + 1);
+    g.fillStyle = e.color; g.fillText(e.texto, e.x, y);
+  }
+  g.restore();
+}
+function sacudir() { if (reduceMotion) return; const st = document.querySelector(".stage"); st.classList.remove("shake"); void st.offsetWidth; st.classList.add("shake"); }
 
 /* ---------- Bucle de juego (independiente del dibujo) ---------- */
 let ultimo = performance.now(), acumPanel = 0;
 function tickJuego(now) {
   const dt = Math.min(0.25, (now - ultimo) / 1000); ultimo = now;
   if (G.fase === "jugando") {
+    const antes = Math.ceil(G.duracionDia - G.tiempoDia);
     G.tiempoDia += dt;
+    const ahora = Math.ceil(G.duracionDia - G.tiempoDia);
+    if (ahora !== antes && ahora <= 5 && ahora > 0) sfx("tic");
     G.proxEncargo -= dt;
     if (G.proxEncargo <= 0 && G.tiempoDia < G.duracionDia - 4) { nuevoEncargo(); G.proxEncargo = ritmo().cada; }
     for (const e of G.cola.slice()) {
       e.restante -= dt;
       if (e.restante <= 0) {
         G.cola = G.cola.filter((x) => x !== e); if (G.sel === e.id) G.sel = null;
-        G.vencidos++; G.diaVencidos++; cambiarRep(-8);
+        G.vencidos++; G.diaVencidos++; cambiarRep(-8); sfx("vence"); sacudir();
         aviso(`Venció «${e.titulo}» de ${e.cliente} (−8 reputación).`, "mal");
       }
     }
@@ -1213,7 +1274,7 @@ function empezarDia() {
   aviso(ritmo().pista ? `Día ${G.dia}: cada encargo muestra su área. ¡Aprende quién hace qué!` : `Día ${G.dia}: desde hoy los encargos ya no dicen el área.`, "");
 }
 function finDia() {
-  G.fase = "findia"; G.cola = []; G.sel = null; guardarMejor(); renderPanel();
+  sfx("findia"); G.fase = "findia"; G.cola = []; G.sel = null; guardarMejor(); renderPanel();
   mostrarCapa(`Fin del día ${G.dia}`, `
     <div class="resumen"><div><b>${G.diaEntregados}</b><small>Entregados</small></div><div><b>${G.diaVencidos}</b><small>Vencidos</small></div><div><b>${fmtSoles(G.diaMonedas)}</b><small>Ganado hoy</small></div></div>
     <p>Reputación: <b>${G.reputacion}/100</b> · Caja total: <b>${fmtSoles(G.monedas)}</b></p>
@@ -1222,7 +1283,7 @@ function finDia() {
   sincronizar();
 }
 function finJuego() {
-  G.fase = "fin"; const record = guardarMejor();
+  sfx("fin"); G.fase = "fin"; const record = guardarMejor();
   mostrarCapa("La oficina perdió a sus clientes", `
     <p>La reputación llegó a 0 en el día ${G.dia}.</p>
     <div class="resumen"><div><b>${G.entregados}</b><small>Entregados</small></div><div><b>${G.dia}</b><small>Días</small></div><div><b>${fmtSoles(G.monedas)}</b><small>Caja final</small></div></div>
@@ -1247,7 +1308,7 @@ function guardarMejor() {
 const capa = document.getElementById("capa");
 function mostrarCapa(titulo, html, boton, accion) {
   capa.innerHTML = `<div class="capa-box"><h2>${titulo}</h2>${html}<button class="primario" type="button">${boton}</button></div>`;
-  capa.querySelector("button").addEventListener("click", accion);
+  capa.querySelector("button").addEventListener("click", () => { sfx("clic"); accion(); });
   capa.classList.add("show"); capa.querySelector("button").focus();
 }
 function ocultarCapa() { capa.classList.remove("show"); }
@@ -1280,7 +1341,7 @@ function renderPanel() {
     li.innerHTML = `<button type="button"><span class="titulo">${esc(e.titulo)}</span>
       <span class="det">${esc(e.cliente)} · ${fmtSoles(e.pago)}${pista ? ` · <i>${esc(area.sala)}</i>` : ""}</span>
       <span class="plazo"><span style="width:${pct}%"></span></span></button>`;
-    li.querySelector("button").addEventListener("click", () => { G.sel = G.sel === e.id ? null : e.id; renderPanel(); renderMensaje(); });
+    li.querySelector("button").addEventListener("click", () => { sfx("clic"); G.sel = G.sel === e.id ? null : e.id; renderPanel(); renderMensaje(); });
     ul.appendChild(li);
   }
 
@@ -1328,11 +1389,16 @@ cv.addEventListener("mousemove", (ev) => {
 cv.addEventListener("mouseleave", () => tip.classList.remove("show"));
 cv.addEventListener("click", (ev) => { const c = catAt(ev); if (c) asignar(c.id); });
 document.addEventListener("keydown", (ev) => {
+  if (ev.key === "m" || ev.key === "M") toggleMute();
   if (ev.key === "Escape" || ev.key === "p") { if (G.fase === "jugando") pausar(); else if (G.fase === "pausa") { G.fase = "jugando"; ocultarCapa(); } }
   const n = parseInt(ev.key, 10);
   if (G.fase === "jugando" && n >= 1 && n <= 6 && G.cola[n - 1]) { G.sel = G.cola[n - 1].id; renderPanel(); renderMensaje(); }
 });
 document.getElementById("btnPausa").addEventListener("click", pausar);
+document.getElementById("btnSonido").addEventListener("click", toggleMute);
+document.getElementById("btnSonido").textContent = mute ? "🔇 Sonido" : "🔊 Sonido";
+document.getElementById("btnSonido").setAttribute("aria-pressed", String(!mute));
+let ultimoEfecto = performance.now();
 document.getElementById("btnAyuda").addEventListener("click", () => {
   const prev = G.fase; if (prev === "jugando") G.fase = "pausa";
   mostrarCapa("¿Cómo se juega?", AYUDA, prev === "inicio" ? "Empezar el día 1" : "Volver al juego", () => { if (prev === "inicio") empezarDia(); else { G.fase = prev === "pausa" ? "pausa" : "jugando"; if (G.fase === "jugando") ocultarCapa(); else pausar(); } });
@@ -1344,7 +1410,7 @@ const AYUDA = `<ol class="reglas">
   <li>Acertar da <b>soles y reputación</b>; asignarlo rápido da un bono. Equivocarte de gatito o dejar vencer un encargo te quita reputación.</li>
   <li>Cada gatito tiene <b>3 de energía</b>: después de 3 entregas se va a la cafetería a recargar.</li>
   <li>El día 1 los encargos dicen su área. Desde el día 2 tendrás que saber quién hace qué.</li>
-  <li>Si la reputación llega a 0, pierdes. Pausa con P o Esc.</li></ol>`;
+  <li>Si la reputación llega a 0, pierdes. Pausa con P o Esc; silencia con M o el botón 🔊.</li></ol>`;
 
 /* ---------- Reloj de Lima ---------- */
 function tickClock() {
