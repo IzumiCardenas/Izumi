@@ -133,6 +133,23 @@
   .dudas p{margin:8px 0 2px;color:#d9d2e8;font-size:13px}
   .bloqueada{background:var(--bg2);border-radius:10px;padding:8px 10px;color:var(--muted)}
   @media (prefers-reduced-motion:reduce){ .vigilancia.alerta{animation:none} }
+  .temasel{font-size:12.5px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+  .temasel select{font:inherit;font-size:12.5px;color:var(--text);background:var(--card2);border:1px solid #4a4166;border-radius:999px;padding:5px 8px}
+  body.tema-navidad header{background:linear-gradient(90deg,#3a1a22,#1a1625 40%,#16301f)}
+  body.tema-anionuevo header{background:linear-gradient(90deg,#3a3010,#1a1625 50%,#2a2410)}
+  body.tema-fiestaspatrias header{background:linear-gradient(90deg,#4a1418,#1a1625 50%,#4a1418)}
+  .regalo{background:#33293f;border:1px solid #7a5a2e;border-radius:10px;padding:8px 10px;color:#ffd29a}
+  .monedero{margin:4px 0 8px}
+  .personajes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .pj{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px;border-radius:10px;font-size:11px}
+  .pj canvas,.skin canvas{width:46px;height:54px;image-rendering:pixelated}
+  .pj.sel{border-color:var(--accent);background:#3a3354}
+  .skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;max-height:44vh;overflow:auto}
+  .skin{display:grid;grid-template-columns:50px 1fr;gap:8px;align-items:center;background:var(--bg2);border:1px solid transparent;border-radius:10px;padding:6px 8px}
+  .skin.puesto{border-color:var(--trabajando)}
+  .skin b{display:block;font-size:13px}.skin small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:4px}
+  .skin button{font-size:12px;padding:4px 10px}.skin button:disabled{opacity:.5;cursor:not-allowed}
+  .capa-box{max-width:min(720px,94vw)}
   a.btnlink{font-size:13px;color:var(--text);text-decoration:none;background:var(--card2);border:1px solid #4a4166;padding:7px 12px;border-radius:999px}
 </style>
 </head>
@@ -142,11 +159,14 @@
     <div class="logo"><canvas id="logoCat" width="19" height="17"></canvas></div>
     <div>
       <h1>Oficina de Izumi · Juego de encargos</h1>
-      <div class="sub">Reparte cada encargo al gatito especialista correcto antes de que venza</div>
+      <div class="sub" id="subTema">Reparte cada encargo al gatito especialista correcto antes de que venza</div>
     </div>
   </div>
   <div class="controls">
     <span class="clock" id="clock">Lima --:--</span>
+    <span class="clock" id="monedas" title="Monedas para la Tienda">🪙 0</span>
+    <button id="btnTienda" type="button">🛍️ Tienda</button>
+    <label class="temasel">Temporada <select id="temaSel"><option value="auto">Automática</option><option value="navidad">🎄 Navidad</option><option value="anionuevo">🎆 Año Nuevo</option><option value="fiestaspatrias">🇵🇪 Fiestas Patrias</option><option value="normal">Sin decoración</option></select></label>
     <button id="btnAyuda" type="button">¿Cómo se juega?</button>
     <button id="btnSonido" type="button" aria-pressed="true">🔊 Sonido</button>
     <button id="btnPausa" type="button">❚❚ Pausa</button>
@@ -421,8 +441,10 @@ function catColor(breed, ch, x, y) {
 }
 
 /** Dibuja el sprite frontal. (ox,oy)=esquina superior izquierda. */
+let ACC_G = null;
 function drawCatSprite(g, breed, ox, oy, o = {}) {
   const flip = !!o.flip, t = o.t || 0;
+  const acc = o.acc !== undefined ? o.acc : ACC_G; ACC_G = null;
   ox = Math.round(ox); oy = Math.round(oy);
   const fx = (x) => (flip ? 14 - x : x);
   if (!o.noTail) {
@@ -476,6 +498,7 @@ function drawCatSprite(g, breed, ox, oy, o = {}) {
     g.fillStyle = BREEDS.british.fur;
     g.fillRect(ox, oy + 5, 1, 3); g.fillRect(ox + 14, oy + 5, 1, 3);
   }
+  if (acc && typeof drawAccesorio === "function") drawAccesorio(g, acc, ox, oy, o);
 }
 
 /** Gatito durmiendo enroscado. (cx, by) = centro inferior. */
@@ -972,6 +995,7 @@ class Cat {
   get sortKey() { return this.y + (!this.walking && SPOTS[this.spot]?.tree ? 40 : 0); }
   bounds() { return { x: this.x - 9, y: this.y - 17, w: 18, h: 19 }; }
   draw(g, t) {
+    ACC_G = typeof skinDe === "function" ? skinDe(this.id) : null;
     const pose = this.pose, x = Math.round(this.x), y = Math.round(this.y);
     // sombra
     g.fillStyle = "rgba(20,10,30,.22)"; g.fillRect(x - 6, y - 1, 12, 2);
@@ -1240,6 +1264,7 @@ function entregarJunta(enc) {
   }
   efectoTexto(enc.asignados[0], "+" + fmtSoles(pago), "#ffd29a");
   for (const id of enc.asignados) ganarXp(id, 2);
+  ganarMonedas(3);
   aviso(`👥 Junta terminada: «${enc.titulo}» para ${enc.cliente}: +${fmtSoles(pago)}${enc.bonus ? " (¡rápido!)" : ""}.` + (cansados.length ? ` ${cansados.join(" y ")} se fue a la cafetería.` : ""), "bien");
   if (cansados.length) setTimeout(() => sfx("cafe"), 500);
   sincronizar();
@@ -1256,7 +1281,7 @@ function entregar(catId) {
   g.energia--; g.encargo = null;
   if (g.energia <= 0) { setTimeout(() => sfx("cafe"), 350); g.estado = "cafe"; g.restante = 9; g.total = 9; aviso(`${ag.nombre} entregó (+${fmtSoles(pago)}) y se fue a la cafetería.`, "bien"); }
   else { g.estado = "libre"; aviso(`${ag.nombre} entregó «${enc.titulo}» a ${enc.cliente}: +${fmtSoles(pago)}${g.bonus ? " (¡rápido!)" : ""}.`, "bien"); }
-  ganarXp(catId, 1);
+  ganarXp(catId, 1); ganarMonedas(1);
   sincronizar();
 }
 
@@ -1437,6 +1462,7 @@ function drawAquiles(g, t) {
   const step = moving ? (((AQ.walkT * (AQ.mision === "ir" ? 14 : 7)) | 0) % 2 ? 1 : 2) : 0;
   const hop = AQ.ladra > 0 ? -Math.round(Math.abs(Math.sin(t * 14)) * 2) : step === 1 ? -1 : 0;
   drawPerro(g, x - 7, y - 16 + hop, { step, boca: AQ.ladra > 0 && Math.sin(t * 14) > 0 });
+  if (skinDe("aquiles")) drawAccesorio(g, skinDe("aquiles"), x - 7, y - 16 + hop, { dog: true });
   if (AQ.ladra > 0) bubble(g, x, y - 20, "¡Guau! ¡Guau!", true);
   else nameTag(g, x, y - 19, "Aquiles", AQ.mision === "ir" ? "#ff8a5a" : "#f2c14e");
 }
@@ -1463,7 +1489,7 @@ function resolverAlerta() {
   G.alerta = null; cambiarRep(4); G.monedas += 30; G.diaMonedas += 30;
   EFECTOS.push({ x: AQ.x, y: AQ.y - 24, texto: "+S/ 30", color: "#ffd29a", vida: 1.6, total: 1.6 });
   aviso(`🐕 Aquiles resolvió: «${a.texto}». +4 reputación y +S/ 30.`, "bien");
-  ganarXp("aquiles", 1);
+  ganarXp("aquiles", 1); ganarMonedas(2);
 }
 function tickAlerta(dt) {
   if (G.fase !== "jugando") return;
@@ -1488,6 +1514,203 @@ function drawAlerta(g, t) {
   const k = a.restante / a.total; rect(g, x - 8, y + 2, 17, 2, OUT); rect(g, x - 8, y + 2, Math.round(17 * k), 2, k < 0.35 ? "#ff5a5a" : "#5fcf8a");
 }
 function alertaBounds() { const a = G.alerta; return a && { x: a.x - 9, y: a.y - 12, w: 18, h: 18 }; }
+
+/* =========================================================
+   MONEDAS, TIENDA DE SKINS Y TEMPORADAS FESTIVAS
+   ========================================================= */
+const TIENDA_KEY = "oficinaIzumi.juego.tienda", TEMA_KEY = "oficinaIzumi.juego.tema";
+function cargarTienda() {
+  try { const t = JSON.parse(localStorage.getItem(TIENDA_KEY)); if (t && typeof t.monedas === "number") return { compradas: [], equipadas: {}, ...t }; } catch {}
+  return { monedas: 20, compradas: [], equipadas: {} };          // regalo de bienvenida: 20 monedas
+}
+const T = cargarTienda();
+function guardarTienda() { try { localStorage.setItem(TIENDA_KEY, JSON.stringify(T)); } catch {} }
+function ganarMonedas(n) { T.monedas += n; guardarTienda(); actualizarMonedas(); }
+function actualizarMonedas() { const el = document.getElementById("monedas"); if (el) el.textContent = "🪙 " + T.monedas; }
+const skinDe = (id) => T.equipadas[id] || null;
+
+const SKINS = {
+  gorro_navidad: { nombre: "Gorro navideño", precio: 30, regalo: "navidad" },
+  astas_reno:    { nombre: "Astas de reno", precio: 40 },
+  bufanda:       { nombre: "Bufanda roja", precio: 25 },
+  lentes_anio:   { nombre: "Lentes de Año Nuevo", precio: 40, regalo: "anionuevo" },
+  gorro_fiesta:  { nombre: "Gorro de fiesta", precio: 30 },
+  mono:          { nombre: "Moño rosado", precio: 20, regalo: "bienvenida" },
+  lentes_sol:    { nombre: "Lentes de sol", precio: 35 },
+  chullo:        { nombre: "Chullo andino", precio: 50, regalo: "fiestaspatrias" },
+  corona:        { nombre: "Corona dorada", precio: 80 },
+};
+const REGALO_TXT = { bienvenida: "Regalo de bienvenida", navidad: "Regalo de Navidad", anionuevo: "Regalo de Año Nuevo", fiestaspatrias: "Regalo de Fiestas Patrias" };
+const esRegalo = (k) => SKINS[k].regalo && (SKINS[k].regalo === "bienvenida" || SKINS[k].regalo === temaActual());
+
+/* ---------- Dibujo de accesorios (sobre el sprite de 15×16) ---------- */
+function drawAccesorio(g, acc, ox, oy, o = {}) {
+  const flip = !!o.flip, rows = o.rows || 16, dy = o.dog ? 1 : 0;
+  const px = (x, y, w, h, c) => { if (y >= rows) return; g.fillStyle = c; g.fillRect(ox + (flip ? 15 - x - w : x), oy + y, w, Math.min(h, rows - y)); };
+  const R = "#d32f3a", B = "#f7f7f7", GD = "#f2c14e";
+  switch (acc) {
+    case "gorro_navidad":
+      px(3, -3, 9, 4, OUT); px(4, -2, 7, 3, R); px(9, -5, 4, 3, OUT); px(10, -4, 2, 2, R);
+      px(12, -7, 4, 4, OUT); px(13, -6, 2, 2, B); px(1, 0, 13, 3, OUT); px(2, 1, 11, 1, B); break;
+    case "astas_reno":
+      for (const s of [0, 1]) { const X = (x) => s ? 14 - x : x;
+        px(X(3), -4, 1, 4, "#8a5a32"); px(X(2), -5, 1, 2, "#8a5a32"); px(X(4), -6, 1, 3, "#8a5a32"); px(X(1), -6, 1, 1, "#4a2e18"); px(X(5), -7, 1, 1, "#4a2e18"); }
+      px(7, 7 + dy, 1, 1, "#e0303a"); break;
+    case "bufanda":
+      px(2, 9 + dy, 11, 3, OUT); px(3, 10 + dy, 9, 1, R); px(5, 10 + dy, 1, 1, B); px(9, 10 + dy, 1, 1, B);
+      px(9, 11 + dy, 3, 4, OUT); px(10, 12 + dy, 1, 2, R); break;
+    case "lentes_anio":
+      for (const x0 of [2, 8]) { px(x0, 4 + dy, 5, 1, GD); px(x0, 7 + dy, 5, 1, GD); px(x0, 4 + dy, 1, 4, GD); px(x0 + 4, 4 + dy, 1, 4, GD); }
+      px(7, 5 + dy, 1, 1, GD); px(4, 3 + dy, 1, 1, B); px(11, 3 + dy, 1, 1, B); break;
+    case "gorro_fiesta":
+      for (let y = -7; y <= 1; y++) { const hw = Math.floor((y + 8) / 2.2); px(7 - hw - 1, y, hw * 2 + 3, 1, OUT); }
+      for (let y = -6; y <= 0; y++) { const hw = Math.floor((y + 8) / 2.2); px(7 - hw, y, hw * 2 + 1, 1, (y & 1) ? "#6fa8ff" : GD); }
+      px(6, -9, 3, 2, OUT); px(7, -9, 1, 1, "#e8869a"); break;
+    case "mono":
+      px(10, 0, 5, 3, OUT); px(11, 1, 1, 1, "#f48fb1"); px(13, 1, 1, 1, "#f48fb1"); px(12, 1, 1, 1, "#c2185b"); break;
+    case "lentes_sol":
+      px(2, 5 + dy, 5, 2, OUT); px(8, 5 + dy, 5, 2, OUT); px(7, 5 + dy, 1, 1, OUT); px(3, 5 + dy, 1, 1, "#6b6b80"); px(9, 5 + dy, 1, 1, "#6b6b80"); break;
+    case "chullo":
+      px(2, -2, 11, 4, OUT); px(3, -1, 9, 1, R); px(3, 0, 9, 1, GD); px(3, 1, 9, 1, "#3a9a5a"); px(5, 0, 1, 1, R); px(9, 0, 1, 1, R);
+      px(1, 2, 2, 5, OUT); px(12, 2, 2, 5, OUT); px(1, 3, 1, 3, R); px(13, 3, 1, 3, R); px(1, 7, 1, 2, GD); px(13, 7, 1, 2, GD);
+      px(6, -4, 3, 2, OUT); px(7, -4, 1, 1, GD); break;
+    case "corona":
+      px(4, -2, 7, 3, OUT); px(5, -1, 5, 2, GD); for (const x of [5, 7, 9]) { px(x, -4, 1, 1, OUT); px(x, -3, 1, 1, GD); }
+      px(7, -1, 1, 1, R); break;
+  }
+}
+
+/* ---------- Tienda ---------- */
+let tiendaSel = "maki-directora";
+const PERSONAJES = () => [...AGENTS.map((a) => ({ id: a.id, nombre: a.nombre, breed: a.breed })), { id: "aquiles", nombre: "Aquiles", breed: null }];
+function previa(id, breed, acc) {
+  const c = document.createElement("canvas"); c.width = 23; c.height = 27; const g = c.getContext("2d");
+  if (breed) drawCatSprite(g, breed, 4, 10, { t: 0.4, acc: acc || null }); else { drawPerro(g, 4, 10); if (acc) drawAccesorio(g, acc, 4, 10, { dog: true }); }
+  return c;
+}
+function abrirTienda() {
+  const prev = G.fase; if (prev === "jugando") G.fase = "pausa";
+  const anterior = ultimaCapa;
+  mostrarCapa("🛍️ Tienda de skins", `<div id="tiendaBody"></div>`, prev === "jugando" ? "Volver al juego" : "Volver", () => {
+    if (prev === "jugando") { G.fase = "jugando"; ocultarCapa(); } else if (anterior) mostrarCapa(...anterior); else ocultarCapa();
+  }, true);
+  renderTienda();
+}
+function renderTienda() {
+  const body = document.getElementById("tiendaBody"); if (!body) return;
+  const pj = PERSONAJES().find((p) => p.id === tiendaSel);
+  body.innerHTML = `<p class="monedero">🪙 <b>${T.monedas}</b> monedas · <span class="nota">Se ganan entregando encargos (+1), juntas (+3), alertas de Aquiles (+2) y al cerrar cada día (+5). Se guardan en este navegador.</span></p>
+    <div class="personajes"></div><div class="skins"></div>`;
+  const cont = body.querySelector(".personajes");
+  for (const p of PERSONAJES()) {
+    const b = document.createElement("button"); b.type = "button"; b.className = "pj" + (p.id === tiendaSel ? " sel" : ""); b.title = p.nombre;
+    b.appendChild(previa(p.id, p.breed, skinDe(p.id))); const s = document.createElement("span"); s.textContent = p.nombre; b.appendChild(s);
+    b.addEventListener("click", () => { sfx("clic"); tiendaSel = p.id; renderTienda(); });
+    cont.appendChild(b);
+  }
+  const grid = body.querySelector(".skins");
+  for (const [k, sk] of Object.entries(SKINS)) {
+    const tiene = T.compradas.includes(k), puesto = skinDe(tiendaSel) === k, regalo = !tiene && esRegalo(k);
+    const card = document.createElement("div"); card.className = "skin" + (puesto ? " puesto" : "");
+    card.appendChild(previa(pj.id, pj.breed, k));
+    const accion = puesto ? "Quitar" : tiene ? `Ponérselo a ${pj.nombre}` : regalo ? "🎁 Recibir gratis" : `Comprar · 🪙 ${sk.precio}`;
+    const info = document.createElement("div");
+    info.innerHTML = `<b>${esc(sk.nombre)}</b><small>${tiene ? "Ya es tuyo" : regalo ? REGALO_TXT[sk.regalo] : sk.regalo ? REGALO_TXT[sk.regalo] + " · en su temporada" : "De pago"}</small>`;
+    const btn = document.createElement("button"); btn.type = "button"; btn.textContent = accion;
+    btn.disabled = !tiene && !regalo && T.monedas < sk.precio;
+    btn.addEventListener("click", () => {
+      if (puesto) delete T.equipadas[tiendaSel];
+      else if (tiene) T.equipadas[tiendaSel] = k;
+      else if (regalo) { T.compradas.push(k); T.equipadas[tiendaSel] = k; sfx("nivel"); }
+      else if (T.monedas >= sk.precio) { T.monedas -= sk.precio; T.compradas.push(k); T.equipadas[tiendaSel] = k; sfx("moneda"); }
+      guardarTienda(); actualizarMonedas(); renderTienda();
+    });
+    info.appendChild(btn); card.appendChild(info); grid.appendChild(card);
+  }
+}
+
+/* ---------- Temporadas festivas (decoración automática según la fecha de Lima) ---------- */
+const TEMAS = { normal: "Normal", navidad: "🎄 Navidad", anionuevo: "🎆 Año Nuevo", fiestaspatrias: "🇵🇪 Fiestas Patrias" };
+let TEMA_PREF = localStorage.getItem(TEMA_KEY) || "auto";
+function fechaLima() { const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Lima", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(new Date()).map((x) => [x.type, x.value])); return { a: +p.year, m: +p.month, d: +p.day }; }
+function temaPorFecha() {
+  const { m, d } = fechaLima();
+  if (m === 12 && d <= 26) return "navidad";
+  if ((m === 12 && d >= 27) || (m === 1 && d <= 6)) return "anionuevo";
+  if (m === 7 && d >= 20) return "fiestaspatrias";
+  return "normal";
+}
+const temaActual = () => TEMA_PREF === "auto" ? temaPorFecha() : TEMA_PREF;
+function anioNuevo() { const { a, m } = fechaLima(); return m === 12 ? a + 1 : a; }
+function aplicarTema() {
+  const t = temaActual();
+  document.body.className = "tema-" + t;
+  document.getElementById("temaSel").value = TEMA_PREF;
+  const extra = { navidad: " · 🎄 ¡Feliz Navidad!", anionuevo: ` · 🎆 ¡Feliz ${anioNuevo()}!`, fiestaspatrias: " · 🇵🇪 ¡Felices Fiestas Patrias!" }[t] || "";
+  document.getElementById("subTema").textContent = "Reparte cada encargo al gatito especialista correcto antes de que venza" + extra;
+  PARTICULAS.length = 0;
+}
+const PARTICULAS = [], FUEGOS = [];
+let proxFuego = 1;
+function guirnalda(g, x0, x1, y, t, colores, hoja) {
+  for (let x = x0, k = 0; x < x1; x += 6, k++) {
+    rect(g, x, y + (k % 2), 6, 1, hoja); rect(g, x, y + 1 + (k % 2), 6, 1, "rgba(0,0,0,.18)");
+    const c = colores[(k + Math.floor(t * 2)) % colores.length];
+    rect(g, x + 2, y + 2 + (k % 2), 2, 2, c);
+  }
+}
+function banderines(g, x0, x1, y) {
+  for (let x = x0, k = 0; x < x1 - 5; x += 6, k++) {
+    const c = k % 2 ? "#ffffff" : "#d0343c";
+    for (let i = 0; i < 4; i++) rect(g, x + i / 2 + 0.5, y + i, 5 - i, 1, c);
+  }
+  rect(g, x0, y - 1, x1 - x0, 1, "#5a4b78");
+}
+function arbolNavidad(g, x, by, t) {
+  rect(g, x - 2, by - 5, 4, 5, "#6b4226");
+  for (let i = 0; i < 4; i++) { const w = 20 - i * 5, y = by - 5 - i * 6; rect(g, x - w / 2 - 1, y - 7, w + 2, 8, OUT); rect(g, x - w / 2, y - 6, w, 6, i % 2 ? "#2f8a4a" : "#287a40"); }
+  const luces = [[-6, -9], [4, -10], [-3, -15], [5, -16], [-4, -21], [2, -22], [0, -27]];
+  luces.forEach(([dx, dy], i) => rect(g, x + dx, by + dy, 2, 2, ["#ff5a5a", "#f2c14e", "#6fa8ff", "#ffffff"][(i + Math.floor(t * 3)) % 4]));
+  rect(g, x - 2, by - 33, 5, 3, "#f2c14e"); rect(g, x, by - 35, 1, 7, "#f2c14e");
+  rect(g, x - 11, by - 5, 7, 5, OUT); rect(g, x - 10, by - 4, 5, 3, "#d32f3a"); rect(g, x - 8, by - 4, 1, 3, "#f2c14e");
+  rect(g, x + 5, by - 4, 6, 4, OUT); rect(g, x + 6, by - 3, 4, 2, "#6fa8ff"); rect(g, x + 7, by - 3, 1, 2, "#fff");
+}
+function drawTema(g, dt, t) {
+  const tema = temaActual(); if (tema === "normal") return;
+  const salas = Object.values(ROOMS).filter((r) => r.name);
+  for (const r of salas) {
+    if (tema === "navidad") guirnalda(g, r.x + 4, r.x + r.w - 4, r.y + 10, t, ["#ff5a5a", "#f2c14e", "#6fa8ff", "#ffffff"], "#2f8a4a");
+    else if (tema === "anionuevo") guirnalda(g, r.x + 4, r.x + r.w - 4, r.y + 10, t, ["#ffffff", "#ffe27a", "#f2c14e"], "#e8b923");
+    else if (tema === "fiestaspatrias") banderines(g, r.x + 4, r.x + r.w - 4, r.y + 11);
+  }
+  if (tema === "navidad") { arbolNavidad(g, 184, 186, t); arbolNavidad(g, 330, 316, t); }
+  if (tema === "anionuevo") {           // globos dorados y cartel del año
+    for (const [x, y, c] of [[182, 186, "#f2c14e"], [190, 180, "#ffffff"], [334, 312, "#f2c14e"]]) { rect(g, x - 3, y - 8, 7, 8, OUT); rect(g, x - 2, y - 7, 5, 6, c); rect(g, x, y, 1, 6, "#bbb"); }
+    const txt = "¡Feliz " + anioNuevo() + "!"; g.font = "bold 6px 'Trebuchet MS',sans-serif"; const w = g.measureText(txt).width + 8;
+    rect(g, 300 - w / 2, 194, w, 9, OUT); rect(g, 301 - w / 2, 195, w - 2, 7, "#f2c14e"); g.fillStyle = "#2b2433"; g.textBaseline = "middle"; g.fillText(txt, 304 - w / 2, 199);
+  }
+  if (tema === "fiestaspatrias") {
+    for (const [x, y] of [[160, 120], [352, 120], [160, 300], [352, 300]]) { rect(g, x, y - 12, 1, 14, "#5a4b78"); rect(g, x + 1, y - 12, 3, 6, "#d0343c"); rect(g, x + 4, y - 12, 3, 6, "#fff"); rect(g, x + 7, y - 12, 3, 6, "#d0343c"); }
+  }
+  if (reduceMotion) return;
+  // partículas: nieve, confeti
+  const max = tema === "navidad" ? 70 : 55;
+  while (PARTICULAS.length < max) PARTICULAS.push({ x: Math.random() * W, y: Math.random() * H, v: 8 + Math.random() * 14, f: Math.random() * 6, c: pick(tema === "navidad" ? ["#ffffff"] : tema === "anionuevo" ? ["#f2c14e", "#ffffff", "#6fa8ff", "#e8869a", "#5fcf8a"] : ["#d0343c", "#ffffff"]) });
+  for (const p of PARTICULAS) {
+    p.y += p.v * dt; p.x += Math.sin(t * 1.5 + p.f) * 6 * dt; if (p.y > H) { p.y = -2; p.x = Math.random() * W; }
+    g.globalAlpha = tema === "navidad" ? 0.8 : 0.9; g.fillStyle = p.c;
+    if (tema === "navidad") g.fillRect(p.x, p.y, 1.4, 1.4); else g.fillRect(p.x, p.y, Math.sin(t * 5 + p.f) > 0 ? 2 : 1, 1);
+  }
+  g.globalAlpha = 1;
+  if (tema === "anionuevo") {          // fuegos artificiales
+    proxFuego -= dt;
+    if (proxFuego <= 0) { proxFuego = 1.2 + Math.random() * 2; const x = 40 + Math.random() * (W - 80), y = 30 + Math.random() * 150, c = pick(["#f2c14e", "#ff5a5a", "#6fa8ff", "#5fcf8a", "#ffffff"]);
+      for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2; FUEGOS.push({ x, y, vx: Math.cos(a) * 34, vy: Math.sin(a) * 34, vida: 1.1, c }); } }
+    for (let i = FUEGOS.length - 1; i >= 0; i--) { const f = FUEGOS[i]; f.vida -= dt; if (f.vida <= 0) { FUEGOS.splice(i, 1); continue; }
+      f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 20 * dt; g.globalAlpha = Math.min(1, f.vida); g.fillStyle = f.c; g.fillRect(f.x, f.y, 1.5, 1.5); }
+    g.globalAlpha = 1;
+  }
+}
 
 /* ---------- Sonido (sintetizado en el navegador, sin archivos) ---------- */
 const MUTE_KEY = "oficinaIzumi.juego.mute";
@@ -1531,7 +1754,7 @@ function efectoTexto(catId, texto, color) {
   EFECTOS.push({ x: c.x, y: c.y - 22, texto, color, vida: 1.6, total: 1.6 });
 }
 function drawEfectos(g, dt) {
-  const tt = performance.now() / 1000; drawAlerta(g, tt); drawAquiles(g, tt);
+  const tt = performance.now() / 1000; drawTema(g, dt, tt); drawAlerta(g, tt); drawAquiles(g, tt);
   g.save(); g.font = "bold 8px ui-monospace,Menlo,Consolas,monospace"; g.textAlign = "center";
   for (let i = EFECTOS.length - 1; i >= 0; i--) {
     const e = EFECTOS[i]; e.vida -= dt; if (e.vida <= 0) { EFECTOS.splice(i, 1); continue; }
@@ -1608,10 +1831,10 @@ function empezarDia() {
   aviso(nuevos.length ? `Día ${G.dia}: ya puedes contratar a ${nuevos.map((a) => a.nombre).join(" y ")} en «Contratar gatitos».` : ritmo().pista ? `Día ${G.dia}: cada encargo muestra su área. ¡Aprende quién hace qué!` : `Día ${G.dia}: desde hoy los encargos ya no dicen el área.`, "");
 }
 function finDia() {
-  sfx("findia"); G.fase = "findia"; G.alerta = null; if (AQ.mision === "ir") AQ.mision = "volver"; for (const e of G.cola) if (e.junta) liberarJunta(e); G.cola = []; G.sel = null; guardarMejor(); renderPanel();
+  sfx("findia"); G.fase = "findia"; ganarMonedas(5); G.alerta = null; if (AQ.mision === "ir") AQ.mision = "volver"; for (const e of G.cola) if (e.junta) liberarJunta(e); G.cola = []; G.sel = null; guardarMejor(); renderPanel();
   mostrarCapa(`Fin del día ${G.dia}`, `
     <div class="resumen"><div><b>${G.diaEntregados}</b><small>Entregados</small></div><div><b>${G.diaVencidos}</b><small>Vencidos</small></div><div><b>${fmtSoles(G.diaMonedas)}</b><small>Ganado hoy</small></div></div>
-    <p>Reputación: <b>${G.reputacion}/100</b> · Caja total: <b>${fmtSoles(G.monedas)}</b></p>
+    <p>Reputación: <b>${G.reputacion}/100</b> · Caja total: <b>${fmtSoles(G.monedas)}</b> · Monedero: <b>🪙 ${T.monedas}</b> (+5 por cerrar el día)</p>
     <p class="nota">Mañana llegan más encargos y con menos tiempo${G.dia === 1 ? ", y ya no dirán el área" : ""}.${(() => { const c = TRABAJADORES.filter((a) => CONTRATOS[a.id] && !G.gatos[a.id].contratado && CONTRATOS[a.id].dia === G.dia + 1); return c.length ? ` Mañana podrás contratar a ${c.map((a) => a.nombre).join(" y ")}.` : ""; })()}</p>`,
     `Empezar el día ${G.dia + 1}`, () => { G.dia++; empezarDia(); });
   sincronizar();
@@ -1766,6 +1989,8 @@ cv.addEventListener("mousemove", (ev) => {
 });
 cv.addEventListener("mouseleave", () => tip.classList.remove("show"));
 cv.addEventListener("click", (ev) => { if (enCaja(ev, aquilesBounds()) || enCaja(ev, alertaBounds())) { enviarAquiles(); return; } const c = catAt(ev); if (c) asignar(c.id); });
+document.getElementById("btnTienda").addEventListener("click", () => { sfx("clic"); abrirTienda(); });
+document.getElementById("temaSel").addEventListener("change", (ev) => { TEMA_PREF = ev.target.value; try { localStorage.setItem(TEMA_KEY, TEMA_PREF); } catch {} aplicarTema(); });
 document.getElementById("btnAquiles").addEventListener("click", () => { sfx("clic"); enviarAquiles(); });
 document.getElementById("btnDudasAq").addEventListener("click", () => { sfx("clic"); abrirDudas("aquiles"); });
 document.addEventListener("keydown", (ev) => {
@@ -1792,6 +2017,7 @@ const AYUDA = `<ol class="reglas">
   <li><b>Contrata más gatitos</b> con lo que ganas: cada uno trae una función nueva y sus encargos. Se desbloquean con los días.</li>
   <li>Cada entrega da experiencia: los gatitos <b>suben de nivel</b> (hasta el 5), trabajan más rápido, ganan energía y desbloquean <b>dudas reales</b> de su área (botón ❓).</li>
   <li><b>Aquiles</b> 🐕, el Schnauzer vigilante, patrulla la oficina. Cuando salte una alerta de seguridad, haz clic en él para que corra a resolverla.</li>
+  <li>Con tus <b>🪙 monedas</b> compras <b>skins</b> en la Tienda 🛍️ (algunas son regalo). La oficina se <b>decora sola</b> en Navidad, Año Nuevo y Fiestas Patrias.</li>
   <li>Cada gatito tiene <b>energía</b> (3 al inicio): después de 3 entregas se va a la cafetería a recargar.</li>
   <li>El día 1 los encargos dicen su área. Desde el día 2 tendrás que saber quién hace qué.</li>
   <li>Si la reputación llega a 0, pierdes. Pausa con P o Esc; silencia con M o el botón 🔊.</li></ol>`;
@@ -1805,12 +2031,12 @@ function tickClock() {
 drawCatSprite(document.getElementById("logoCat").getContext("2d"), "maki", 1, 1, { t: 0.4 });
 buildBackground();
 buildProps();
-resetEquipo(); dibujarAvatarPerro();
+resetEquipo(); dibujarAvatarPerro(); aplicarTema(); actualizarMonedas();
 sincronizar(); renderPanel(); renderMensaje();
 requestAnimationFrame(frame);
 requestAnimationFrame(tickJuego);
 tickClock(); setInterval(tickClock, 20000);
-mostrarCapa("Oficina de Izumi: el juego de encargos", `<p>Eres <b>Maki</b>, la directora. Reparte cada encargo al gatito especialista correcto antes de que se acabe el tiempo.</p>${AYUDA}`, "Empezar el día 1", empezarDia);
+mostrarCapa("Oficina de Izumi: el juego de encargos", `${(() => { const r = Object.keys(SKINS).find((k) => SKINS[k].regalo === temaActual() && !T.compradas.includes(k)); return r ? `<p class="regalo">🎁 ${REGALO_TXT[SKINS[r].regalo]}: <b>${SKINS[r].nombre}</b> gratis en la Tienda.</p>` : ""; })()}<p>Eres <b>Maki</b>, la directora. Reparte cada encargo al gatito especialista correcto antes de que se acabe el tiempo.</p>${AYUDA}`, "Empezar el día 1", empezarDia);
 </script>
 </body>
 </html>
