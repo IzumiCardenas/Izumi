@@ -109,6 +109,7 @@
       <span><i class="dot" style="background:var(--reunion)"></i>Reunión (Sala de Juntas)</span>
       <span><i class="dot" style="background:var(--cafeteria)"></i>Cafetería</span>
       <span><i class="dot" style="background:var(--descansando)"></i>Descansando (Cat Lounge)</span>
+      <span>🐕 Aquiles, el Schnauzer vigilante, patrulla los pasillos</span>
     </div>
   </section>
 
@@ -1032,9 +1033,40 @@ function frame(now) {
   items.sort((a, b) => a.k - b.k).forEach((it) => it.d());
   drawSigns(ctx);
   drawOverlay(ctx, t);
+  if (typeof oficinaAquiles === "function") oficinaAquiles(ctx, dt, t);
   const h = limaHour();
   if (h >= 19 || h < 6) { ctx.fillStyle = "rgba(20,20,70,.16)"; ctx.fillRect(0, 0, W, H); }
   requestAnimationFrame(frame);
+}
+
+/* =========================================================
+   AQUILES: Schnauzer vigilante que patrulla los pasillos
+   ========================================================= */
+const PERRO = [
+  "..OO.......OO..", ".ODDO.....ODDO.", ".ODDGOOOOOGDDO.", ".ODGGGGGGGGGDO.", "..OGGGGGGGGGO..", "..OWWWGGGWWWO..",
+  "..OGKGGGGGKGO..", "..OGGGWWWGGGO..", "..OGGWWNWWGGO..", "..OGWWWWWWWGO..", "...OWWWWWWWO...", "..ORRRRYRRRRO..",
+  "..OGGGWWWGGGO..", "..OGGGWWWGGGO..", "..OWWGGGGGWWO..", "...OOOOOOOOO...",
+];
+const PERRO_COL = { O: OUT, D: "#2e313b", G: "#5b5f6b", W: "#f4f5f8", K: "#101016", N: "#101016", R: "#d0343c", Y: "#f2c14e" };
+function drawPerro(g, ox, oy, step) {
+  ox = Math.round(ox); oy = Math.round(oy);
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 15; x++) {
+    const ch = PERRO[y][x]; if (ch === ".") continue;
+    const dy = step && y === 14 && ch === "W" && ((step === 1) === (x < 7)) ? -1 : 0;
+    g.fillStyle = ch === "G" && (x * 7 + y * 3) % 5 === 0 ? "#7d818c" : PERRO_COL[ch];
+    g.fillRect(ox + x, oy + y + dy, 1, 1);
+  }
+}
+const AQUILES = { x: 160, y: 30, wp: 0, walkT: 0 };
+const RONDA = [[160, 30], [160, 384], [256, 388], [352, 384], [352, 30], [352, 194], [256, 194], [160, 194]];
+function oficinaAquiles(g, dt, t) {
+  const p = RONDA[(AQUILES.wp + 1) % RONDA.length], dx = p[0] - AQUILES.x, dy = p[1] - AQUILES.y, d = Math.hypot(dx, dy), step = 24 * (reduceMotion ? 0 : dt);
+  if (d <= step) { AQUILES.x = p[0]; AQUILES.y = p[1]; AQUILES.wp = (AQUILES.wp + 1) % RONDA.length; } else { AQUILES.x += dx / d * step; AQUILES.y += dy / d * step; }
+  AQUILES.walkT += dt;
+  const x = Math.round(AQUILES.x), y = Math.round(AQUILES.y), st = reduceMotion ? 0 : (((AQUILES.walkT * 7) | 0) % 2 ? 1 : 2);
+  g.fillStyle = "rgba(20,10,30,.25)"; g.fillRect(x - 6, y - 1, 12, 2);
+  drawPerro(g, x - 7, y - 16 + (st === 1 ? -1 : 0), st);
+  nameTag(g, x, y - 19, "Aquiles", "#f2c14e");
 }
 
 /* =========================================================

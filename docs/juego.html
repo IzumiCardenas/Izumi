@@ -1129,6 +1129,7 @@ function frame(now) {
   drawSigns(ctx);
   drawOverlay(ctx, t);
   if (typeof drawEfectos === "function") drawEfectos(ctx, dt);
+  if (typeof oficinaAquiles === "function") oficinaAquiles(ctx, dt, t);
   const h = limaHour();
   if (h >= 19 || h < 6) { ctx.fillStyle = "rgba(20,20,70,.16)"; ctx.fillRect(0, 0, W, H); }
   requestAnimationFrame(frame);
@@ -1432,13 +1433,13 @@ const PERRO = [
   "..OWWGGGGGWWO..",
   "...OOOOOOOOO...",
 ];
-const PERRO_COL = { O: OUT, D: "#4b4f5c", G: "#8d919c", W: "#eceef2", K: "#15151c", N: "#15151c", R: "#d0343c", Y: "#f2c14e" };
+const PERRO_COL = { O: OUT, D: "#2e313b", G: "#5b5f6b", W: "#f4f5f8", K: "#15151c", N: "#15151c", R: "#d0343c", Y: "#f2c14e" };
 function drawPerro(g, ox, oy, o = {}) {
   ox = Math.round(ox); oy = Math.round(oy);
   for (let y = 0; y < 16; y++) for (let x = 0; x < 15; x++) {
     const ch = PERRO[y][x]; if (ch === ".") continue;
     let dy = 0; if (o.step && y === 14 && ch === "W") dy = (o.step === 1) === (x < 7) ? -1 : 0;
-    g.fillStyle = (ch === "G" && (x * 7 + y * 3) % 5 === 0) ? "#6f737e" : PERRO_COL[ch];   // pelaje sal y pimienta
+    g.fillStyle = (ch === "G" && (x * 7 + y * 3) % 5 === 0) ? "#7d818c" : PERRO_COL[ch];   // pelaje sal y pimienta
     g.fillRect(ox + x, oy + y + dy, 1, 1);
   }
   if (o.boca) { g.fillStyle = "#7a2030"; g.fillRect(ox + 6, oy + 10, 3, 1); }
