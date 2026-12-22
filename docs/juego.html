@@ -115,6 +115,24 @@
   .encargo.junta button{background:#222a40;border-color:#3b4f7a}
   .encargo.junta.sel button{border-color:var(--reunion);background:#27324d}
   .chips{font-size:11.5px;color:#a9c8ff}
+  .row2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:3px}
+  .nivel{font-size:11.5px;color:#a9c8ff}
+  button.duda{font-size:11.5px;padding:2px 8px;margin-left:auto}
+  .candidato.bloq{opacity:.6}
+  button.contratar{font-size:12px;padding:4px 10px;background:#2f4a3a;border-color:#4d7a5e}
+  button.contratar:disabled,#btnAquiles:disabled{opacity:.5;cursor:not-allowed}
+  .falta{font-size:11.5px;color:var(--muted)}
+  .aq{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center}
+  #btnAquiles{font-size:12px;padding:4px 10px}
+  .vigilancia.alerta{border-color:#b84848;animation:alertaCard 1s infinite}
+  @keyframes alertaCard{50%{box-shadow:0 0 0 3px rgba(232,90,90,.45)}}
+  .vigilancia .plazo span{background:#e86a6a}
+  .dudas{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow:auto;margin:8px 0}
+  .dudas details{background:var(--bg2);border-radius:10px;padding:8px 10px}
+  .dudas summary{cursor:pointer;font-weight:650}
+  .dudas p{margin:8px 0 2px;color:#d9d2e8;font-size:13px}
+  .bloqueada{background:var(--bg2);border-radius:10px;padding:8px 10px;color:var(--muted)}
+  @media (prefers-reduced-motion:reduce){ .vigilancia.alerta{animation:none} }
   a.btnlink{font-size:13px;color:var(--text);text-decoration:none;background:var(--card2);border:1px solid #4a4166;padding:7px 12px;border-radius:999px}
 </style>
 </head>
@@ -165,9 +183,20 @@
       <div class="card-h"><h2>Bandeja de encargos</h2><span class="meta">1–6 para elegir</span></div>
       <ol class="bandeja" id="bandeja"></ol>
     </section>
+    <section class="card vigilancia" id="cardVigilancia">
+      <div class="card-h"><h2>Vigilancia</h2><span class="meta" id="aqNivel"></span></div>
+      <div class="aq"><div class="avatar"><canvas id="aqAvatar" width="19" height="17"></canvas></div>
+        <div style="min-width:0"><div class="name">Aquiles <span class="breed">· Schnauzer · único perro de la oficina</span></div>
+        <div class="task" id="aqEstado">Patrullando los pasillos</div><div class="plazo"><span id="aqBarra"></span></div>
+        <div class="row2"><button id="btnAquiles" type="button">🐕 Enviar a Aquiles</button><button class="duda" id="btnDudasAq" type="button">❓ Dudas</button></div></div></div>
+    </section>
     <section class="card">
       <div class="card-h"><h2>Tu equipo</h2></div>
       <ul class="team" id="equipo"></ul>
+    </section>
+    <section class="card" id="cardContratar">
+      <div class="card-h"><h2>Contratar gatitos</h2><span class="meta">según la función que necesites</span></div>
+      <ul class="team" id="candidatos"></ul>
     </section>
   </aside>
 </main>
@@ -956,7 +985,8 @@ class Cat {
   }
 }
 
-const cats = AGENTS.map((a, i) => new Cat(a, i));
+const TODOS_GATOS = AGENTS.map((a, i) => new Cat(a, i));
+const cats = TODOS_GATOS.slice();
 
 /* ---------- Capas superiores: patitas tecleando, café, Zzz, burbujas ---------- */
 function drawOverlay(g, t) {
@@ -1138,17 +1168,18 @@ const fmtSoles = (n) => "S/ " + n.toLocaleString("es-PE");
 function nuevoEncargo() {
   const r = ritmo();
   if (G.cola.length >= 6) { cambiarRep(-3); aviso("Un cliente se cansó de esperar: la bandeja está llena.", "mal"); return; }
-  const quiereJunta = G.dia === 1 ? (!G.juntaDia1 && G.tiempoDia > 35) : Math.random() < 0.2;
+  const posibles = JUNTAS.filter((j) => j.areas.every((id) => G.gatos[id].contratado));
+  const quiereJunta = posibles.length && (G.dia === 1 ? (!G.juntaDia1 && G.tiempoDia > 35) : Math.random() < 0.2);
   if (quiereJunta) {
     G.juntaDia1 = true;
-    const j = pick(JUNTAS), plazo = Math.round(r.plazo * 1.7);
+    const j = pick(posibles), plazo = Math.round(r.plazo * 1.7);
     G.cola.push({ id: G.siguienteId++, junta: true, area: null, areas: j.areas.slice(), asignados: [], titulo: j.titulo, cliente: pick(CLIENTES),
       plazo, restante: plazo, pago: 70 * j.areas.length + Math.floor(Math.random() * 5) * 10 });
     sfx("llega"); setTimeout(() => sfx("llega"), 180);
     if (!G.vioJunta) { G.vioJunta = true; aviso(`👥 ¡Llegó una junta! Necesita ${j.areas.length} gatitos a la vez.`, ""); }
     return;
   }
-  const area = pick(TRABAJADORES);
+  const area = pick(contratados());
   G.cola.push({ id: G.siguienteId++, area: area.id, titulo: pick(ENCARGOS[area.id]), cliente: pick(CLIENTES),
     plazo: r.plazo, restante: r.plazo, pago: 40 + Math.floor(Math.random() * 9) * 10 });
   sfx("llega");
@@ -1176,7 +1207,8 @@ function asignar(catId) {
   }
   const r = ritmo();
   G.cola = G.cola.filter((e) => e !== enc); G.sel = null;
-  Object.assign(g, { estado: "trabajando", restante: r.trabajo, total: r.trabajo, encargo: enc, bonus: enc.restante / enc.plazo > 0.5 });
+  const dur = r.trabajo * velocidad(catId);
+  Object.assign(g, { estado: "trabajando", restante: dur, total: dur, encargo: enc, bonus: enc.restante / enc.plazo > 0.5 });
   aviso(`${ag.nombre} empezó: ${enc.titulo}.`, "bien"); sfx("asigna"); efectoTexto(catId, "¡Voy!", "#bff5d3");
   seleccionarGato(catId); sincronizar();
 }
@@ -1207,6 +1239,7 @@ function entregarJunta(enc) {
     if (g.energia <= 0) { g.estado = "cafe"; g.restante = 9; g.total = 9; cansados.push(AGENTS.find((a) => a.id === id).nombre); } else g.estado = "libre";
   }
   efectoTexto(enc.asignados[0], "+" + fmtSoles(pago), "#ffd29a");
+  for (const id of enc.asignados) ganarXp(id, 2);
   aviso(`👥 Junta terminada: «${enc.titulo}» para ${enc.cliente}: +${fmtSoles(pago)}${enc.bonus ? " (¡rápido!)" : ""}.` + (cansados.length ? ` ${cansados.join(" y ")} se fue a la cafetería.` : ""), "bien");
   if (cansados.length) setTimeout(() => sfx("cafe"), 500);
   sincronizar();
@@ -1223,8 +1256,238 @@ function entregar(catId) {
   g.energia--; g.encargo = null;
   if (g.energia <= 0) { setTimeout(() => sfx("cafe"), 350); g.estado = "cafe"; g.restante = 9; g.total = 9; aviso(`${ag.nombre} entregó (+${fmtSoles(pago)}) y se fue a la cafetería.`, "bien"); }
   else { g.estado = "libre"; aviso(`${ag.nombre} entregó «${enc.titulo}» a ${enc.cliente}: +${fmtSoles(pago)}${g.bonus ? " (¡rápido!)" : ""}.`, "bien"); }
+  ganarXp(catId, 1);
   sincronizar();
 }
+
+/* =========================================================
+   CONTRATACIONES, NIVELES, DUDAS Y AQUILES (vigilante)
+   ========================================================= */
+const INICIALES = ["especialista-planillas", "especialista-talento", "especialista-marketing", "especialista-diseno"];
+const CONTRATOS = {
+  "especialista-legal-comercial": { dia: 2, costo: 200, funcion: "Contratos, cotizaciones y políticas internas" },
+  "analista-datos": { dia: 2, costo: 200, funcion: "Excel, Power BI y reportes automáticos" },
+  "coordinador-idiomas": { dia: 3, costo: 350, funcion: "Traducciones al chino y al inglés" },
+  "especialista-audio": { dia: 3, costo: 350, funcion: "Locución, música y sonido para videos" },
+};
+const UMBRALES = [0, 3, 7, 12, 18];          // entregas acumuladas para llegar a los niveles 1–5
+const NIVEL_MAX = UMBRALES.length;
+const nivelDe = (xp) => { let n = 1; for (let i = 1; i < UMBRALES.length; i++) if (xp >= UMBRALES[i]) n = i + 1; return n; };
+const nivel = (id) => nivelDe(G.gatos[id].xp || 0);
+const energiaMax = (id) => { const n = nivel(id); return 3 + (n >= 3 ? 1 : 0) + (n >= 5 ? 1 : 0); };
+const velocidad = (id) => 1 - 0.1 * (nivel(id) - 1);
+const contratados = () => TRABAJADORES.filter((a) => G.gatos[a.id].contratado);
+const nombreDe = (id) => id === "aquiles" ? "Aquiles" : AGENTS.find((a) => a.id === id).nombre;
+
+function refrescarVisibles() {
+  cats.length = 0;
+  for (const c of TODOS_GATOS) if (c.id === "maki-directora" || G.gatos[c.id].contratado) cats.push(c);
+}
+function resetEquipo() {
+  for (const a of TRABAJADORES) Object.assign(G.gatos[a.id], { contratado: INICIALES.includes(a.id), xp: 0, estado: "libre", encargo: null, energia: 3 });
+  Object.assign(AQ, { xp: 0, mision: null, ladra: 0 }); G.alerta = null;
+  refrescarVisibles();
+}
+function contratar(id) {
+  const k = CONTRATOS[id], g = G.gatos[id];
+  if (!k || g.contratado || G.dia < k.dia || G.monedas < k.costo) return;
+  G.monedas -= k.costo; Object.assign(g, { contratado: true, xp: 0, estado: "libre", encargo: null, energia: energiaMax(id) });
+  refrescarVisibles(); sincronizar();
+  sfx("nivel"); setTimeout(() => efectoTexto(id, "¡Hola, equipo!", "#bff5d3"), 400);
+  aviso(`🎉 Contrataste a ${nombreDe(id)}. Desde ahora llegan encargos de ${AGENTS.find((a) => a.id === id).sala}.`, "bien");
+  renderPanel();
+}
+function ganarXp(id, cant) {
+  const obj = id === "aquiles" ? AQ : G.gatos[id];
+  const antes = nivelDe(obj.xp || 0), emax = id === "aquiles" ? 0 : energiaMax(id);
+  obj.xp = (obj.xp || 0) + cant;
+  const ahora = nivelDe(obj.xp);
+  if (ahora <= antes) return;
+  let extra = "";
+  if (id !== "aquiles" && energiaMax(id) > emax) { extra = " y +1 de energía"; if (obj.estado !== "cafe") obj.energia++; }
+  setTimeout(() => {
+    sfx("nivel"); if (id === "aquiles") EFECTOS.push({ x: AQ.x, y: AQ.y - 22, texto: `¡Nivel ${ahora}!`, color: "#a9c8ff", vida: 1.6, total: 1.6 }); else efectoTexto(id, `¡Nivel ${ahora}!`, "#a9c8ff");
+    aviso(`⭐ ${nombreDe(id)} subió a nivel ${ahora}: ${id === "aquiles" ? "corre más rápido" : "trabaja más rápido" + extra} y desbloqueó una nueva duda (botón ❓).`, "bien");
+  }, 1300);
+}
+
+/* ---------- Dudas reales por área (se desbloquean por nivel) ---------- */
+const DUDAS = {
+  "especialista-planillas": [
+    ["¿Cuándo se paga la gratificación?", "En julio (Fiestas Patrias) y en diciembre (Navidad), dentro de la primera quincena. Equivale a una remuneración por semestre completo; si el semestre está incompleto, se paga proporcional por meses completos. Además se paga una bonificación extraordinaria igual al aporte a EsSalud (9 %). En la pequeña empresa (REMYPE) corresponde media remuneración y en la microempresa no corresponde. Base: Ley N.° 27735 y Ley N.° 30334."],
+    ["¿Cuándo se deposita la CTS?", "Dos veces al año: hasta el 15 de mayo y hasta el 15 de noviembre. Por cada semestre se deposita aproximadamente medio sueldo, calculado con la remuneración computable (incluye 1/6 de la gratificación). En la pequeña empresa son 15 remuneraciones diarias por año y en la microempresa no corresponde. Base: TUO de la Ley de CTS, D.S. N.° 001-97-TR."],
+    ["¿Cómo se pagan las horas extras?", "La jornada máxima es de 8 horas diarias o 48 semanales. Las horas extras son voluntarias y se pagan con una sobretasa mínima de 25 % por las dos primeras horas y 35 % por las siguientes. Por acuerdo escrito pueden compensarse con descanso. Base: TUO del D. Leg. N.° 854, D.S. N.° 007-2002-TR."],
+    ["¿Cuántos días de vacaciones corresponden?", "En el régimen general, 30 días calendario por cada año completo de servicios, si se cumple el récord vacacional. En la micro y pequeña empresa (REMYPE), 15 días calendario por año. Base: D. Leg. N.° 713 y TUO de la Ley MYPE, D.S. N.° 013-2013-PRODUCE."],
+  ],
+  "especialista-talento": [
+    ["¿Cuánto dura el periodo de prueba?", "Tres meses en general. Puede ampliarse por escrito hasta 6 meses para trabajadores calificados o de confianza, y hasta 1 año para personal de dirección. Superado el periodo de prueba, el trabajador queda protegido contra el despido arbitrario. Base: art. 10 del TUO del D. Leg. N.° 728, D.S. N.° 003-97-TR."],
+    ["¿Qué no debo preguntar en una entrevista?", "Nada que no tenga relación con el puesto y pueda discriminar: estado civil, embarazo o planes de tener hijos, religión, opinión política, origen, condición económica o afiliación sindical. Esos requisitos tampoco pueden ir en el aviso. Base: Ley N.° 26772 y su reglamento."],
+    ["¿Qué debe tener el legajo de un trabajador?", "No hay una lista única en una sola norma, pero lo recomendable es: contrato firmado, copia de DNI, CV y certificados, constancia de alta en T-Registro, elección del sistema de pensiones, boletas firmadas, constancias de inducción y capacitación en seguridad y salud, y memorándums. Guárdalo con acceso restringido: contiene datos personales (Ley N.° 29733)."],
+    ["¿Qué es un onboarding 30-60-90?", "Un plan de bienvenida en tres etapas: en los primeros 30 días la persona aprende (procesos, herramientas, equipo); a los 60 empieza a aportar con tareas propias; a los 90 trabaja con autonomía y se evalúa su avance. Asígnale un compañero guía y reuniones cortas de seguimiento."],
+  ],
+  "especialista-legal-comercial": [
+    ["¿Planilla o recibo por honorarios?", "Depende de cómo se trabaja, no del nombre del contrato. Si hay prestación personal, pago periódico y subordinación (horario, órdenes, control), se presume una relación laboral y corresponden planilla y beneficios. La locación de servicios (recibo por honorarios) es para trabajos autónomos, sin subordinación. Base: art. 4 del TUO del D. Leg. N.° 728 y arts. 1764 y siguientes del Código Civil."],
+    ["¿Qué es un contrato sujeto a modalidad?", "Un contrato temporal con una causa objetiva: inicio de actividad, necesidades del mercado, obra o servicio específico, suplencia, temporada, entre otros. Debe ser por escrito e indicar la causa y la duración; si se simula o se exceden los plazos, se considera a plazo indeterminado. En conjunto no puede superar 5 años. Base: arts. 53 a 83 del TUO del D. Leg. N.° 728."],
+    ["¿Qué debe tener una cotización?", "Datos de ambas partes, alcance del servicio, entregables, plazos, precio (indicando si incluye o no el IGV, hoy 18 %), forma de pago, vigencia de la oferta y cómo se manejan los cambios. Si el cliente la acepta por escrito, sirve de base para el contrato."],
+    ["¿Es obligatorio el Reglamento Interno de Trabajo?", "Es obligatorio para empleadores con más de 100 trabajadores y recomendable para los demás. Recoge las reglas de la empresa: horarios, permisos, faltas y sanciones, seguridad, entre otras. Base: D.S. N.° 039-91-TR."],
+  ],
+  "especialista-marketing": [
+    ["¿Cuánto debe durar un Reel o TikTok?", "Para anuncios, entre 15 y 30 segundos funciona bien. Lo decisivo son los primeros 3 segundos: ahí la gente decide si se queda. Cierra con una sola llamada a la acción clara, por ejemplo «Escríbenos al WhatsApp». (Recomendación práctica, no una regla de la plataforma.)"],
+    ["¿Qué es un «gancho»?", "La primera frase o imagen del video que detiene el scroll: una pregunta («¿Compras por unidad o por mayor?»), un dato sorprendente o un antes y después. Si el gancho falla, el resto del video no se ve."],
+    ["¿Qué debe tener un aviso de empleo?", "Puesto, funciones principales, requisitos reales, lugar, horario y cómo postular. Evita requisitos discriminatorios (edad, sexo, estado civil, apariencia) sin justificación objetiva: los prohíbe la Ley N.° 26772."],
+    ["¿Cada cuánto debo publicar?", "Más vale constante que mucho: 3 o 4 publicaciones por semana sostenidas en un calendario rinden más que 10 en una semana y nada en la siguiente. Revisa qué publicaciones trajeron mensajes o ventas y repite ese formato."],
+  ],
+  "especialista-diseno": [
+    ["¿Qué medidas uso para redes?", "Reels, TikTok e historias: 1080 × 1920 px (vertical 9:16). Publicación de feed: 1080 × 1350 px (4:5) o 1080 × 1080 px (cuadrada). En los verticales deja libres los márgenes de arriba y abajo: ahí la app pone botones y textos."],
+    ["¿Cómo sé si un texto se lee bien?", "Mide el contraste con el fondo: el texto normal necesita al menos 4.5:1 y el texto grande 3:1 (pauta WCAG 2.1, nivel AA). Texto blanco sobre amarillo casi nunca lo cumple."],
+    ["¿Cuántas tipografías uso en una pieza?", "Dos como máximo: una para títulos y otra para textos. Para jerarquizar, juega con tamaños y grosores en lugar de sumar fuentes."],
+    ["¿Cómo preparo un flyer para imprenta?", "Trabaja a 300 ppp, en color CMYK, con 3 mm de sangrado por lado y los textos importantes al menos a 5 mm del borde. Entrega un PDF para imprenta."],
+  ],
+  "analista-datos": [
+    ["¿BUSCARV o BUSCARX?", "BUSCARX es mejor si tienes Excel 365 o 2021: busca a la izquierda o a la derecha, no se rompe si insertas columnas y te deja indicar qué mostrar si no encuentra el dato. Ejemplo: =BUSCARX(A2; Codigos; Precios; \"No existe\")."],
+    ["¿Qué es Power Query?", "La herramienta de Excel y Power BI para importar y limpiar datos (quitar filas vacías, separar columnas, unir tablas) con pasos que se repiten solos cada vez que actualizas. Está en Datos › Obtener datos."],
+    ["¿Qué es una medida DAX?", "Un cálculo de Power BI que se recalcula según los filtros del reporte. Ejemplo: Ventas Totales = SUM(Ventas[Monto]). Úsalas para totales y porcentajes en lugar de columnas calculadas."],
+    ["¿Cómo hago una tabla dinámica sin errores?", "Primero convierte tus datos en tabla (Ctrl + T), sin filas ni columnas vacías y con un título por columna. Luego Insertar › Tabla dinámica y arrastra los campos a Filas, Columnas y Valores."],
+  ],
+  "coordinador-idiomas": [
+    ["¿Chino simplificado o tradicional?", "Simplificado para China continental y Singapur; tradicional para Taiwán, Hong Kong y Macao. Si el cliente trabaja con proveedores de China continental, usa simplificado."],
+    ["¿Por qué hacer un glosario antes de traducir?", "Porque un mismo término puede traducirse de varias formas. El glosario fija cómo se dirá cada palabra clave (por ejemplo «planilla», «gratificación» o el nombre de un producto) para que todos los documentos del cliente digan lo mismo."],
+    ["¿Necesito una traducción oficial?", "Para trámites ante entidades públicas peruanas suele pedirse una traducción oficial (hecha por un traductor público juramentado) o una certificada por traductor colegiado. Antes de encargarla, confirma qué tipo acepta la entidad."],
+    ["¿Unas palabras útiles en chino?", "你好 (nǐ hǎo) = hola · 谢谢 (xièxie) = gracias · 合同 (hétong) = contrato · 价格 (jiàgé) = precio. Para documentos formales, pide que un nativo revise la traducción."],
+  ],
+  "especialista-audio": [
+    ["¿A qué volumen subo un video a redes?", "Una referencia común es −14 LUFS integrados, con picos que no pasen de −1 dBTP. Así el video no suena bajito ni se distorsiona cuando la plataforma ajusta el volumen."],
+    ["¿Puedo usar cualquier canción?", "No. La música tiene derechos de autor: usar una canción comercial sin licencia puede hacer que silencien o bajen tu video. Usa la biblioteca de la propia red social o música con licencia. Base: D. Leg. N.° 822, Ley sobre el Derecho de Autor."],
+    ["¿Cómo grabo una voz limpia sin estudio?", "Graba en un ambiente con cortinas, muebles o ropa que absorban el eco, con el micrófono a un palmo de la boca y un filtro antipop. Haz una prueba de 10 segundos antes de grabar todo."],
+    ["¿Puedo usar voces generadas con IA?", "Sí, con licencia comercial de la herramienta y sin clonar la voz de una persona real sin su autorización por escrito. Si la plataforma lo pide, marca el video como contenido generado con IA."],
+  ],
+  aquiles: [
+    ["¿Qué protege la Ley de Datos Personales?", "Los datos de las personas: nombres, DNI, teléfonos, sueldos, datos de salud. En general, para usarlos se necesita su consentimiento, usarlos solo para la finalidad informada y protegerlos con medidas de seguridad. Base: Ley N.° 29733 y su reglamento."],
+    ["¿Qué hago con un correo sospechoso?", "No hagas clic en enlaces ni descargues adjuntos. Revisa el remitente real, desconfía de la urgencia («tu cuenta se bloqueará hoy») y nunca envíes contraseñas por correo. Si dudas, confirma por otro canal con quien supuestamente lo envió."],
+    ["¿Cómo debe ser una buena contraseña?", "Larga (una frase de 12 caracteres o más), distinta para cada servicio y guardada en un gestor de contraseñas. Activa la verificación en dos pasos en el correo, el banco y las redes."],
+    ["¿Puedo usar datos de un cliente para otro?", "No. Cada cliente tiene su carpeta y su información no se cruza con la de otro: ni bases de datos, ni tarifas, ni nombres de trabajadores. Es la regla de aislamiento de la oficina."],
+  ],
+};
+function dibujarAvatarPerro() { const c = document.getElementById("aqAvatar"); drawPerro(c.getContext("2d"), 2, 0); }
+function abrirDudas(id) {
+  const n = id === "aquiles" ? nivelDe(AQ.xp) : nivel(id);
+  const lista = DUDAS[id].map(([q, r], i) => i < n
+    ? `<details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`
+    : `<div class="bloqueada">🔒 ${esc(q)} <small>· nivel ${i + 1}</small></div>`).join("");
+  capaInfo(`❓ Dudas para ${nombreDe(id)} · nivel ${n}`, `<div class="dudas">${lista}</div><p class="nota">Información general de referencia (Perú). Verifica la vigencia de normas y montos (RMV, UIT, tasas) y, para un caso concreto, consulta a un profesional.</p>`);
+}
+let ultimaCapa = null;
+function capaInfo(titulo, html) {
+  const prev = G.fase; if (prev === "jugando") G.fase = "pausa";
+  const previa = ultimaCapa;
+  mostrarCapa(titulo, html, prev === "jugando" ? "Volver al juego" : "Volver", () => {
+    if (prev === "jugando") { G.fase = "jugando"; ocultarCapa(); }
+    else if (previa) mostrarCapa(...previa); else ocultarCapa();
+  }, true);
+}
+
+/* ---------- Aquiles, el Schnauzer vigilante ---------- */
+const PERRO = [
+  "..OO.......OO..",
+  ".ODDO.....ODDO.",
+  ".ODDGOOOOOGDDO.",
+  ".ODGGGGGGGGGDO.",
+  "..OGGGGGGGGGO..",
+  "..OWWWGGGWWWO..",
+  "..OGKGGGGGKGO..",
+  "..OGGGWWWGGGO..",
+  "..OGGWWNWWGGO..",
+  "..OGWWWWWWWGO..",
+  "...OWWWWWWWO...",
+  "..ORRRRYRRRRO..",
+  "..OGGGWWWGGGO..",
+  "..OGGGWWWGGGO..",
+  "..OWWGGGGGWWO..",
+  "...OOOOOOOOO...",
+];
+const PERRO_COL = { O: OUT, D: "#4b4f5c", G: "#8d919c", W: "#eceef2", K: "#15151c", N: "#15151c", R: "#d0343c", Y: "#f2c14e" };
+function drawPerro(g, ox, oy, o = {}) {
+  ox = Math.round(ox); oy = Math.round(oy);
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 15; x++) {
+    const ch = PERRO[y][x]; if (ch === ".") continue;
+    let dy = 0; if (o.step && y === 14 && ch === "W") dy = (o.step === 1) === (x < 7) ? -1 : 0;
+    g.fillStyle = (ch === "G" && (x * 7 + y * 3) % 5 === 0) ? "#6f737e" : PERRO_COL[ch];   // pelaje sal y pimienta
+    g.fillRect(ox + x, oy + y + dy, 1, 1);
+  }
+  if (o.boca) { g.fillStyle = "#7a2030"; g.fillRect(ox + 6, oy + 10, 3, 1); }
+}
+const AQ = { x: 160, y: 30, path: [], wp: 0, walkT: 0, xp: 0, mision: null, ladra: 0 };
+const RONDA = [[160, 30], [160, 384], [256, 388], [352, 384], [352, 30], [352, 194], [256, 194], [160, 194]];
+function nodoCercano(x, y) { let best = null, bd = 1e9; for (const [id, p] of Object.entries(NODES)) { const d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = id; } } return best; }
+function rutaA(x, y) { return shortestPath(nodoCercano(AQ.x, AQ.y), nodoCercano(x, y)).map((id) => ({ ...NODES[id] })).concat([{ x, y }]); }
+function updateAquiles(dt) {
+  if (AQ.ladra > 0) { AQ.ladra -= dt; if (AQ.ladra <= 0 && AQ.mision === "volver") AQ.path = rutaA(...RONDA[AQ.wp]); return; }
+  if (!AQ.path.length) {
+    if (AQ.mision === "ir") { resolverAlerta(); return; }
+    AQ.mision = null; AQ.wp = (AQ.wp + 1) % RONDA.length; AQ.path = [{ x: RONDA[AQ.wp][0], y: RONDA[AQ.wp][1] }];
+  }
+  const p = AQ.path[0], dx = p.x - AQ.x, dy = p.y - AQ.y, d = Math.hypot(dx, dy);
+  const vel = AQ.mision === "ir" ? 85 + 12 * (nivelDe(AQ.xp) - 1) : 24, step = vel * dt;
+  AQ.walkT += dt;
+  if (d <= step) { AQ.x = p.x; AQ.y = p.y; AQ.path.shift(); } else { AQ.x += dx / d * step; AQ.y += dy / d * step; }
+}
+function drawAquiles(g, t) {
+  const x = Math.round(AQ.x), y = Math.round(AQ.y), moving = AQ.path.length > 0 && AQ.ladra <= 0;
+  g.fillStyle = "rgba(20,10,30,.22)"; g.fillRect(x - 6, y - 1, 12, 2);
+  const step = moving ? (((AQ.walkT * (AQ.mision === "ir" ? 14 : 7)) | 0) % 2 ? 1 : 2) : 0;
+  const hop = AQ.ladra > 0 ? -Math.round(Math.abs(Math.sin(t * 14)) * 2) : step === 1 ? -1 : 0;
+  drawPerro(g, x - 7, y - 16 + hop, { step, boca: AQ.ladra > 0 && Math.sin(t * 14) > 0 });
+  if (AQ.ladra > 0) bubble(g, x, y - 20, "¡Guau! ¡Guau!", true);
+  else nameTag(g, x, y - 19, "Aquiles", AQ.mision === "ir" ? "#ff8a5a" : "#f2c14e");
+}
+function aquilesBounds() { return { x: AQ.x - 9, y: AQ.y - 17, w: 18, h: 19 }; }
+
+/* ---------- Alertas de seguridad ---------- */
+const ALERTAS = ["Correo sospechoso pidiendo contraseñas", "USB desconocido conectado a una PC", "Alguien intenta llevarse un archivo de cliente", "La puerta de la oficina quedó abierta", "Llamada falsa pidiendo datos del personal"];
+function nuevaAlerta() {
+  const lugares = cats.filter((c) => c.id !== "maki-directora").map((c) => SPOTS["trabajando:" + c.id]);
+  const l = pick(lugares), dur = Math.max(11, 16 - (G.dia - 1));
+  G.alerta = { texto: pick(ALERTAS), x: l.x + 14, y: l.y + 18, restante: dur, total: dur };
+  sfx("alerta"); aviso(`🚨 Alerta: ${G.alerta.texto}. ¡Envía a Aquiles! (clic en él o en el botón 🐕)`, "mal");
+}
+function enviarAquiles() {
+  if (G.fase !== "jugando") return;
+  if (!G.alerta) { sfx("ladrido"); AQ.ladra = 0.8; AQ.mision = AQ.mision || null; aviso("🐕 Aquiles: «Todo tranquilo, sigo patrullando.»", ""); return; }
+  if (AQ.mision === "ir") { aviso("🐕 Aquiles ya va corriendo.", ""); return; }
+  AQ.mision = "ir"; AQ.ladra = 0; AQ.path = rutaA(G.alerta.x, G.alerta.y); sfx("ladrido");
+  aviso("🐕 ¡Aquiles va en camino!", "bien");
+}
+function resolverAlerta() {
+  const a = G.alerta; AQ.mision = "volver"; AQ.ladra = 1.3; sfx("ladrido"); setTimeout(() => sfx("ladrido"), 260);
+  if (!a) return;
+  G.alerta = null; cambiarRep(4); G.monedas += 30; G.diaMonedas += 30;
+  EFECTOS.push({ x: AQ.x, y: AQ.y - 24, texto: "+S/ 30", color: "#ffd29a", vida: 1.6, total: 1.6 });
+  aviso(`🐕 Aquiles resolvió: «${a.texto}». +4 reputación y +S/ 30.`, "bien");
+  ganarXp("aquiles", 1);
+}
+function tickAlerta(dt) {
+  if (G.fase !== "jugando") return;
+  if (G.alerta) {
+    G.alerta.restante -= dt;
+    if (G.alerta.restante <= 0) {
+      const a = G.alerta; G.alerta = null; cambiarRep(-10); sfx("vence"); sacudir();
+      if (AQ.mision === "ir") { AQ.mision = "volver"; AQ.path = rutaA(...RONDA[AQ.wp]); }
+      aviso(`⚠️ Nadie atendió: «${a.texto}». Se puso en riesgo la información de un cliente (−10 reputación).`, "mal");
+    }
+    return;
+  }
+  G.proxAlerta -= dt;
+  if (G.proxAlerta <= 0 && G.tiempoDia < G.duracionDia - 15) { nuevaAlerta(); G.proxAlerta = G.dia === 1 ? 999 : 22 + Math.random() * 20; }
+}
+function drawAlerta(g, t) {
+  const a = G.alerta; if (!a) return;
+  const x = Math.round(a.x), y = Math.round(a.y), on = Math.sin(t * 10) > 0;
+  g.fillStyle = "rgba(232,70,70,.22)"; g.beginPath(); g.arc(x, y, 9 + Math.sin(t * 6) * 2, 0, Math.PI * 2); g.fill();
+  rect(g, x - 5, y - 11, 11, 11, OUT); rect(g, x - 4, y - 10, 9, 9, on ? "#ff5a5a" : "#f2c14e");
+  rect(g, x, y - 8, 1, 4, OUT); rect(g, x, y - 3, 1, 1, OUT);
+  const k = a.restante / a.total; rect(g, x - 8, y + 2, 17, 2, OUT); rect(g, x - 8, y + 2, Math.round(17 * k), 2, k < 0.35 ? "#ff5a5a" : "#5fcf8a");
+}
+function alertaBounds() { const a = G.alerta; return a && { x: a.x - 9, y: a.y - 12, w: 18, h: 18 }; }
 
 /* ---------- Sonido (sintetizado en el navegador, sin archivos) ---------- */
 const MUTE_KEY = "oficinaIzumi.juego.mute";
@@ -1248,6 +1511,9 @@ const SFX = {
   cafe: () => { for (let i = 0; i < 4; i++) tono(300 + Math.random() * 200, 0.05, { tipo: "sine", vol: 0.05, desde: i * 0.06 }); },
   tic: () => tono(1200, 0.03, { vol: 0.03 }),
   findia: () => [523, 659, 784, 1047].forEach((f, i) => tono(f, 0.16, { tipo: "triangle", desde: i * 0.12 })),
+  nivel: () => [659, 784, 988, 1319].forEach((f, i) => tono(f, 0.1, { tipo: "square", vol: 0.05, desde: i * 0.07 })),
+  ladrido: () => { tono(330, 0.08, { tipo: "sawtooth", vol: 0.09, hasta: 170 }); tono(300, 0.09, { tipo: "sawtooth", vol: 0.08, desde: 0.13, hasta: 150 }); },
+  alerta: () => [880, 660, 880, 660].forEach((f, i) => tono(f, 0.12, { tipo: "square", vol: 0.05, desde: i * 0.13 })),
   fin: () => [392, 349, 311, 262].forEach((f, i) => tono(f, 0.3, { tipo: "triangle", desde: i * 0.22 })),
 };
 function sfx(n) { try { SFX[n](); } catch {} }
@@ -1265,6 +1531,7 @@ function efectoTexto(catId, texto, color) {
   EFECTOS.push({ x: c.x, y: c.y - 22, texto, color, vida: 1.6, total: 1.6 });
 }
 function drawEfectos(g, dt) {
+  const tt = performance.now() / 1000; drawAlerta(g, tt); drawAquiles(g, tt);
   g.save(); g.font = "bold 8px ui-monospace,Menlo,Consolas,monospace"; g.textAlign = "center";
   for (let i = EFECTOS.length - 1; i >= 0; i--) {
     const e = EFECTOS[i]; e.vida -= dt; if (e.vida <= 0) { EFECTOS.splice(i, 1); continue; }
@@ -1302,13 +1569,14 @@ function tickJuego(now) {
         if (g.restante <= 0) {
           if (g.estado === "junta") entregarJunta(g.encargo);
           else if (g.estado === "trabajando") entregar(id);
-          else { g.estado = "libre"; g.energia = ENERGIA_MAX; sincronizar(); }
+          else { g.estado = "libre"; g.energia = energiaMax(id); sincronizar(); }
         }
       }
     }
     if (G.reputacion <= 0) finJuego();
     else if (G.tiempoDia >= G.duracionDia && !Object.values(G.gatos).some((g) => g.estado === "trabajando" || g.estado === "junta")) finDia();
   }
+  updateAquiles(G.fase === "pausa" ? 0 : dt); tickAlerta(dt);
   acumPanel += dt;
   if (acumPanel > 0.2) { acumPanel = 0; renderPanel(); }
   if (G.mensaje && now > G.mensajeHasta) { G.mensaje = ""; renderMensaje(); }
@@ -1333,16 +1601,18 @@ function seleccionarGato(id) { selected = id; selectedUntil = performance.now() 
 function empezarDia() {
   G.fase = "jugando"; G.tiempoDia = 0; G.proxEncargo = 1.2; G.cola = []; G.sel = null;
   G.diaEntregados = 0; G.diaVencidos = 0; G.diaMonedas = 0;
-  for (const g of Object.values(G.gatos)) Object.assign(g, { estado: "libre", restante: 0, encargo: null, energia: ENERGIA_MAX });
+  for (const [id, g] of Object.entries(G.gatos)) Object.assign(g, { estado: "libre", restante: 0, encargo: null, energia: energiaMax(id) });
+  G.alerta = null; G.proxAlerta = G.dia === 1 ? 50 : 15 + Math.random() * 15; AQ.mision = null; AQ.ladra = 0;
+  const nuevos = TRABAJADORES.filter((a) => CONTRATOS[a.id] && !G.gatos[a.id].contratado && CONTRATOS[a.id].dia === G.dia);
   ocultarCapa(); sincronizar(); renderPanel();
-  aviso(ritmo().pista ? `Día ${G.dia}: cada encargo muestra su área. ¡Aprende quién hace qué!` : `Día ${G.dia}: desde hoy los encargos ya no dicen el área.`, "");
+  aviso(nuevos.length ? `Día ${G.dia}: ya puedes contratar a ${nuevos.map((a) => a.nombre).join(" y ")} en «Contratar gatitos».` : ritmo().pista ? `Día ${G.dia}: cada encargo muestra su área. ¡Aprende quién hace qué!` : `Día ${G.dia}: desde hoy los encargos ya no dicen el área.`, "");
 }
 function finDia() {
-  sfx("findia"); G.fase = "findia"; for (const e of G.cola) if (e.junta) liberarJunta(e); G.cola = []; G.sel = null; guardarMejor(); renderPanel();
+  sfx("findia"); G.fase = "findia"; G.alerta = null; if (AQ.mision === "ir") AQ.mision = "volver"; for (const e of G.cola) if (e.junta) liberarJunta(e); G.cola = []; G.sel = null; guardarMejor(); renderPanel();
   mostrarCapa(`Fin del día ${G.dia}`, `
     <div class="resumen"><div><b>${G.diaEntregados}</b><small>Entregados</small></div><div><b>${G.diaVencidos}</b><small>Vencidos</small></div><div><b>${fmtSoles(G.diaMonedas)}</b><small>Ganado hoy</small></div></div>
     <p>Reputación: <b>${G.reputacion}/100</b> · Caja total: <b>${fmtSoles(G.monedas)}</b></p>
-    <p class="nota">Mañana llegan más encargos y con menos tiempo${G.dia === 1 ? ", y ya no dirán el área" : ""}.</p>`,
+    <p class="nota">Mañana llegan más encargos y con menos tiempo${G.dia === 1 ? ", y ya no dirán el área" : ""}.${(() => { const c = TRABAJADORES.filter((a) => CONTRATOS[a.id] && !G.gatos[a.id].contratado && CONTRATOS[a.id].dia === G.dia + 1); return c.length ? ` Mañana podrás contratar a ${c.map((a) => a.nombre).join(" y ")}.` : ""; })()}</p>`,
     `Empezar el día ${G.dia + 1}`, () => { G.dia++; empezarDia(); });
   sincronizar();
 }
@@ -1355,7 +1625,7 @@ function finJuego() {
     "Jugar de nuevo", reiniciar);
 }
 function reiniciar() {
-  Object.assign(G, { juntaDia1: false, dia: 1, reputacion: 50, monedas: 0, entregados: 0, vencidos: 0, errores: 0 });
+  resetEquipo(); Object.assign(G, { juntaDia1: false, vioJunta: false, dia: 1, reputacion: 50, monedas: 0, entregados: 0, vencidos: 0, errores: 0 });
   empezarDia();
 }
 function pausar() {
@@ -1370,7 +1640,8 @@ function guardarMejor() {
 
 /* ---------- Capa sobre el plano ---------- */
 const capa = document.getElementById("capa");
-function mostrarCapa(titulo, html, boton, accion) {
+function mostrarCapa(titulo, html, boton, accion, info) {
+  if (!info) ultimaCapa = [titulo, html, boton, accion];
   capa.innerHTML = `<div class="capa-box"><h2>${titulo}</h2>${html}<button class="primario" type="button">${boton}</button></div>`;
   capa.querySelector("button").addEventListener("click", () => { sfx("clic"); accion(); });
   capa.classList.add("show"); capa.querySelector("button").focus();
@@ -1415,11 +1686,13 @@ function renderPanel() {
   }
 
   const eq = document.getElementById("equipo");
-  if (!eq.dataset.built) {
-    eq.dataset.built = "1";
-    for (const a of TRABAJADORES) {
+  const firma = contratados().map((a) => a.id).join();
+  if (eq.dataset.built !== firma) {
+    eq.dataset.built = firma; eq.innerHTML = "";
+    for (const a of contratados()) {
       const li = document.createElement("li"); li.className = "member"; li.dataset.id = a.id;
-      li.innerHTML = `<div class="avatar"></div><div style="min-width:0"><div class="row1"><span class="name">${esc(a.nombre)} <span class="breed">· ${esc(a.sala)}</span></span><span class="badge"></span></div><div class="task"></div><div class="energia"></div></div>`;
+      li.innerHTML = `<div class="avatar"></div><div style="min-width:0"><div class="row1"><span class="name">${esc(a.nombre)} <span class="breed">· ${esc(a.sala)}</span></span><span class="badge"></span></div><div class="task"></div><div class="row2"><span class="energia"></span><span class="nivel"></span><button class="duda" type="button" title="Dudas de ${esc(a.nombre)}">❓ Dudas</button></div></div>`;
+      li.querySelector(".duda").addEventListener("click", (ev) => { ev.stopPropagation(); sfx("clic"); abrirDudas(a.id); });
       li.querySelector(".avatar").appendChild(avatarCanvas(a.breed));
       li.addEventListener("click", () => asignar(a.id));
       eq.appendChild(li);
@@ -1430,11 +1703,39 @@ function renderPanel() {
     const [txt, col] = g.estado === "junta" || g.estado === "reservado" ? ["En junta", ESTADO_COLOR.reunion] : g.estado === "trabajando" ? ["Trabajando", ESTADO_COLOR.trabajando] : g.estado === "cafe" ? ["Cafetería", ESTADO_COLOR.cafeteria] : ["Libre", ESTADO_COLOR.descansando];
     const b = li.querySelector(".badge"); b.textContent = txt; b.style.background = col;
     li.querySelector(".task").textContent = g.estado === "junta" ? `Junta: ${g.encargo.titulo} · ${Math.ceil(g.restante)} s` : g.estado === "reservado" ? "Esperando al resto de la junta" : g.estado === "trabajando" ? `${g.encargo.titulo} · ${Math.ceil(g.restante)} s` : g.estado === "cafe" ? `Vuelve en ${Math.ceil(g.restante)} s` : "Esperando encargo";
-    li.querySelector(".energia").innerHTML = "Energía " + "●".repeat(g.energia) + "<span>" + "●".repeat(ENERGIA_MAX - g.energia) + "</span>";
+    li.querySelector(".energia").innerHTML = "Energía " + "●".repeat(g.energia) + "<span>" + "●".repeat(Math.max(0, energiaMax(li.dataset.id) - g.energia)) + "</span>";
+    const nv = nivel(li.dataset.id), xp = g.xp || 0;
+    li.querySelector(".nivel").textContent = nv >= NIVEL_MAX ? `⭐ Nv. ${nv} (máx.)` : `⭐ Nv. ${nv} · ${xp}/${UMBRALES[nv]}`;
     li.classList.toggle("sel", selected === li.dataset.id);
     li.classList.toggle("asignable", !!G.sel && g.estado === "libre");
   }
+  renderCandidatos(); renderVigilancia();
   if (!G.mensaje) renderMensaje();
+}
+function renderCandidatos() {
+  const pend = TRABAJADORES.filter((a) => CONTRATOS[a.id] && !G.gatos[a.id].contratado);
+  const card = document.getElementById("cardContratar"); card.hidden = !pend.length;
+  const ul = document.getElementById("candidatos");
+  const firma = pend.map((a) => a.id + (G.dia >= CONTRATOS[a.id].dia) + (G.monedas >= CONTRATOS[a.id].costo)).join() + G.fase;
+  if (ul.dataset.firma === firma) return; ul.dataset.firma = firma; ul.innerHTML = "";
+  for (const a of pend) {
+    const k = CONTRATOS[a.id], abierto = G.dia >= k.dia, alcanza = G.monedas >= k.costo;
+    const li = document.createElement("li"); li.className = "member candidato" + (abierto ? "" : " bloq");
+    li.innerHTML = `<div class="avatar"></div><div style="min-width:0"><div class="row1"><span class="name">${esc(a.nombre)} <span class="breed">· ${esc(a.raza)}</span></span></div>
+      <div class="task">${esc(k.funcion)}</div>
+      <div class="row2">${abierto ? `<button class="contratar" type="button" ${alcanza && G.fase === "jugando" ? "" : "disabled"}>Contratar · ${fmtSoles(k.costo)}</button>${alcanza ? "" : `<span class="falta">Te faltan ${fmtSoles(k.costo - G.monedas)}</span>`}` : `<span class="falta">🔒 Disponible desde el día ${k.dia}</span>`}</div></div>`;
+    li.querySelector(".avatar").appendChild(avatarCanvas(a.breed));
+    li.querySelector(".contratar")?.addEventListener("click", () => contratar(a.id));
+    ul.appendChild(li);
+  }
+}
+function renderVigilancia() {
+  const n = nivelDe(AQ.xp), a = G.alerta;
+  document.getElementById("aqNivel").textContent = n >= NIVEL_MAX ? `⭐ Nv. ${n} (máx.)` : `⭐ Nv. ${n} · ${AQ.xp}/${UMBRALES[n]}`;
+  document.getElementById("aqEstado").textContent = a ? (AQ.mision === "ir" ? "Corriendo hacia la alerta…" : "🚨 " + a.texto) : AQ.ladra > 0 ? "¡Guau!" : "Patrullando los pasillos";
+  document.getElementById("aqBarra").style.width = a ? (a.restante / a.total * 100) + "%" : "0%";
+  document.getElementById("cardVigilancia").classList.toggle("alerta", !!a);
+  document.getElementById("btnAquiles").disabled = G.fase !== "jugando";
 }
 
 /* ---------- Ratón y teclado sobre el plano ---------- */
@@ -1443,7 +1744,15 @@ function catAt(ev) {
   const r = cv.getBoundingClientRect(), x = (ev.clientX - r.left) * W / r.width, y = (ev.clientY - r.top) * H / r.height;
   return cats.slice().sort((a, b) => b.sortKey - a.sortKey).find((c) => { const b = c.bounds(); return x >= b.x - 2 && x <= b.x + b.w + 2 && y >= b.y - 2 && y <= b.y + b.h + 2; });
 }
+function enCaja(ev, b) { if (!b) return false; const r = cv.getBoundingClientRect(), x = (ev.clientX - r.left) * W / r.width, y = (ev.clientY - r.top) * H / r.height; return x >= b.x - 2 && x <= b.x + b.w + 2 && y >= b.y - 2 && y <= b.y + b.h + 2; }
 cv.addEventListener("mousemove", (ev) => {
+  if (enCaja(ev, aquilesBounds()) || enCaja(ev, alertaBounds())) {
+    cv.style.cursor = "pointer";
+    const host = cv.parentElement.getBoundingClientRect();
+    tip.innerHTML = enCaja(ev, aquilesBounds()) ? `<b>Aquiles · Schnauzer</b>Vigilante de la oficina · Nv. ${nivelDe(AQ.xp)}<br>${G.alerta ? "Haz clic para enviarlo a la alerta" : "Patrullando"}` : `<b>🚨 Alerta de seguridad</b>${esc(G.alerta.texto)}<br>Haz clic para enviar a Aquiles`;
+    tip.style.left = Math.min(ev.clientX - host.left + 14, host.width - 270) + "px"; tip.style.top = ev.clientY - host.top + 14 + "px"; tip.classList.add("show");
+    return;
+  }
   const c = catAt(ev);
   cv.style.cursor = c ? "pointer" : "default";
   if (!c) { tip.classList.remove("show"); return; }
@@ -1456,7 +1765,9 @@ cv.addEventListener("mousemove", (ev) => {
   tip.classList.add("show");
 });
 cv.addEventListener("mouseleave", () => tip.classList.remove("show"));
-cv.addEventListener("click", (ev) => { const c = catAt(ev); if (c) asignar(c.id); });
+cv.addEventListener("click", (ev) => { if (enCaja(ev, aquilesBounds()) || enCaja(ev, alertaBounds())) { enviarAquiles(); return; } const c = catAt(ev); if (c) asignar(c.id); });
+document.getElementById("btnAquiles").addEventListener("click", () => { sfx("clic"); enviarAquiles(); });
+document.getElementById("btnDudasAq").addEventListener("click", () => { sfx("clic"); abrirDudas("aquiles"); });
 document.addEventListener("keydown", (ev) => {
   if (ev.key === "m" || ev.key === "M") toggleMute();
   if (ev.key === "Escape" || ev.key === "p") { if (G.fase === "jugando") pausar(); else if (G.fase === "pausa") { G.fase = "jugando"; ocultarCapa(); } }
@@ -1478,7 +1789,10 @@ const AYUDA = `<ol class="reglas">
   <li>Haz clic en un encargo (o pulsa 1–6) y luego en el <b>gatito correcto</b>: en el plano o en la lista del equipo.</li>
   <li>Acertar da <b>soles y reputación</b>; asignarlo rápido da un bono. Equivocarte de gatito o dejar vencer un encargo te quita reputación.</li>
   <li>Las <b>juntas 👥</b> necesitan a varios gatitos: elige la junta y luego haz clic en cada gatito que haga falta. Empieza cuando están todos y paga más.</li>
-  <li>Cada gatito tiene <b>3 de energía</b>: después de 3 entregas se va a la cafetería a recargar.</li>
+  <li><b>Contrata más gatitos</b> con lo que ganas: cada uno trae una función nueva y sus encargos. Se desbloquean con los días.</li>
+  <li>Cada entrega da experiencia: los gatitos <b>suben de nivel</b> (hasta el 5), trabajan más rápido, ganan energía y desbloquean <b>dudas reales</b> de su área (botón ❓).</li>
+  <li><b>Aquiles</b> 🐕, el Schnauzer vigilante, patrulla la oficina. Cuando salte una alerta de seguridad, haz clic en él para que corra a resolverla.</li>
+  <li>Cada gatito tiene <b>energía</b> (3 al inicio): después de 3 entregas se va a la cafetería a recargar.</li>
   <li>El día 1 los encargos dicen su área. Desde el día 2 tendrás que saber quién hace qué.</li>
   <li>Si la reputación llega a 0, pierdes. Pausa con P o Esc; silencia con M o el botón 🔊.</li></ol>`;
 
@@ -1491,6 +1805,7 @@ function tickClock() {
 drawCatSprite(document.getElementById("logoCat").getContext("2d"), "maki", 1, 1, { t: 0.4 });
 buildBackground();
 buildProps();
+resetEquipo(); dibujarAvatarPerro();
 sincronizar(); renderPanel(); renderMensaje();
 requestAnimationFrame(frame);
 requestAnimationFrame(tickJuego);
