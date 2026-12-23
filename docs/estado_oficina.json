@@ -1,15 +1,15 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-23T12:48:27-05:00",
+  "actualizado": "2026-12-23T13:05:51-05:00",
   "cliente_activo": "oficina-interna",
   "agentes": [
     {
       "id": "maki-directora",
       "nombre": "Maki",
       "estado": "descansando",
-      "tarea": "Esperando aprobaciones de Izumi",
-      "cliente": "corporacion-aji",
-      "desde": "2026-12-12T12:48:40-05:00"
+      "tarea": "Sin tarea asignada",
+      "cliente": "oficina-interna",
+      "desde": "2026-12-23T13:05:51-05:00"
     },
     {
       "id": "especialista-planillas",
@@ -78,13 +78,25 @@
     {
       "id": "especialista-clima",
       "nombre": "Sora",
-      "estado": "trabajando",
-      "tarea": "Incorporación a la oficina: Estación de Clima",
+      "estado": "descansando",
+      "tarea": "Sin tarea asignada",
       "cliente": "oficina-interna",
-      "desde": "2026-12-23T12:48:27-05:00"
+      "desde": "2026-12-23T13:05:51-05:00"
     }
   ],
   "historial": [
+    {
+      "fecha": "2026-12-23T13:05:51-05:00",
+      "agente": "maki-directora",
+      "cliente": "oficina-interna",
+      "entrega": "Revisión y consolidación del reporte El Niño 2026-27"
+    },
+    {
+      "fecha": "2026-12-23T13:05:51-05:00",
+      "agente": "especialista-clima",
+      "cliente": "oficina-interna",
+      "entrega": "Reporte El Niño 2026-27 en Lima (HTML con gráficos 3D)"
+    },
     {
       "fecha": "2026-12-12T12:48:40-05:00",
       "agente": "maki-directora",
@@ -252,18 +264,6 @@
       "agente": "especialista-diseno",
       "cliente": "corporacion-aji",
       "entrega": "Bocetos de convocatoria: 3 conceptos (flyer, post, historia, storyboard)"
-    },
-    {
-      "fecha": "2026-12-07T09:23:46-05:00",
-      "agente": "especialista-talento",
-      "cliente": "corporacion-aji",
-      "entrega": "Documentación de Talento y Cultura (6 documentos)"
-    },
-    {
-      "fecha": "2026-12-07T09:23:14-05:00",
-      "agente": "especialista-legal-comercial",
-      "cliente": "corporacion-aji",
-      "entrega": "Contratos modelo, políticas internas y carta de inicio del servicio"
     }
   ]
 }

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Niño 2026-27 en Lima</title>
+<meta name="claude:search" content="Reporte climático sobre El Niño Costero 2026-2027 y su impacto en Lima Metropolitana, con énfasis en el Cercado de Lima y San Juan de Lurigancho. Incluye gráficos 3D interactivos de la temperatura del mar, comparación con El Niño de 1982-83 y 1997-98, relieve y quebradas, matriz de peligros, calendario y recomendaciones. Informe de la Estación de Clima con datos satelitales NOAA y fuentes oficiales peruanas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#13313d);--ink:light-dark(#13242e,#e6f1f3);
+  --soft:light-dark(#4a5d66,#a9c0c7);--line:light-dark(#d8dccb,#24414c);--brown:light-dark(#a8551b,#e09a5c);
+  --acc:light-dark(#d6127e,#ff5fb0);--card:light-dark(#ffffff,#112631)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,5.2vw,52px)}h2{font-size:clamp(24px,3.4vw,34px);margin-top:.2em}h3{font-size:19px}
+p{margin:.5em 0 .9em;max-width:72ch}
+a{color:var(--acc)}
+header{background:var(--sea);padding:28px 16px 0}
+.w{max-width:1240px;margin:0 auto}
+.by{color:var(--soft);font-size:15px;margin-bottom:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:22px;align-items:start}
+.cifras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.cifra{background:var(--card);border-radius:10px;padding:12px 14px}
+.cifra b{display:block;font-size:clamp(28px,3.6vw,40px);line-height:1;color:var(--acc)}
+.cifra span{font-size:14px;color:var(--soft);display:block;margin-top:6px;line-height:1.35}
+.resumen{background:var(--card);border-radius:10px;padding:14px 18px;margin:0 0 20px}
+.resumen li{margin:.35em 0}
+.plot{width:100%;height:clamp(380px,62vh,620px);background:var(--card);border-radius:10px}
+.plot.alto{height:clamp(420px,74vh,720px)}
+.pie{font-size:13.5px;color:var(--soft);margin:6px 2px 0;max-width:none}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:18px;overflow-x:auto;padding:10px 16px;white-space:nowrap;font-weight:600;font-size:15px}
+nav a{color:var(--ink);text-decoration:none;flex:none}nav a:hover{color:var(--acc)}
+section{padding:38px 16px;border-bottom:1px solid var(--line)}
+section.mar{background:var(--sea)}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin:0 4px 6px 0}
+.validar{color:var(--brown);font-weight:600;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800}
+.pasos{display:grid;gap:8px;margin:12px 0}
+.paso{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;align-items:center}
+.barra{height:30px;border-radius:6px;color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;padding:0 10px}
+.lluvia{display:grid;gap:8px;margin:12px 0}
+.ll{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.ll div:last-child{height:26px;border-radius:5px;background:var(--brown);color:#fff;font-weight:600;font-size:13.5px;display:flex;align-items:center;padding:0 8px;white-space:nowrap}
+.check li{margin:.4em 0}
+.cargando{padding:16px;color:var(--soft)}
+footer{padding:30px 16px 60px;font-size:14px;color:var(--soft)}
+footer li{margin:.3em 0}
+@media(max-width:860px){.hero,.dos{grid-template-columns:minmax(0,1fr)}.paso{grid-template-columns:minmax(0,1fr)}.ll{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+<div class="w">
+  <div class="by">Estación de Clima · Sora (clima) y Maki (dirección) · Oficina de Izumi Cárdenas · 23 de diciembre de 2026</div>
+  <div class="hero">
+    <div>
+      <h1>El mar frente a Lima está 6 °C más caliente de lo normal y lo más fuerte llega entre enero y marzo</h1>
+      <div class="resumen">
+        <ul>
+          <li><b>Es un evento sin precedentes en los datos.</b> En diciembre de 2026 la zona Niño 1+2 promedia <b>+6,1 °C</b> sobre lo normal. Es más que en junio de 1983 (+4,3 °C), el mes más cálido de los eventos que comparamos, según nuestra medición con datos satelitales de NOAA.</li>
+          <li><b>Lo que dice el ENFEN.</b> Su comunicado oficial n.° 22-2026, del 14 de diciembre, prevé una magnitud <b>extraordinaria hasta marzo de 2027</b> y fuerte entre abril y mayo. El evento terminaría entre julio y agosto de 2027.</li>
+          <li><b>Riesgo en Lima.</b> Hay calor nocturno récord, lluvias que podrían superar los 17 mm del 15 de enero de 1970 y crecidas del río Rímac. También preocupa el dengue, cuyo pico en Lima se espera entre enero y febrero.</li>
+          <li><b>Cercado de Lima.</b> El mayor peligro está en las casonas antiguas y los techos, que podrían colapsar con la lluvia, y en la ribera del Rímac en Barrios Altos.</li>
+          <li><b>San Juan de Lurigancho.</b> El mayor peligro son las quebradas: casi la mitad del terreno analizado tiene pendientes de más de 15°, y por esas quebradas pueden bajar huaicos.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div id="g1" class="plot alto" role="img" aria-label="Mapa 3D de la anomalía de temperatura del mar frente a Perú"><div class="cargando" id="estado">Cargando datos satelitales…</div></div>
+      <p class="pie">Gráfico 1. Anomalía de temperatura del mar frente a Ecuador y Perú. La altura y el color indican cuántos grados sobre lo normal está el mar. Puedes girar, acercar o pasar el cursor para ver el valor exacto. Usa los botones para comparar con el 15/01/1998. Fuente: NOAA OISST v2.1 (anomalía respecto de 1971–2000), procesado por Sora.</p>
+    </div>
+  </div>
+  <div class="cifras" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+    <div class="cifra"><b>+6,1 °C</b><span>Anomalía promedio de la zona Niño 1+2 entre el 1 y el 21 de diciembre de 2026 (NOAA OISST)</span></div>
+    <div class="cifra"><b>26,5 °C</b><span>Temperatura promedio del mar frente a Lima y el Callao en diciembre (+6,2 °C sobre lo normal); su pico fue 27,5 °C el 17/12</span></div>
+    <div class="cifra"><b>26,1 °C</b><span>Temperatura mínima nocturna récord en Lima el 14/12, según el SENAMHI citado por la prensa <span class="validar">[VALIDAR]</span></span></div>
+    <div class="cifra"><b>17 mm</b><span>La lluvia récord de Lima (15/01/1970). El SENAMHI no descarta 20 mm o más este verano</span></div>
+  </div>
+</div>
+</header>
+
+<nav aria-label="Secciones"><div class="w">
+  <a href="#mar">El mar</a><a href="#historia">Comparación histórica</a><a href="#lima">Lima</a><a href="#cercado">Cercado de Lima</a><a href="#sjl">San Juan de Lurigancho</a><a href="#peligros">Matriz de peligros</a><a href="#calendario">Calendario</a><a href="#acciones">Qué hacer</a><a href="#fuentes">Fuentes y método</a>
+</div></nav>
+
+<section id="mar" class="mar"><div class="w">
+  <h2>El calentamiento empezó en marzo y no ha parado de subir</h2>
+  <p>El «Niño costero» se mide en la zona <b>Niño 1+2</b>, frente a Ecuador y el norte del Perú (0–10° S, 90–80° O). En 2026 la anomalía pasó de −0,2 °C en enero a +6,1 °C en diciembre. Frente a Lima y el Callao el mar promedió 26,5 °C en diciembre. A fines de diciembre lo normal ronda los 20 °C.</p>
+  <p>El calentamiento también es <b>global</b>. La zona Niño 3.4, en el Pacífico central, marca <b>+3,7 °C</b> en diciembre. Por eso se habla de un «súper El Niño»: un evento global muy fuerte que coincide con un Niño costero extraordinario.</p>
+  <div class="dos">
+    <div>
+      <div id="g2" class="plot" role="img" aria-label="Superficie 3D de la anomalía costera por latitud y fecha"></div>
+      <p class="pie">Gráfico 2. Cómo se calentó la costa peruana día a día en 2026, de Tumbes (3° S) a Tacna (18° S). Cada punto de la superficie es el mar pegado a la costa en esa latitud y fecha. La franja de Lima es la de 12° S. Fuente: NOAA OISST v2.1, con un dato cada 5 días.</p>
+    </div>
+    <div>
+      <div id="g5" class="plot" role="img" aria-label="Serie 2026 de anomalías Niño 1+2, Niño 3.4 y mar frente a Lima"></div>
+      <p class="pie">Gráfico 3. Series de 2026: las anomalías de Niño 1+2, de Niño 3.4 y del mar frente a Lima (línea punteada: temperatura real del mar, eje derecho). Fuente: NOAA OISST v2.1.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="historia"><div class="w">
+  <h2>2026 ya supera a 1982-83 y a 1997-98, los dos peores Niños del siglo XX</h2>
+  <p>Comparamos la anomalía mensual de la zona Niño 1+2 desde el inicio de cada evento. Usamos los mismos datos satelitales para todos los años. Así quedan los meses más cálidos de cada uno:</p>
+  <div id="barrasPico" class="lluvia"></div>
+  <div id="g4" class="plot" role="img" aria-label="Cintas 3D comparando eventos El Niño"></div>
+  <p class="pie">Gráfico 4. Cada cinta es un evento El Niño. El eje «mes del evento» cuenta los meses desde su inicio, y la altura es la anomalía mensual de la zona Niño 1+2. Fuente: NOAA OISST v2.1, con 3 días por mes en los eventos históricos y 1 cada 5 días en 2026. Las cifras oficiales del ENFEN usan otro índice, el ICEN, por eso pueden diferir unas décimas. Por ejemplo, el ICEN de septiembre de 2026 fue +4,5 °C según el SENAMHI.</p>
+</div></section>
+
+<section id="lima" class="mar"><div class="w">
+  <h2>Qué significa para Lima: más calor, lluvias inusuales, un Rímac crecido y dengue</h2>
+  <div class="dos">
+    <div>
+      <h3>Calor</h3>
+      <p>El mar caliente hace que las noches no refresquen. Según el SENAMHI, citado por la prensa, la temperatura mínima del 14 de diciembre llegó a <b>26,1 °C</b>, la más alta de su serie histórica. Otra nota reporta 26,4 °C en el Callao la noche del 21/12. El SENAMHI estima entre <b>87 % y 90 %</b> de probabilidad de máximas sobre lo normal en la costa este verano, con hasta unos 36 °C en Lima. <span class="validar">[VALIDAR con el boletín del SENAMHI]</span></p>
+      <h3>Lluvia</h3>
+      <p>En Lima casi no llueve: lo normal son entre 5 y 10 mm al año. Por eso pocos milímetros ya causan daños. El SENAMHI advierte que este verano podrían caer <b>20 mm o más</b> en un solo evento. El récord es de 17 mm en unas 4 horas, el 15 de enero de 1970. La mayor probabilidad está <b>entre enero y marzo</b>, con más atención a enero y febrero.</p>
+      <div class="lluvia" id="barrasLluvia"></div>
+    </div>
+    <div>
+      <h3>Río Rímac</h3>
+      <p>Las lluvias en la parte alta de la cuenca, por encima de los 1 000 m, hacen crecer el río. El 2 de diciembre el SENAMHI reportó unos <b>40,5 m³/s</b>, y el agua quedó cerca de las viviendas de Barrios Altos. En la estación Chosica el <b>umbral rojo es de 120 m³/s</b>: en febrero de 2026 ya se registraron 120,97 m³/s.</p>
+      <p>La Autoridad Nacional del Agua (ANA) identificó <b>119 puntos críticos</b> en Lima, <b>17 de ellos en el Rímac</b>. El CENEPRED estima <b>1 591 213 personas</b> expuestas a inundaciones en Lima y el Callao, con <b>225 490 viviendas</b> en riesgo muy alto.</p>
+      <h3>Salud</h3>
+      <p>Según el Minsa, Lima suma <b>18 386 casos de dengue</b> confirmados y podría llegar a entre 24 000 y 39 000 al 31 de diciembre. El pico se espera entre enero y febrero. Está vigente la alerta epidemiológica AE-CDC n.° 001-2026.</p>
+      <h3>Respuesta pública</h3>
+      <p>La Municipalidad de Lima prepara <b>19 parques zonales</b> como albergues temporales, dentro de una red de 279 espacios, para más de 600 000 posibles afectados. El sistema <b>SILVIA</b> del SENAMHI puede anticipar la activación de quebradas hasta con 24 horas.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="cercado"><div class="w">
+  <h2>Cercado de Lima: el peligro está en los techos antiguos y en la ribera del Rímac</h2>
+  <div class="dos">
+    <div>
+      <p>El Cercado es casi plano. En el recuadro que analizamos el terreno va de 90 a 360 m de altura, con una pendiente media de 2,9°, y solo el 1,2 % supera los 15°. Por eso <b>los huaicos no son su amenaza principal</b>. Sus problemas son otros:</p>
+      <ul class="check">
+        <li><b>Casonas de adobe y quincha.</b> En Barrios Altos y el Centro Histórico hay casonas y quintas de más de 100 años, con humedad y desgaste, y sus techos no están hechos para la lluvia. La prensa reporta 1 678 inmuebles ruinosos y 936 inhabitables en el Centro Histórico <span class="validar">[VALIDAR con PROLIMA/MML]</span>.</li>
+        <li><b>Techos de autoconstrucción.</b> Según CAPECO, cerca del 90 % de los techos autoconstruidos de Lima podría colapsar con lluvias intensas (dato para toda Lima).</li>
+        <li><b>Ribera del Rímac en Barrios Altos.</b> Con 40,5 m³/s el agua ya llegó cerca de las casas. Una crecida mayor podría causar erosión o desborde.</li>
+        <li><b>Drenaje urbano.</b> Lima no tiene drenaje pluvial. Con 15 a 20 mm de lluvia, las pistas, los sótanos y los mercados pueden inundarse.</li>
+        <li><b>Calor urbano.</b> Por la densidad y el asfalto, las noches de más de 25 °C se sienten más en el centro.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Qué tan expuesto está cada distrito, según el terreno</h3>
+      <table class="stack">
+        <thead><tr><th>Indicador del terreno</th><th>Cercado de Lima</th><th>San Juan de Lurigancho</th></tr></thead>
+        <tbody id="tablaRelieve"></tbody>
+      </table>
+      <p class="pie">Cálculo propio con el relieve de AWS Terrain Tiles. Usamos recuadros aproximados, no los límites oficiales del INEI. Cercado: 12,035–12,07° S, 77,065–77,015° O. SJL: 11,93–12,02° S, 77,02–76,94° O.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="sjl" class="mar"><div class="w">
+  <h2>San Juan de Lurigancho: las quebradas pueden bajar como huaicos hacia el Rímac</h2>
+  <div id="g6" class="plot alto" role="img" aria-label="Relieve 3D del Cercado de Lima y San Juan de Lurigancho con líneas de drenaje"></div>
+  <p class="pie">Gráfico 5. Relieve real en 3D, con el Cercado al sur y San Juan de Lurigancho al norte del Rímac, exagerado verticalmente para leerlo mejor. Las líneas azules son los cauces naturales: por ahí se juntaría el agua de una lluvia fuerte. Su grosor muestra el área que drena hacia cada punto. Las etiquetas marcadas «aprox.» son referenciales. Cálculo propio: relieve de AWS Terrain Tiles y drenaje calculado con el método D8 tras rellenar depresiones; se marcan los cauces que reciben agua de 1 km² o más.</p>
+  <div class="dos">
+    <div>
+      <p>San Juan de Lurigancho es un valle rodeado de cerros. En el recuadro que analizamos el terreno sube de 203 a 1 061 m, con una pendiente media de 14,2°. El <b>46,5 %</b> supera los 15° y el <b>19,8 %</b> los 25°. Muchas viviendas están en esas laderas o dentro de los cauces secos de las quebradas, que solo se activan con lluvia.</p>
+      <ul class="check">
+        <li>El Centro de Monitoreo de RIMAC lo ubica en <b>riesgo alto</b> y con <b>las dos amenazas</b>: inundación y movimientos en masa (huaicos).</li>
+        <li>El INGEMMET identifica <b>8 puntos críticos</b> en el distrito.</li>
+        <li>La ANA señala el sector <b>Manuel Scorza–Campoy</b>, cerca del puente Libertadores, por residuos acumulados, un talud expuesto y riesgo de erosión y deslizamiento.</li>
+        <li>El límite con Huarochirí es descrito como una de las quebradas más peligrosas de Lima. El ministro del sector mencionó «cuencas ciegas» en el distrito.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Por qué preocupa</h3>
+      <p>Son cauces que pasan años secos. La gente los ocupa con viviendas, desmonte o basura, y cuando llueve fuerte el agua baja con lodo y piedras. Con lluvias por encima de lo normal en la cuenca media (más de 1 000 m), estos cauces pueden activarse aunque en la parte baja del distrito apenas garúe.</p>
+      <p>Las líneas del gráfico 5 permiten ubicar si una calle o una casa está sobre un cauce natural. Es una guía visual: para decidir obras o una evacuación se necesita el <b>mapa de peligros oficial</b> de la municipalidad o del CENEPRED.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="peligros"><div class="w">
+  <h2>Matriz de peligros: los dos distritos enfrentan amenazas distintas</h2>
+  <div id="g7" class="plot" role="img" aria-label="Barras 3D de nivel de peligro por distrito"></div>
+  <p class="pie">Gráfico 6. Valoración cualitativa de Sora y Maki, del 1 (bajo) al 5 (muy alto), hecha con las fuentes citadas y el análisis del terreno. <b>No es un índice oficial.</b></p>
+</div></section>
+
+<section id="calendario" class="mar"><div class="w">
+  <h2>Calendario: el pico va de enero a marzo y la normalidad volvería entre julio y agosto</h2>
+  <div class="pasos" id="pasos"></div>
+  <p class="pie">Según el comunicado oficial ENFEN n.° 22-2026 (14/12/2026), los avisos del SENAMHI y el Minsa. El siguiente comunicado del ENFEN sale el <b>30/12/2026</b> y puede cambiar este calendario.</p>
+</div></section>
+
+<section id="acciones"><div class="w">
+  <h2>Qué hacer desde hoy</h2>
+  <div class="dos">
+    <div>
+      <h3>Si vives o trabajas en el Cercado de Lima</h3>
+      <ul class="check">
+        <li>Revisa el techo: quita peso de la azotea, como tanques sin soporte, desmonte o materiales guardados. Limpia las canaletas y cubre las grietas.</li>
+        <li>Si la casona tiene rajaduras, humedad en los muros o vigas dañadas, pide una evaluación a Defensa Civil antes de las lluvias.</li>
+        <li>Si vives junto al Rímac, ten lista una ruta de evacuación hacia calles altas y anota cuál es tu albergue más cercano.</li>
+        <li>Guarda documentos y equipos en alto y en bolsas herméticas, y haz una copia digital.</li>
+      </ul>
+      <h3>Si vives o trabajas en San Juan de Lurigancho</h3>
+      <ul class="check">
+        <li>Averigua si tu vivienda está sobre un cauce de quebrada (gráfico 5 y mapa municipal). Si lo está, ten un plan para salir hacia los costados, nunca cauce abajo.</li>
+        <li>No dejes basura ni desmonte en las quebradas: tapan el cauce y hacen el huaico más dañino.</li>
+        <li>Sigue los avisos del SENAMHI (sistema SILVIA) y de la municipalidad. Ante una alerta roja, sal temprano y no esperes a ver el lodo.</li>
+        <li>Construye muros de contención solo con asesoría técnica: uno mal hecho puede caer con el huaico.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Para empresas y clientes de la oficina</h3>
+      <ul class="check">
+        <li><b>Continuidad:</b> define desde ahora el teletrabajo para los días con alerta roja de lluvia o de crecida.</li>
+        <li><b>Personal de SJL:</b> identifica quiénes viven en zonas de quebrada y cuáles son sus rutas, y ten flexibilidad de horario en días de aviso. Esa lista se guarda solo en la carpeta interna del cliente: son datos personales (Ley N.° 29733).</li>
+        <li><b>Calor:</b> incluye el estrés térmico en la evaluación de riesgos de Seguridad y Salud en el Trabajo (Ley N.° 29783). Pon hidratación y pausas, y mueve las tareas al aire libre a la mañana temprano.</li>
+        <li><b>Dengue:</b> elimina el agua estancada en el local, como floreros, baldes o aire acondicionado, y promueve el uso de repelente.</li>
+        <li><b>Grabaciones y eventos en exteriores:</b> prográmalos con el pronóstico del día y con un plan B bajo techo.</li>
+        <li><b>Archivos e inventario:</b> súbelos a pisos altos o estantes y mantén respaldos en la nube.</li>
+      </ul>
+      <h3>Teléfonos de emergencia en el Perú</h3>
+      <p>Bomberos <b>116</b> · Policía <b>105</b> · SAMU <b>106</b> · Defensa Civil <b>115</b></p>
+    </div>
+  </div>
+</div></section>
+
+<footer id="fuentes"><div class="w">
+  <h2 style="color:var(--ink)">Fuentes, método y límites</h2>
+  <p><b>Datos medidos por Sora:</b> temperatura del mar de NOAA OISST v2.1 (AVHRR, 0,25°), con anomalías respecto de 1971–2000. Usamos 306 archivos diarios: 1 cada 5 días en 2026, hasta el 21/12 (con datos preliminares en las últimas semanas), y 3 por mes para 1982-83, 1997-98, 2015-16, 2017 y 2023-24. Las zonas son: Niño 1+2 (0–10° S, 90–80° O), Niño 3.4 (5° N–5° S, 170–120° O) y una franja frente a Lima y el Callao (11,5–13° S, 78,0–77,1° O). El relieve viene de AWS Terrain Tiles (formato Terrarium, zoom 14). Calculamos el drenaje con el método D8 tras rellenar las depresiones del terreno.</p>
+  <p><b>Límites:</b> desde nuestra red no pudimos abrir las páginas oficiales del ENFEN, el SENAMHI ni el CENEPRED. Las cifras de esas instituciones provienen de notas de prensa que las citan; las marcamos <span class="validar">[VALIDAR]</span> cuando hay dudas o datos distintos entre fuentes. El pronóstico es probabilístico y cambia con cada comunicado. Este reporte informa y no reemplaza los avisos oficiales.</p>
+  <ul>
+    <li>ENFEN, comunicado oficial n.° 22-2026: <a href="https://enfen.imarpe.gob.pe/download/comunicado-oficial-enfen-n-22-2026/">enfen.imarpe.gob.pe</a> · <a href="https://www.gob.pe/institucion/imarpe/noticias/1488068-comunicado-oficial-enfen-n-22-2026">gob.pe/imarpe</a></li>
+    <li>CENEPRED, escenario de riesgo por inundaciones en Lima y el Callao, El Niño 2026: <a href="https://sigrid.cenepred.gob.pe/sigridv3/storage/biblioteca//23279_estudio-de-escenario-de-riesgo-por-inundaciones-en-lima-metropolitana-y-la-provincia-constitucional-del-callao-en-el-marco-del-fenomeno-el-nino-2026-2.pdf">sigrid.cenepred.gob.pe</a></li>
+    <li>NOAA OISST v2.1: <a href="https://www.ncei.noaa.gov/products/optimum-interpolation-sst">ncei.noaa.gov</a> · AWS Terrain Tiles: <a href="https://registry.opendata.aws/terrain-tiles/">registry.opendata.aws</a></li>
+    <li>Infobae: <a href="https://www.infobae.com/peru/2026/12/01/el-enfen-mantiene-alerta-por-el-nino-costero-extraordinario-hasta-febrero-de-2027-y-preve-mas-lluvias/">alerta ENFEN</a> · <a href="https://www.infobae.com/peru/2026/12/02/rio-rimac-aumenta-su-caudal-y-el-agua-queda-cerca-de-las-viviendas-en-barrios-altos-senamhi-reporta-mas-de-40ms/">Rímac en Barrios Altos</a> · <a href="https://www.infobae.com/peru/2026/12/19/fenomeno-el-nino-golpearia-con-fuerza-a-lima-mml-prepara-19-parques-zonales-como-albergues/">19 parques zonales</a> · <a href="https://www.infobae.com/peru/2026/12/07/lima-podria-enfrentar-lluvias-mas-intensas-que-las-de-1970-senamhi-advierte-precipitaciones-de-hasta-20-milimetros-por-el-nino/">lluvias como en 1970</a> · <a href="https://www.infobae.com/peru/2026/12/08/asi-fue-el-historico-diluvio-que-azoto-lima-en-1970-y-que-el-senamhi-advierte-podria-repetirse-este-verano-2027/">el diluvio de 1970</a> · <a href="https://www.infobae.com/peru/2026/12/21/peru-inicia-hoy-lunes-21-de-diciembre-el-que-seria-el-verano-mas-extremo-en-decadas-por-el-fenomeno-el-nino/">inicio del verano</a></li>
+    <li>El Comercio: <a href="https://elcomercio.pe/lima/lima-enfrenta-el-nino-con-119-puntos-criticos-ante-multiples-peligros-17-estan-en-el-rio-rimac-apuesplan-noticia/">119 puntos críticos</a> · <a href="https://elcomercio.pe/lima/sucesos/lima-rompe-record-de-calor-nocturno-senamhi-advierte-que-las-temperaturas-podrian-seguir-aumentando-fenomeno-el-nino-fen-ultimas-noticia/">récord de calor nocturno</a> · <a href="https://elcomercio.pe/lima/fenomeno-el-nino-casonas-antiguas-de-barrios-altos-y-el-rimac-podrian-sufrir-danos-por-las-lluvias-ultimas-noticia/">casonas de Barrios Altos</a> · <a href="https://elcomercio.pe/lima/sucesos/estos-son-los-116-distritos-de-lima-y-callao-expuestos-a-inundaciones-y-huaicos-por-el-nino-costero-que-deben-hacer-las-municipalidades-apuesplan-noticia/">116 distritos expuestos</a></li>
+    <li>La República: <a href="https://larepublica.pe/sociedad/2026/12/21/chosica-alerta-por-riesgo-en-10-quebradas-y-mas-de-30-puntos-criticos-del-rio-rimac-972027">Chosica y el Rímac</a> · <a href="https://larepublica.pe/sociedad/2026/12/21/comienza-el-verano-2027-lima-superaria-los-36-c-y-advierten-por-calor-extremo-y-lluvias-inusuales-658644">verano 2027</a> · Ahora: <a href="https://ahora.com.pe/policiales/116-distritos-lima-callao-riesgo-inundaciones-huaicos">distritos en riesgo (RIMAC)</a> · <a href="https://ahora.com.pe/cultura/senamhi-silvia-alerta-quebradas-24-horas">sistema SILVIA</a></li>
+    <li>ATV: <a href="https://www.atv.pe/noticia/zonas-vulnerables-nino-lima/">zonas vulnerables de Lima</a> · AP Noticias: <a href="https://www.apnoticias.pe/vinelli-estima-que-dos-millones-de-personas-en-lima-estan-expuestas-a-inundaciones-y-huaicos-video-1528007">dos millones de expuestos</a> · Canal N: <a href="https://canaln.pe/actualidad/minsa-preve-pico-contagios-dengue-lima-entre-enero-y-febrero-n496867">pico de dengue</a> · Wapa: <a href="https://wapa.pe/ocio/2026/12/15/lima-callao-alcanzan-261-c-noche-senamhi-advierte-temperaturas-aun-elevadas-698940">26,1 °C nocturnos</a></li>
+  </ul>
+  <p>Preparado por la Estación de Clima de la Oficina de Izumi Cárdenas. Versión 1 · 23/12/2026.</p>
+</div></footer>
+
+<script src="plotly.min.js"></script>
+<script>
+{
+const $ = (i) => document.getElementById(i);
+const oscuro = () => document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+const tinta = () => getComputedStyle(document.body).color;
+const base = () => ({ paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: { family: 'Overpass, system-ui, sans-serif', color: tinta(), size: 13 }, margin: { l: 0, r: 0, t: 30, b: 0 } });
+const cfg = { responsive: true, displaylogo: false, locale: 'es' };
+const fmtFecha = (d) => `${d.slice(6, 8)}/${d.slice(4, 6)}/${d.slice(0, 4)}`;
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const fmtMes = (m) => `${MESES[+m.slice(4, 6) - 1]} ${m.slice(0, 4)}`;
+const ESC_ANOM = [[0, '#2b6cb0'], [0.3, '#bfe3ee'], [0.42, '#fbfbf2'], [0.55, '#f6c48a'], [0.75, '#d9623b'], [1, '#8e0f4f']];
+const num = (x, d = 1) => x.toLocaleString('es-PE', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+/* Barras HTML: picos históricos y umbrales de lluvia (texto fijo, sin datos externos) */
+function barras(id, filas, max, unidad) {
+  $(id).innerHTML = filas.map(([t, v, color]) =>
+    `<div class="ll"><div>${t}</div><div style="width:${Math.max(8, v / max * 100)}%;${color ? 'background:' + color : ''}">${num(v, v % 1 ? 1 : 0)} ${unidad}</div></div>`).join('');
+}
+barras('barrasLluvia', [['Lluvia normal en todo un año', 7.5], ['Lluvia que ya es «muy alta» para Lima', 15], ['Récord del 15/01/1970 (en unas 4 horas)', 17], ['Lo que el SENAMHI no descarta este verano', 20, 'var(--acc)']], 20, 'mm');
+$('barrasLluvia').firstElementChild.lastElementChild.textContent = '5 a 10 mm';
+
+async function cargar() {
+  const r = await fetch('datos.json');
+  const total = 2.03e6; let rec = 0; const partes = []; const lector = r.body.getReader();
+  for (;;) { const { done, value } = await lector.read(); if (done) break; partes.push(value); rec += value.length; $('estado') && ($('estado').textContent = `Cargando datos satelitales… ${Math.min(99, Math.round(rec / total * 100))} %`); }
+  return JSON.parse(new TextDecoder().decode(await new Blob(partes).arrayBuffer()));
+}
+
+function dibujar(D) {
+  /* Gráfico 1: superficie 3D de anomalía */
+  const m = D.mapa, lima = { x: [-77.4], y: [-12.05] };
+  const sup = (z, nombre, vis) => ({ type: 'surface', x: m.lon, y: m.lat, z, name: nombre, visible: vis, colorscale: ESC_ANOM, cmin: -2, cmax: 7,
+    colorbar: { title: { text: '°C sobre<br>lo normal' }, len: 0.6, thickness: 14 },
+    hovertemplate: 'Lat %{y:.2f}°, Lon %{x:.2f}°<br>Anomalía %{z:.1f} °C<extra></extra>' });
+  $('g1').innerHTML = '';
+  Plotly.newPlot('g1', [
+    sup(m.an, '21/12/2026', true), sup(D.mapa98.an, '15/01/1998', false),
+    { type: 'scatter3d', mode: 'text+markers', x: [-77.15, -80.6, -79.0], y: [-12.05, -5.2, -8.1], z: [8, 8, 8], text: ['Lima', 'Piura', 'Trujillo'], textfont: { size: 14 }, marker: { size: 4, color: '#d6127e' }, hoverinfo: 'skip', showlegend: false },
+  ], { ...base(), title: { text: 'Anomalía de temperatura del mar · 21/12/2026', x: 0.02, font: { size: 15 } },
+    scene: { xaxis: { title: { text: 'Longitud' } }, yaxis: { title: { text: 'Latitud' } }, zaxis: { title: { text: '°C' }, range: [-3, 9] }, aspectratio: { x: 1.1, y: 1.1, z: 0.45 }, camera: { eye: { x: 1.05, y: -1.1, z: 0.7 } } },
+    updatemenus: [{ type: 'buttons', direction: 'right', x: 0.02, y: 1.0, xanchor: 'left', yanchor: 'top', bgcolor: oscuro() ? '#1c3a47' : '#ffffff', font: { color: tinta() },
+      buttons: [{ label: '21/12/2026', method: 'update', args: [{ visible: [true, false, true] }, { 'title.text': 'Anomalía de temperatura del mar · 21/12/2026' }] },
+                { label: '15/01/1998', method: 'update', args: [{ visible: [false, true, true] }, { 'title.text': 'Anomalía de temperatura del mar · 15/01/1998 (El Niño 1997-98)' }] }] }] }, cfg);
+
+  /* Gráfico 2: Hovmöller costero 3D */
+  const h = D.hov, fechas = h.fechas.map(fmtFecha);
+  Plotly.newPlot('g2', [{ type: 'surface', x: h.lat, y: fechas, z: h.z, colorscale: ESC_ANOM, cmin: -2, cmax: 8, showscale: false,
+    hovertemplate: '%{y} · lat %{x:.2f}°<br>Anomalía costera %{z:.1f} °C<extra></extra>' }],
+    { ...base(), scene: { xaxis: { title: { text: 'Latitud' }, autorange: 'reversed' }, yaxis: { title: { text: '' }, nticks: 6 }, zaxis: { title: { text: '°C' } }, aspectratio: { x: 1, y: 1.4, z: 0.55 }, camera: { eye: { x: -1.25, y: -1.0, z: 0.6 } } } }, cfg);
+
+  /* Gráfico 3: series 2026 */
+  const s = D.s26, f = s.map((r) => `${r[0].slice(0, 4)}-${r[0].slice(4, 6)}-${r[0].slice(6, 8)}`);
+  Plotly.newPlot('g5', [
+    { x: f, y: s.map((r) => r[1]), name: 'Niño 1+2 (anomalía)', line: { color: '#d6127e', width: 3 }, hovertemplate: '%{y:.2f} °C' },
+    { x: f, y: s.map((r) => r[4]), name: 'Mar frente a Lima (anomalía)', line: { color: '#a8551b', width: 3 }, hovertemplate: '%{y:.2f} °C' },
+    { x: f, y: s.map((r) => r[2]), name: 'Niño 3.4 (anomalía)', line: { color: '#2b6cb0', width: 2 }, hovertemplate: '%{y:.2f} °C' },
+    { x: f, y: s.map((r) => r[3]), name: 'Mar frente a Lima (°C reales)', yaxis: 'y2', line: { color: '#5a8f6a', width: 2, dash: 'dot' }, hovertemplate: '%{y:.1f} °C' },
+  ], { ...base(), margin: { l: 50, r: 50, t: 20, b: 40 }, hovermode: 'x unified', legend: { orientation: 'h', y: -0.15 },
+    xaxis: { gridcolor: 'rgba(127,127,127,.2)' }, yaxis: { title: { text: 'Anomalía (°C)' }, gridcolor: 'rgba(127,127,127,.2)', zeroline: true },
+    yaxis2: { title: { text: 'Temperatura (°C)' }, overlaying: 'y', side: 'right', showgrid: false } }, cfg);
+
+  /* Gráfico 4: cintas 3D por evento + barras de picos */
+  const ev = D.eventos, nombres = Object.keys(ev);
+  const colores = ['#7a8b94', '#a8551b', '#2b6cb0', '#5a8f6a', '#c9a227', '#d6127e'];
+  const picos = nombres.map((n, i) => { const p = ev[n].reduce((a, b) => (b.n12 > a.n12 ? b : a)); return [`${n} · ${fmtMes(p.mes)}`, p.n12, colores[i]]; });
+  barras('barrasPico', picos, 6.2, '°C');
+  const cintas = [];
+  nombres.forEach((n, i) => {
+    const xs = ev[n].map((_, k) => k + 1), zs = ev[n].map((r) => r.n12);
+    cintas.push({ type: 'surface', x: [xs, xs], y: [xs.map(() => i - 0.3), xs.map(() => i + 0.3)], z: [zs, zs], surfacecolor: [zs, zs], colorscale: [[0, colores[i]], [1, colores[i]]], showscale: false, opacity: 0.92, name: n,
+      hovertemplate: `${n}<br>mes %{x} · %{z:.2f} °C<extra></extra>` });
+    cintas.push({ type: 'scatter3d', mode: 'lines', x: xs, y: xs.map(() => i), z: zs, line: { color: colores[i], width: 6 }, hoverinfo: 'skip', showlegend: false });
+  });
+  Plotly.newPlot('g4', cintas, { ...base(), showlegend: false,
+    scene: { xaxis: { title: { text: 'Mes del evento' } }, yaxis: { title: { text: '' }, tickvals: nombres.map((_, i) => i), ticktext: nombres }, zaxis: { title: { text: 'Niño 1+2 (°C)' } }, aspectratio: { x: 1.4, y: 1.1, z: 0.6 }, camera: { eye: { x: 1.15, y: -1.25, z: 0.5 } } } }, cfg);
+
+  /* Gráfico 5: relieve 3D + drenaje */
+  const R = D.relieve, ESC_TIERRA = [[0, '#e9ecd9'], [0.12, '#d9d2a6'], [0.3, '#c9a26a'], [0.55, '#a8551b'], [1, '#5e2e12']];
+  const rio = R.rio, anchos = rio.map((p) => Math.min(9, 2 + Math.log10(p[3]) * 3));
+  const etiquetas = [
+    ['Plaza Mayor', -12.0453, -77.0311], ['Cerro San Cristóbal', -12.0343, -77.0180], ['Barrios Altos (aprox.)', -12.049, -77.022],
+    ['Valle de SJL (aprox.)', -11.965, -76.99], ];
+  const cerca = rio.filter((p) => p[3] > 100 && Math.abs(p[1] + 76.98) < 0.004).sort((a, b) => b[3] - a[3])[0];
+  if (cerca) etiquetas.push(['Río Rímac', cerca[0], cerca[1]]);
+  const elev = (la, lo) => { const i = R.lat.reduce((b, v, k) => (Math.abs(v - la) < Math.abs(R.lat[b] - la) ? k : b), 0), j = R.lon.reduce((b, v, k) => (Math.abs(v - lo) < Math.abs(R.lon[b] - lo) ? k : b), 0); return R.z[i][j]; };
+  Plotly.newPlot('g6', [
+    { type: 'surface', x: R.lon, y: R.lat, z: R.z, colorscale: ESC_TIERRA, cmin: 80, cmax: 1400, colorbar: { title: { text: 'm s. n. m.' }, len: 0.55, thickness: 14 },
+      lighting: { ambient: 0.65, diffuse: 0.8, roughness: 0.9, specular: 0.05 }, hovertemplate: 'Lat %{y:.3f}°, Lon %{x:.3f}°<br>%{z:.0f} m<extra></extra>' },
+    { type: 'scatter3d', mode: 'markers', x: rio.map((p) => p[1]), y: rio.map((p) => p[0]), z: rio.map((p) => p[2]), marker: { size: anchos, color: '#1f6fd1', opacity: 0.85 },
+      hovertemplate: 'Cauce natural<br>Cuenca aportante %{customdata:.1f} km²<extra></extra>', customdata: rio.map((p) => p[3]), name: 'Cauces' },
+    { type: 'scatter3d', mode: 'text+markers', x: etiquetas.map((e) => e[2]), y: etiquetas.map((e) => e[1]), z: etiquetas.map((e) => elev(e[1], e[2]) + 90),
+      text: etiquetas.map((e) => e[0]), textfont: { size: 13, color: tinta() }, marker: { size: 4, color: '#d6127e' }, hoverinfo: 'text', showlegend: false },
+  ], { ...base(), showlegend: false,
+    scene: { xaxis: { title: { text: 'Longitud' } }, yaxis: { title: { text: 'Latitud' } }, zaxis: { title: { text: 'm' }, range: [0, 2300] }, aspectratio: { x: 1, y: 1.1, z: 0.35 }, camera: { eye: { x: 0.65, y: -1.15, z: 0.75 } } } }, cfg);
+
+  /* Tabla del relieve */
+  const [sj, ce] = R.stats;
+  const filas = [['Altura mínima–máxima', `${ce.min}–${ce.max} m`, `${sj.min}–${sj.max} m`], ['Altura media', `${ce.media} m`, `${sj.media} m`],
+    ['Pendiente media', `${num(ce.pend_media)}°`, `${num(sj.pend_media)}°`], ['Terreno con más de 15°', `${num(ce.pct_pend_15)} %`, `${num(sj.pct_pend_15)} %`], ['Terreno con más de 25°', `${num(ce.pct_pend_25)} %`, `${num(sj.pct_pend_25)} %`]];
+  $('tablaRelieve').innerHTML = filas.map((f) => `<tr>${f.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('');
+
+  /* Gráfico 6: matriz de peligros en barras 3D */
+  const PEL = [['Lluvia sobre techos y casonas', 5, 4], ['Huaicos por quebradas', 1, 5], ['Crecida o erosión del Rímac', 4, 3], ['Deslizamientos en laderas', 1, 4], ['Calor extremo nocturno', 4, 4], ['Aniegos por falta de drenaje', 4, 3], ['Dengue', 3, 3]];
+  const DIS = ['Cercado de Lima', 'San Juan de Lurigancho'], barras3d = [];
+  const COLN = ['#bfe3ee', '#f6c48a', '#e59a5c', '#d9623b', '#8e0f4f'];
+  PEL.forEach(([p, ...v], i) => v.forEach((n, j) => {
+    const x0 = i - 0.32, x1 = i + 0.32, y0 = j - 0.3, y1 = j + 0.3;
+    barras3d.push({ type: 'mesh3d', x: [x0, x1, x1, x0, x0, x1, x1, x0], y: [y0, y0, y1, y1, y0, y0, y1, y1], z: [0, 0, 0, 0, n, n, n, n],
+      i: [7, 0, 0, 0, 4, 4, 6, 6, 4, 0, 3, 2], j: [3, 4, 1, 2, 5, 6, 5, 2, 0, 1, 6, 3], k: [0, 7, 2, 3, 6, 7, 1, 1, 5, 5, 7, 6],
+      color: COLN[n - 1], flatshading: true, name: `${DIS[j]} · ${p}`, hovertemplate: `${DIS[j]}<br>${p}: ${n} de 5<extra></extra>` });
+  }));
+  Plotly.newPlot('g7', barras3d, { ...base(), showlegend: false,
+    scene: { xaxis: { title: { text: '' }, tickvals: PEL.map((_, i) => i), ticktext: PEL.map((p) => p[0].replace(/ (?=\S+ \S+$)/, '<br>')) }, yaxis: { title: { text: '' }, tickvals: [0, 1], ticktext: DIS }, zaxis: { title: { text: 'Nivel (1–5)' }, range: [0, 5], dtick: 1 },
+      aspectratio: { x: 2, y: 0.8, z: 0.6 }, camera: { eye: { x: 0.15, y: -1.75, z: 0.75 } } } }, cfg);
+}
+
+/* Calendario (texto oficial citado) */
+const PASOS = [['Dic 2026', 'Extraordinario: noches récord, primeras lluvias y crecidas del Rímac', '#d9623b', 75], ['Ene–Feb 2027', 'Extraordinario: mayor probabilidad de lluvias intensas y pico de dengue', '#8e0f4f', 100], ['Mar 2027', 'Extraordinario: siguen las lluvias y la activación de quebradas', '#b0306a', 92],
+  ['Abr–May 2027', 'Fuerte: baja la intensidad, sigue el mar cálido', '#e59a5c', 60], ['Jun 2027', 'En declive', '#c9a26a', 40], ['Jul–Ago 2027', 'Fin probable del evento', '#7a8b94', 25]];
+$('pasos').innerHTML = PASOS.map(([m, t, c, w]) => `<div class="paso"><b>${m}</b><div class="barra" style="background:${c}">${t}</div></div>`).join('');
+
+cargar().then(dibujar).catch((e) => { $('estado').textContent = 'No se pudieron cargar los datos de los gráficos. Recarga la página.'; console.error(e); });
+}
+</script>
+</body>
+</html>
