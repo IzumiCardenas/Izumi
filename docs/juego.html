@@ -150,6 +150,19 @@
   .skin b{display:block;font-size:13px}.skin small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:4px}
   .skin button{font-size:12px;padding:4px 10px}.skin button:disabled{opacity:.5;cursor:not-allowed}
   .capa-box{max-width:min(720px,94vw)}
+  .coach{font-size:14px;line-height:1.5;padding:12px 14px;border-radius:12px;background:#3a2f1c;border:2px solid var(--accent);color:#fff2e0;box-shadow:0 0 0 4px rgba(242,184,128,.18)}
+  .guia button,.member.guia{outline:3px solid var(--accent);outline-offset:2px;animation:guia 1s infinite}
+  .member.guia{border-radius:11px}
+  @keyframes guia{50%{outline-color:rgba(242,184,128,.25)}}
+  .ciclo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0;text-align:center;font-size:22px}
+  .ciclo div{background:var(--bg2);border-radius:10px;padding:8px 6px}
+  .ciclo b{display:block;font-size:13px;margin-top:2px}.ciclo small{display:block;font-size:11.5px;color:var(--muted)}
+  table.quien{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
+  table.quien th{text-align:left;color:var(--muted);font-weight:600;padding:4px 6px;border-bottom:1px solid var(--line)}
+  table.quien td{padding:4px 6px;border-bottom:1px solid #2a2440}
+  .capa-box{max-height:92%;overflow:auto}
+  button.repetir{font-size:12.5px}
+  @media (prefers-reduced-motion:reduce){ .guia button,.member.guia{animation:none} }
   a.btnlink{font-size:13px;color:var(--text);text-decoration:none;background:var(--card2);border:1px solid #4a4166;padding:7px 12px;border-radius:999px}
 </style>
 </head>
@@ -189,7 +202,7 @@
 
   <aside class="panel">
     <section class="card">
-      <div class="card-h"><span class="big" id="dia">Día 1</span><span class="clock" id="reloj">90 s</span></div>
+      <div class="card-h"><span class="big" id="dia">Día 1</span><span class="clock" id="reloj">3:00</span></div>
       <div class="kicker">Reputación <span id="repTxt" style="float:right">50/100</span></div>
       <div class="repwrap"><div id="repBar"></div></div>
       <div class="marcador">
@@ -198,6 +211,7 @@
       </div>
       <div class="meta" style="margin-top:8px">Récord: <span id="record">—</span></div>
     </section>
+    <div id="coach" class="coach" hidden aria-live="polite"></div>
     <div id="mensaje" class="mensaje hint" aria-live="polite"></div>
     <section class="card">
       <div class="card-h"><h2>Bandeja de encargos</h2><span class="meta">1–6 para elegir</span></div>
@@ -1172,7 +1186,7 @@ const ENERGIA_MAX = 3;
 
 const G = {
   fase: "inicio",            // inicio | jugando | pausa | findia | fin
-  dia: 1, tiempoDia: 0, duracionDia: 90,
+  dia: 1, tiempoDia: 0, duracionDia: 180,
   reputacion: 50, monedas: 0, entregados: 0, vencidos: 0, errores: 0,
   diaEntregados: 0, diaVencidos: 0, diaMonedas: 0,
   cola: [], siguienteId: 1, proxEncargo: 1.5, sel: null,
@@ -1182,9 +1196,9 @@ const G = {
 for (const a of TRABAJADORES) G.gatos[a.id] = { estado: "libre", restante: 0, total: 0, encargo: null, energia: ENERGIA_MAX };
 
 const ritmo = () => ({
-  cada: Math.max(2.6, 7 - (G.dia - 1) * 0.8),        // segundos entre encargos
-  plazo: Math.max(15, 30 - (G.dia - 1) * 2.5),        // segundos para asignar
-  trabajo: 4 + Math.random() * 3,                     // segundos que tarda el gatito
+  cada: Math.max(4, 12 - (G.dia - 1) * 1.5),        // segundos entre encargos
+  plazo: Math.max(25, 60 - (G.dia - 1) * 6),        // segundos para asignar
+  trabajo: 5 + Math.random() * 3,                     // segundos que tarda el gatito
   pista: G.dia === 1,                                 // el día 1 se muestra el área
 });
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -1194,7 +1208,7 @@ function nuevoEncargo() {
   const r = ritmo();
   if (G.cola.length >= 6) { cambiarRep(-3); aviso("Un cliente se cansó de esperar: la bandeja está llena.", "mal"); return; }
   const posibles = JUNTAS.filter((j) => j.areas.every((id) => G.gatos[id].contratado));
-  const quiereJunta = posibles.length && (G.dia === 1 ? (!G.juntaDia1 && G.tiempoDia > 35) : Math.random() < 0.2);
+  const quiereJunta = posibles.length && (G.dia === 1 ? (!G.juntaDia1 && G.tiempoDia > 70) : Math.random() < 0.2);
   if (quiereJunta) {
     G.juntaDia1 = true;
     const j = pick(posibles), plazo = Math.round(r.plazo * 1.7);
@@ -1224,6 +1238,7 @@ function asignar(catId) {
   if (g.estado === "cafe") { aviso(`${ag.nombre} está en la cafetería recargando energía.`, ""); return; }
   if (g.estado !== "libre") { aviso(`${ag.nombre} ya está en una junta.`, ""); return; }
   if (enc.junta) { asignarJunta(enc, catId, ag, g); return; }
+  if (enc.area !== catId && G.tutorial) { sfx("miau"); efectoTexto(catId, "¿Yo?", "#ffd29a"); aviso(`${ag.nombre} no hace planillas. Busca a Kira: Sala Planillas y Nómina (arriba a la izquierda).`, ""); return; }
   if (enc.area !== catId) {
     G.errores++; cambiarRep(-4); sfx("error"); sfx("miau"); sacudir(); efectoTexto(catId, "¿?  −4", "#ff8a8a");
     const correcto = AGENTS.find((a) => a.id === enc.area);
@@ -1234,7 +1249,7 @@ function asignar(catId) {
   G.cola = G.cola.filter((e) => e !== enc); G.sel = null;
   const dur = r.trabajo * velocidad(catId);
   Object.assign(g, { estado: "trabajando", restante: dur, total: dur, encargo: enc, bonus: enc.restante / enc.plazo > 0.5 });
-  aviso(`${ag.nombre} empezó: ${enc.titulo}.`, "bien"); sfx("asigna"); efectoTexto(catId, "¡Voy!", "#bff5d3");
+  aviso(`${ag.nombre} empezó: ${enc.titulo}.`, "bien"); if (G.tutorial === 2) pasoTutorial(3); sfx("asigna"); efectoTexto(catId, "¡Voy!", "#bff5d3");
   seleccionarGato(catId); sincronizar();
 }
 
@@ -1284,6 +1299,7 @@ function entregar(catId) {
   else { g.estado = "libre"; aviso(`${ag.nombre} entregó «${enc.titulo}» a ${enc.cliente}: +${fmtSoles(pago)}${g.bonus ? " (¡rápido!)" : ""}.`, "bien"); }
   ganarXp(catId, 1); ganarMonedas(1);
   sincronizar();
+  if (G.tutorial === 3) setTimeout(() => finTutorial(pago), 900);
 }
 
 /* =========================================================
@@ -1475,7 +1491,7 @@ function aquilesBounds() { return { x: AQ.x - 9, y: AQ.y - 17, w: 18, h: 19 }; }
 const ALERTAS = ["Correo sospechoso pidiendo contraseñas", "USB desconocido conectado a una PC", "Alguien intenta llevarse un archivo de cliente", "La puerta de la oficina quedó abierta", "Llamada falsa pidiendo datos del personal"];
 function nuevaAlerta() {
   const lugares = cats.filter((c) => c.id !== "maki-directora").map((c) => SPOTS["trabajando:" + c.id]);
-  const l = pick(lugares), dur = Math.max(11, 16 - (G.dia - 1));
+  const l = pick(lugares), dur = Math.max(18, 28 - (G.dia - 1) * 2);
   G.alerta = { texto: pick(ALERTAS), x: l.x + 14, y: l.y + 18, restante: dur, total: dur };
   sfx("alerta"); aviso(`🚨 Alerta: ${G.alerta.texto}. ¡Envía a Aquiles! (clic en él o en el botón 🐕)`, "mal");
 }
@@ -1495,7 +1511,7 @@ function resolverAlerta() {
   ganarXp("aquiles", 1); ganarMonedas(2);
 }
 function tickAlerta(dt) {
-  if (G.fase !== "jugando") return;
+  if (G.fase !== "jugando" || G.tutorial) return;
   if (G.alerta) {
     G.alerta.restante -= dt;
     if (G.alerta.restante <= 0) {
@@ -1506,7 +1522,7 @@ function tickAlerta(dt) {
     return;
   }
   G.proxAlerta -= dt;
-  if (G.proxAlerta <= 0 && G.tiempoDia < G.duracionDia - 15) { nuevaAlerta(); G.proxAlerta = G.dia === 1 ? 999 : 22 + Math.random() * 20; }
+  if (G.proxAlerta <= 0 && G.tiempoDia < G.duracionDia - 15) { nuevaAlerta(); G.proxAlerta = G.dia === 1 ? 999 : 40 + Math.random() * 30; }
 }
 function drawAlerta(g, t) {
   const a = G.alerta; if (!a) return;
@@ -1715,6 +1731,68 @@ function drawTema(g, dt, t) {
   }
 }
 
+/* ---------- Interacción entre gatitos mientras trabajan ---------- */
+const P_ = "especialista-planillas", T_ = "especialista-talento", L_ = "especialista-legal-comercial", M_ = "especialista-marketing",
+      D_ = "especialista-diseno", K_ = "analista-datos", I_ = "coordinador-idiomas", A_ = "especialista-audio";
+const DIALOGOS = [
+  [P_, K_, "Kuro, ¿cuadró el tareo?", "¡Sí! Cero diferencias"],
+  [P_, L_, "Hisaki, ¿revisas la boleta?", "Va con la norma vigente"],
+  [P_, T_, "Teru, ¿hay nuevos ingresos?", "Dos, te paso sus datos"],
+  [T_, M_, "Neko, ¿salió el aviso?", "¡Publicado a las 9!"],
+  [T_, L_, "¿El contrato del nuevo?", "En revisión final"],
+  [M_, D_, "Shiro, ¿y el flyer?", "¡Listo en 9:16!"],
+  [M_, A_, "Oto, ¿música para el Reel?", "Te paso 3 opciones"],
+  [L_, I_, "Itachi, ¿traduces esto?", "好的! Glosario primero"],
+  [K_, D_, "¿Colores para el dashboard?", "Paleta con buen contraste"],
+  [I_, M_, "¿El copy va en chino?", "Sí, para proveedores"],
+  [A_, D_, "¿Subtítulos en el video?", "Sí, grandes y claros"],
+  [K_, M_, "Neko, ¿cuántas vistas?", "¡Subimos 20 %!"],
+];
+const GENERICOS = [["¿Me das una mano?", "¡Claro, voy!"], ["¿Café después?", "¡Con leche, porfa!"], ["¡Buen trabajo!", "¡Gracias, equipo!"], ["¿Tienes un clip?", "Toma, miau"]];
+const CHARLA = { activa: null, prox: 4, solo: 6, frases: [] };   // activa: {a, b, la, lb, t}
+function gatosTrabajando() { return cats.filter((c) => c.id !== "maki-directora" && c.state === "trabajando" && !c.walking); }
+function tickCharla(dt) {
+  if (G.fase !== "jugando") return;
+  const ch = CHARLA;
+  if (ch.activa) { ch.activa.t += dt; if (ch.activa.t > 6) ch.activa = null; return; }
+  ch.prox -= dt; ch.solo -= dt;
+  const w = gatosTrabajando();
+  if (ch.prox <= 0 && w.length >= 2) {
+    ch.prox = 7 + Math.random() * 6;
+    const ids = new Set(w.map((c) => c.id));
+    const ok = DIALOGOS.filter(([a, b]) => ids.has(a) && ids.has(b));
+    let a, b, la, lb;
+    if (ok.length) { const d = pick(ok); [a, b, la, lb] = d; }
+    else { const s = w.slice().sort(() => Math.random() - 0.5); a = s[0].id; b = s[1].id; [la, lb] = pick(GENERICOS); }
+    ch.activa = { a: cats.find((c) => c.id === a), b: cats.find((c) => c.id === b), la, lb, t: 0 };
+    tono(740, 0.05, { tipo: "triangle", vol: 0.03 });
+    return;
+  }
+  if (ch.solo <= 0 && w.length) {
+    ch.solo = 5 + Math.random() * 5;
+    const c = pick(w); ch.frases.push({ c, texto: pick(FRASES[c.id]), vida: 3 });
+  }
+}
+function drawCharla(g, dt, t) {
+  const ch = CHARLA;
+  for (let i = ch.frases.length - 1; i >= 0; i--) {
+    const f = ch.frases[i]; f.vida -= dt;
+    if (f.vida <= 0 || f.c.walking || f.c.state !== "trabajando") { ch.frases.splice(i, 1); continue; }
+    if (ch.activa && (f.c === ch.activa.a || f.c === ch.activa.b)) continue;
+    bubble(g, Math.round(f.c.x), Math.round(f.c.y) - 21, f.texto);
+  }
+  const a = ch.activa; if (!a) return;
+  if (a.a.walking || a.b.walking || a.a.state !== "trabajando" || a.b.state !== "trabajando") { ch.activa = null; return; }
+  const ax = Math.round(a.a.x), ay = Math.round(a.a.y), bx = Math.round(a.b.x), by = Math.round(a.b.y);
+  if (a.t < 2.4) bubble(g, ax, ay - 21, a.la);
+  if (a.t >= 1.6 && a.t < 3.2) {                       // un papelito viaja de un gatito al otro
+    const k = (a.t - 1.6) / 1.6, x = ax + (bx - ax) * k, y = ay - 14 + (by - ay) * k - Math.sin(k * Math.PI) * 26;
+    rect(g, x - 3, y - 2, 7, 5, OUT); rect(g, x - 2, y - 1, 5, 3, "#fff"); rect(g, x - 1, y, 3, 1, "#a79fbd");
+    g.globalAlpha = 0.35; rect(g, ax + (bx - ax) * Math.max(0, k - 0.08) - 1, ay - 14 + (by - ay) * Math.max(0, k - 0.08) - Math.sin(Math.max(0, k - 0.08) * Math.PI) * 26, 2, 2, "#fff"); g.globalAlpha = 1;
+  }
+  if (a.t >= 3.2 && a.t < 6) { bubble(g, bx, by - 21, a.lb); if (a.t < 3.4) EFECTOS.push({ x: bx, y: by - 30, texto: "♥", color: "#e8869a", vida: 1, total: 1 }); }
+}
+
 /* ---------- Sonido (sintetizado en el navegador, sin archivos) ---------- */
 const MUTE_KEY = "oficinaIzumi.juego.mute";
 let audioCtx = null, mute = localStorage.getItem(MUTE_KEY) === "1";
@@ -1757,7 +1835,7 @@ function efectoTexto(catId, texto, color) {
   EFECTOS.push({ x: c.x, y: c.y - 22, texto, color, vida: 1.6, total: 1.6 });
 }
 function drawEfectos(g, dt) {
-  const tt = performance.now() / 1000; drawTema(g, dt, tt); drawAlerta(g, tt); drawAquiles(g, tt);
+  const tt = performance.now() / 1000; drawTema(g, dt, tt); drawAlerta(g, tt); drawAquiles(g, tt); drawCharla(g, dt, tt);
   g.save(); g.font = "bold 8px ui-monospace,Menlo,Consolas,monospace"; g.textAlign = "center";
   for (let i = EFECTOS.length - 1; i >= 0; i--) {
     const e = EFECTOS[i]; e.vida -= dt; if (e.vida <= 0) { EFECTOS.splice(i, 1); continue; }
@@ -1774,7 +1852,7 @@ function sacudir() { if (reduceMotion) return; const st = document.querySelector
 let ultimo = performance.now(), acumPanel = 0;
 function tickJuego(now) {
   const dt = Math.min(0.25, (now - ultimo) / 1000); ultimo = now;
-  if (G.fase === "jugando") {
+  if (G.fase === "jugando" && !G.tutorial) {
     const antes = Math.ceil(G.duracionDia - G.tiempoDia);
     G.tiempoDia += dt;
     const ahora = Math.ceil(G.duracionDia - G.tiempoDia);
@@ -1802,7 +1880,8 @@ function tickJuego(now) {
     if (G.reputacion <= 0) finJuego();
     else if (G.tiempoDia >= G.duracionDia && !Object.values(G.gatos).some((g) => g.estado === "trabajando" || g.estado === "junta")) finDia();
   }
-  updateAquiles(G.fase === "pausa" ? 0 : dt); tickAlerta(dt);
+  updateAquiles(G.fase === "pausa" ? 0 : dt); tickAlerta(dt); tickCharla(dt);
+  if (G.fase === "jugando" && G.tutorial) for (const [id, g] of Object.entries(G.gatos)) if (g.estado === "trabajando") { g.restante -= dt; if (g.restante <= 0) entregar(id); }
   acumPanel += dt;
   if (acumPanel > 0.2) { acumPanel = 0; renderPanel(); }
   if (G.mensaje && now > G.mensajeHasta) { G.mensaje = ""; renderMensaje(); }
@@ -1825,13 +1904,14 @@ function seleccionarGato(id) { selected = id; selectedUntil = performance.now() 
 
 /* ---------- Fases ---------- */
 function empezarDia() {
-  G.fase = "jugando"; G.tiempoDia = 0; G.proxEncargo = 1.2; G.cola = []; G.sel = null;
+  G.fase = "jugando"; G.tutorial = 0; document.getElementById("coach").hidden = true; G.tiempoDia = 0; G.proxEncargo = 1.2; G.cola = []; G.sel = null;
   G.diaEntregados = 0; G.diaVencidos = 0; G.diaMonedas = 0;
   for (const [id, g] of Object.entries(G.gatos)) Object.assign(g, { estado: "libre", restante: 0, encargo: null, energia: energiaMax(id) });
-  G.alerta = null; G.proxAlerta = G.dia === 1 ? 50 : 15 + Math.random() * 15; AQ.mision = null; AQ.ladra = 0;
+  G.alerta = null; G.proxAlerta = G.dia === 1 ? 100 : 30 + Math.random() * 20; AQ.mision = null; AQ.ladra = 0;
   const nuevos = TRABAJADORES.filter((a) => CONTRATOS[a.id] && !G.gatos[a.id].contratado && CONTRATOS[a.id].dia === G.dia && (T.diaMax || 1) < G.dia);
   if (G.dia > (T.diaMax || 1)) { T.diaMax = G.dia; guardarTienda(); }
   ocultarCapa(); sincronizar(); renderPanel();
+  if (G.dia === 1 && !localStorage.getItem(TUTO_KEY)) { empezarTutorial(); return; }
   aviso(nuevos.length ? `Día ${G.dia}: desbloqueaste a ${nuevos.map((a) => a.nombre).join(" y ")}: ${nuevos.length > 1 ? "contrátalos" : "contrátalo"} con 🪙 monedas en «Contratar gatitos».` : ritmo().pista ? `Día ${G.dia}: cada encargo muestra su área. ¡Aprende quién hace qué!` : `Día ${G.dia}: desde hoy los encargos ya no dicen el área.`, "");
 }
 function finDia() {
@@ -1881,6 +1961,34 @@ function textoSel() {
   if (e && e.junta) { const f = e.areas.length - e.asignados.length; return `👥 Junta: elige ${f} gatito${f > 1 ? "s" : ""} más, uno por uno.`; }
   return "Ahora haz clic en el gatito que debe hacerlo.";
 }
+/* ---------- Tutorial guiado (día 1) ---------- */
+const TUTO_KEY = "oficinaIzumi.juego.tutorialVisto";
+const PASOS = {
+  1: "<b>Paso 1 de 3</b> · Llegó un encargo de un cliente a la <b>Bandeja</b>. Haz clic en la tarjeta que brilla 👇",
+  2: "<b>Paso 2 de 3</b> · Es un trabajo de <b>planillas</b>, así que le toca a <b>Kira</b> (la gatita Siamés). Haz clic en Kira: en la lista «Tu equipo» o en el plano, arriba a la izquierda.",
+  3: "<b>Paso 3 de 3</b> · ¡Bien! Kira camina a su sala y trabaja unos segundos. Espera a que entregue para cobrar…",
+};
+function empezarTutorial() {
+  G.tutorial = 1;
+  G.cola.push({ id: G.siguienteId++, area: "especialista-planillas", titulo: "Calcular horas extras del mes", cliente: "Panadería Sol", plazo: 60, restante: 60, pago: 60 });
+  pasoTutorial(1);
+}
+function pasoTutorial(n) {
+  G.tutorial = n; const c = document.getElementById("coach"); c.hidden = false; c.innerHTML = "🎓 " + PASOS[n];
+  if (n === 2) { selected = "especialista-planillas"; selectedUntil = performance.now() + 60000; }
+  renderPanel();
+}
+function finTutorial(pago) {
+  G.tutorial = 0; document.getElementById("coach").hidden = true; try { localStorage.setItem(TUTO_KEY, "1"); } catch {}
+  G.fase = "pausa";
+  mostrarCapa("🎉 ¡Así se juega!", `<p>Kira entregó y ganaste <b>${fmtSoles(pago)}</b> y reputación.</p>
+    <div class="ciclo"><div>📥<b>1. Llega un encargo</b><small>a la Bandeja</small></div><div>🐱<b>2. Elige al gatito</b><small>del área correcta</small></div><div>💰<b>3. Cobras</b><small>soles, reputación y 🪙</small></div></div>
+    <p>Eso es todo el juego, repetido durante un día de <b>3 minutos</b>. Solo cuida dos cosas:</p>
+    <ul class="reglas"><li>La <b>barra verde</b> de cada encargo es su tiempo: si se acaba, el cliente se va (−8 de reputación).</li>
+    <li>Si eliges al gatito equivocado pierdes 4 de reputación. Si la reputación llega a 0, pierdes.</li></ul>
+    <p class="nota">Hoy cada encargo te dice su área. Si dudas quién hace qué, pulsa «¿Cómo se juega?».</p>`,
+    "¡Empezar el día!", () => { G.fase = "jugando"; G.proxEncargo = 2; ocultarCapa(); aviso("¡A trabajar! Elige cada encargo y dáselo al gatito de su área.", ""); });
+}
 function renderMensaje() {
   const m = document.getElementById("mensaje");
   m.textContent = G.mensaje || (G.sel ? textoSel() : "Elige un encargo de la bandeja.");
@@ -1889,7 +1997,7 @@ function renderMensaje() {
 function renderPanel() {
   document.getElementById("dia").textContent = `Día ${G.dia}`;
   const resta = Math.max(0, Math.ceil(G.duracionDia - G.tiempoDia));
-  document.getElementById("reloj").textContent = resta > 0 ? `${resta} s` : "Cerrando…";
+  document.getElementById("reloj").textContent = resta > 0 ? `${Math.floor(resta / 60)}:${String(resta % 60).padStart(2, "0")}` : "Cerrando…";
   document.getElementById("repBar").style.width = G.reputacion + "%";
   document.getElementById("repBar").style.background = G.reputacion > 60 ? "var(--trabajando)" : G.reputacion > 30 ? "var(--cafeteria)" : "#e86a6a";
   document.getElementById("repTxt").textContent = `${G.reputacion}/100`;
@@ -1904,11 +2012,11 @@ function renderPanel() {
   for (const e of G.cola) {
     const pct = Math.max(0, e.restante / e.plazo * 100), area = e.junta ? null : AGENTS.find((a) => a.id === e.area);
     const li = document.createElement("li");
-    li.className = "encargo" + (e.junta ? " junta" : "") + (G.sel === e.id ? " sel" : "") + (pct < 30 ? " urge" : "");
+    li.className = "encargo" + (G.tutorial === 1 ? " guia" : "") + (e.junta ? " junta" : "") + (G.sel === e.id ? " sel" : "") + (pct < 30 ? " urge" : "");
     li.innerHTML = `<button type="button"><span class="titulo">${esc(e.titulo)}</span>
       <span class="det">${esc(e.cliente)} · ${fmtSoles(e.pago)}${e.junta ? ` · <i>👥 ${e.areas.length} gatitos${pista ? ": " + e.areas.map((id) => esc(AGENTS.find((a) => a.id === id).sala)).join(" + ") : ""}</i>` : pista ? ` · <i>${esc(area.sala)}</i>` : ""}</span>${e.junta && e.asignados.length ? `<span class="chips">En la sala: ${e.asignados.map((id) => esc(AGENTS.find((a) => a.id === id).nombre)).join(", ")} ✓</span>` : ""}
       <span class="plazo"><span style="width:${pct}%"></span></span></button>`;
-    li.querySelector("button").addEventListener("click", () => { sfx("clic"); G.sel = G.sel === e.id ? null : e.id; renderPanel(); renderMensaje(); });
+    li.querySelector("button").addEventListener("click", () => { sfx("clic"); G.sel = G.sel === e.id ? null : e.id; if (G.tutorial === 1 && G.sel) pasoTutorial(2); renderPanel(); renderMensaje(); });
     ul.appendChild(li);
   }
 
@@ -1935,6 +2043,7 @@ function renderPanel() {
     li.querySelector(".nivel").textContent = nv >= NIVEL_MAX ? `⭐ Nv. ${nv} (máx.)` : `⭐ Nv. ${nv} · ${xp}/${UMBRALES[nv]}`;
     li.classList.toggle("sel", selected === li.dataset.id);
     li.classList.toggle("asignable", !!G.sel && g.estado === "libre");
+    li.classList.toggle("guia", G.tutorial === 2 && li.dataset.id === "especialista-planillas");
   }
   renderCandidatos(); renderVigilancia();
   if (!G.mensaje) renderMensaje();
@@ -2010,21 +2119,31 @@ document.getElementById("btnSonido").setAttribute("aria-pressed", String(!mute))
 let ultimoEfecto = performance.now();
 document.getElementById("btnAyuda").addEventListener("click", () => {
   const prev = G.fase; if (prev === "jugando") G.fase = "pausa";
+  setTimeout(() => document.getElementById("btnRepetirTuto")?.addEventListener("click", () => { try { localStorage.removeItem(TUTO_KEY); } catch {} reiniciar(); }), 0);
   mostrarCapa("¿Cómo se juega?", AYUDA, prev === "inicio" ? "Empezar el día 1" : "Volver al juego", () => { if (prev === "inicio") empezarDia(); else { G.fase = prev === "pausa" ? "pausa" : "jugando"; if (G.fase === "jugando") ocultarCapa(); else pausar(); } });
 });
 
-const AYUDA = `<ol class="reglas">
-  <li>Llegan <b>encargos de clientes</b> a la bandeja. Cada uno tiene una barra de tiempo.</li>
-  <li>Haz clic en un encargo (o pulsa 1–6) y luego en el <b>gatito correcto</b>: en el plano o en la lista del equipo.</li>
-  <li>Acertar da <b>soles y reputación</b>; asignarlo rápido da un bono. Equivocarte de gatito o dejar vencer un encargo te quita reputación.</li>
-  <li>Las <b>juntas 👥</b> necesitan a varios gatitos: elige la junta y luego haz clic en cada gatito que haga falta. Empieza cuando están todos y paga más.</li>
-  <li><b>Contrata más gatitos con 🪙 monedas</b>: cada uno trae una función nueva y sus encargos, y se queda en tu equipo para siempre. Se desbloquean al llegar a ciertos días.</li>
-  <li>Cada entrega da experiencia: los gatitos <b>suben de nivel</b> (hasta el 5), trabajan más rápido, ganan energía y desbloquean <b>dudas reales</b> de su área (botón ❓).</li>
-  <li><b>Aquiles</b> 🐕, el Schnauzer vigilante, patrulla la oficina. Cuando salte una alerta de seguridad, haz clic en él para que corra a resolverla.</li>
-  <li>Con tus <b>🪙 monedas</b> compras <b>skins</b> en la Tienda 🛍️ (algunas son regalo). La oficina se <b>decora sola</b> en Navidad, Año Nuevo y Fiestas Patrias.</li>
-  <li>Cada gatito tiene <b>energía</b> (3 al inicio): después de 3 entregas se va a la cafetería a recargar.</li>
-  <li>El día 1 los encargos dicen su área. Desde el día 2 tendrás que saber quién hace qué.</li>
-  <li>Si la reputación llega a 0, pierdes. Pausa con P o Esc; silencia con M o el botón 🔊.</li></ol>`;
+const AYUDA = `
+  <p><b>Objetivo:</b> eres Maki, la directora. Reparte el trabajo de la oficina sin que ningún cliente se quede esperando.</p>
+  <div class="ciclo"><div>📥<b>1. Clic en un encargo</b><small>de la Bandeja (o teclas 1–6)</small></div><div>🐱<b>2. Clic en el gatito</b><small>del área correcta</small></div><div>💰<b>3. Cobras</b><small>cuando entrega</small></div></div>
+  <table class="quien"><tr><th>Si el encargo es de…</th><th>se lo das a</th></tr>
+    <tr><td>Horas extras, CTS, gratificación, PLAME</td><td>🐱 <b>Kira</b> · Planillas</td></tr>
+    <tr><td>CV, entrevistas, onboarding, legajos</td><td>🐱 <b>Teru</b> · Talento</td></tr>
+    <tr><td>Reels, avisos, copies, redes</td><td>🐱 <b>Neko</b> · Marketing</td></tr>
+    <tr><td>Flyers, logos, colores, presentaciones</td><td>🐱 <b>Shiro</b> · Diseño</td></tr>
+    <tr><td>Contratos, cotizaciones, reglamentos</td><td>🐱 <b>Hisaki</b> · Legal (se contrata)</td></tr>
+    <tr><td>Excel, Power BI, dashboards</td><td>🐱 <b>Kuro</b> · Analítica (se contrata)</td></tr>
+    <tr><td>Traducciones al chino o inglés</td><td>🐱 <b>Itachi</b> · Idiomas (se contrata)</td></tr>
+    <tr><td>Locución, música, sonido</td><td>🐱 <b>Oto</b> · Audio (se contrata)</td></tr></table>
+  <ul class="reglas">
+  <li>La <b>barra verde</b> de cada encargo es su tiempo. Si se acaba: −8 de reputación. Gatito equivocado: −4. Reputación en 0 = pierdes.</li>
+  <li><b>Juntas 👥</b> (fondo azul): necesitan a varios gatitos. Clic en la junta y luego en cada gatito necesario.</li>
+  <li><b>Energía:</b> tras 3 entregas el gatito va a la cafetería a recargar unos segundos.</li>
+  <li><b>Aquiles 🐕:</b> si salta una alerta 🚨, haz clic en él para que corra a resolverla.</li>
+  <li><b>🪙 Monedas:</b> contratan gatitos nuevos (para siempre) y compran skins en la Tienda 🛍️.</li>
+  <li><b>Niveles:</b> con cada entrega el gatito mejora y desbloquea dudas reales de su área (botón ❓).</li>
+  <li>Cada día dura 3 minutos. Pausa con P o Esc; silencio con M.</li></ul>
+  <p><button type="button" class="repetir" id="btnRepetirTuto">🎓 Repetir el tutorial (reinicia la partida)</button></p>`;
 
 /* ---------- Reloj de Lima ---------- */
 function tickClock() {
@@ -2040,7 +2159,9 @@ sincronizar(); renderPanel(); renderMensaje();
 requestAnimationFrame(frame);
 requestAnimationFrame(tickJuego);
 tickClock(); setInterval(tickClock, 20000);
-mostrarCapa("Oficina de Izumi: el juego de encargos", `${(() => { const r = Object.keys(SKINS).find((k) => SKINS[k].regalo === temaActual() && !T.compradas.includes(k)); return r ? `<p class="regalo">🎁 ${REGALO_TXT[SKINS[r].regalo]}: <b>${SKINS[r].nombre}</b> gratis en la Tienda.</p>` : ""; })()}<p>Eres <b>Maki</b>, la directora. Reparte cada encargo al gatito especialista correcto antes de que se acabe el tiempo.</p>${AYUDA}`, "Empezar el día 1", empezarDia);
+mostrarCapa("Oficina de Izumi: el juego de encargos", `${(() => { const r = Object.keys(SKINS).find((k) => SKINS[k].regalo === temaActual() && !T.compradas.includes(k)); return r ? `<p class="regalo">🎁 ${REGALO_TXT[SKINS[r].regalo]}: <b>${SKINS[r].nombre}</b> gratis en la Tienda.</p>` : ""; })()}<p>Eres <b>Maki</b>, la directora de la oficina. Llegan encargos de clientes y tú decides <b>qué gatito</b> hace cada uno.</p>
+  <div class="ciclo"><div>📥<b>1. Llega un encargo</b><small>a la Bandeja</small></div><div>🐱<b>2. Elige al gatito</b><small>del área correcta</small></div><div>💰<b>3. Cobras</b><small>cuando entrega</small></div></div>
+  <p class="nota">${localStorage.getItem(TUTO_KEY) ? "Cada día dura 3 minutos. Si tienes dudas, pulsa «¿Cómo se juega?»." : "Te guiaré paso a paso con el primer encargo. El reloj no corre hasta que termines la guía."}</p>`, localStorage.getItem(TUTO_KEY) ? "Empezar el día 1" : "Empezar con la guía", empezarDia);
 </script>
 </body>
 </html>
