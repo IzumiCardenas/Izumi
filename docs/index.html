@@ -88,7 +88,7 @@
     <div class="logo"><canvas id="logoCat" width="19" height="17"></canvas></div>
     <div>
       <h1>Oficina de Izumi Cárdenas</h1>
-      <div class="sub">Consultoría y gestión · RR. HH. · Marketing · Diseño · Analítica de Datos · Legal/Comercial · Idiomas · Audio</div>
+      <div class="sub">Consultoría y gestión · RR. HH. · Marketing · Diseño · Analítica de Datos · Legal/Comercial · Idiomas · Audio · Clima</div>
     </div>
   </div>
   <div class="controls">
@@ -153,6 +153,7 @@ const AGENTS = [
   { id: "analista-datos", nombre: "Kuro", raza: "Azul Ruso", breed: "azul", room: "analitica", sala: "Analítica y BI" },
   { id: "coordinador-idiomas", nombre: "Itachi", raza: "Maine Coon", breed: "mainecoon", room: "idiomas", sala: "Idiomas y Coordinación" },
   { id: "especialista-audio", nombre: "Oto", raza: "Bengalí", breed: "bengali", room: "audio", sala: "Audio y Sonido" },
+  { id: "especialista-clima", nombre: "Sora", raza: "Scottish Fold", breed: "scottish", room: "analitica", sala: "Estación de Clima", desk: "clima" },
 ];
 
 const FRASES = {
@@ -165,6 +166,7 @@ const FRASES = {
   "analista-datos": ["Base limpia y cuadrada", "Dashboard actualizado", "Medida DAX lista"],
   "coordinador-idiomas": ["你好！Coordinemos primero", "Glosario ES⇄中文 listo", "¿Cada área sabe qué hacer?", "Traducción revisada"],
   "especialista-audio": ["¡Silencio, grabando!", "Voz limpia, sin ruido", "Mezcla a -14 LUFS", "Sube la música en el gancho", "El antipop salva vidas"],
+  "especialista-clima": ["¿Cómo está el clima hoy?", "eNPS calculado", "Encuesta anónima lista", "SENAMHI: revisemos el pronóstico", "Llevo paraguas por si acaso ☂"],
 };
 
 /* =========================================================
@@ -182,6 +184,7 @@ const BREEDS = {
   mainecoon: { fur: "#8a5a32", dark: "#4a2e18", cream: "#f1dfc0", nose: "#c9827a", eye: "#e0a02a", pupil: "#2b1a05", ear: "#e8b7a0" },
   bengali: { fur: "#e09a3c", rust: "#b8651e", spot: "#4a2a12", cream: "#f7dcab", nose: "#d27a64", eye: "#6cc04a", pupil: "#12300a", ear: "#f0b89a",
              phone: "#1d1d27", band: "#d9343a", shine: "#ff8a8a" },
+  scottish: { fur: "#e3c08e", stripe: "#b5844e", cream: "#f8ecd4", nose: "#e39a96", eye: "#e8a33a", pupil: "#3a2205", ear: "#b5844e" },
 };
 // Plantilla 15x16 (vista frontal sentada). O contorno, E oreja, e oreja interna, F pelaje cabeza,
 // Y ojo, K pupila, M hocico, N nariz, B cuerpo, C pecho, P patitas.
@@ -329,6 +332,19 @@ const FUR = {
     if (ch === "T") return (x + y) % 3 === 0 ? P.spot : P.fur;
     return P.fur;
   },
+  scottish(ch, x, y, P) { // crema atigrado, orejitas dobladas
+    if (ch === "M" || ch === "C" || ch === "P") return P.cream;
+    if (ch === "E") return P.stripe;
+    if (ch === "F") {
+      if (y === 3 && (x === 5 || x === 7 || x === 9)) return P.stripe;          // «M» atigrada de la frente
+      if (y === 4 && (x === 6 || x === 8)) return P.stripe;
+      if (y === 6 && (x === 1 || x === 13)) return P.stripe;
+      return P.fur;
+    }
+    if (ch === "B") return (y === 11 || y === 13) && x !== 7 && (x <= 4 || x >= 10) ? P.stripe : P.fur;
+    if (ch === "T") return (x + y) % 2 === 0 ? P.stripe : P.fur;
+    return P.fur;
+  },
   british(ch, x, y, P) { // gris afelpado, mejillas redondas
     if (ch === "E" || ch === "P") return P.shade;
     if (ch === "M" || ch === "C") return P.light;
@@ -369,6 +385,7 @@ function drawCatSprite(g, breed, ox, oy, o = {}) {
     for (let x = 0; x < 15; x++) {
       let ch = row[x];
       if (ch === ".") continue;
+      if (breed === "scottish" && y < 2) continue;   // Scottish Fold: sin puntas de oreja (van dobladas)
       let dy = 0;
       if (o.eyesClosed && (ch === "Y" || ch === "K")) ch = y === 6 ? "O" : "F";
       if (o.step && y === 14 && ch === "P") { const left = x < 7; if ((o.step === 1) === left) dy = -1; }
@@ -399,6 +416,11 @@ function drawCatSprite(g, breed, ox, oy, o = {}) {
       px(x - 1, 4, 5, 6, OUT); px(x, 5, 3, 4, P.phone); px(x + (x < 0 ? 2 : 0), 5, 1, 4, P.band);
     }
     px(1, 2, 1, 2, P.band); px(13, 2, 1, 2, P.band);                          // arco que baja hacia los auriculares
+  }
+  if (breed === "scottish") { // orejitas dobladas hacia adelante
+    const P = BREEDS.scottish, px = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(ox + x, oy + y, w, h); };
+    px(1, 1, 4, 1, OUT); px(10, 1, 4, 1, OUT);
+    px(2, 2, 2, 1, P.stripe); px(11, 2, 2, 1, P.stripe); px(4, 2, 1, 1, P.fur); px(10, 2, 1, 1, P.fur);
   }
   if (breed === "british") { // cara más redonda
     g.fillStyle = OUT;
@@ -513,16 +535,19 @@ const MEET = {
   "especialista-diseno": { x: 280, y: 180, via: [[280, 194]] },
   "coordinador-idiomas": { x: 308, y: 158, via: [[308, 194]] },
   "especialista-audio": { x: 318, y: 182, via: [[318, 194]] },
+  "especialista-clima": { x: 208, y: 182, via: [[208, 194]] },
 };
-const CAFE = [[272, 246], [298, 246], [324, 246], [284, 287], [324, 287], [270, 313], [312, 313], [268, 270], [330, 268]];
+const CAFE = [[272, 246], [298, 246], [324, 246], [284, 287], [324, 287], [270, 313], [312, 313], [268, 270], [330, 268], [298, 300]];
 const REST = [
   { x: 245, y: 228, tree: true }, { x: 194, y: 262 }, { x: 226, y: 264 }, { x: 192, y: 292 },
   { x: 222, y: 294 }, { x: 196, y: 314 }, { x: 232, y: 314 }, { x: 244, y: 280 }, { x: 208, y: 238 },
+  { x: 206, y: 276 },
 ];
 AGENTS.forEach((a, i) => {
   const r = ROOMS[a.room];
   if (a.room === "direccion") SPOTS["trabajando:" + a.id] = { x: 224, y: 50, room: "direccion", via: [[192, 60]] };
   else if (a.room === "idiomas") SPOTS["trabajando:" + a.id] = { x: 301, y: 50, room: "idiomas", via: [[332, 60]] };
+  else if (a.desk === "clima") SPOTS["trabajando:" + a.id] = { x: 455, y: 372, room: a.room, via: [[400, 372]] };
   else if (a.room === "audio") SPOTS["trabajando:" + a.id] = { x: 246, y: 364, room: "audio", via: [[288, 364]] };
   else {
     const sx = r.x + 75, sy = r.y + 50;
@@ -794,6 +819,13 @@ function buildProps() {
     rect(g, 291, 57, 20, 5, "#b5452f"); rect(g, 292, 58, 18, 3, "#f0b3a3");
     g.font = "bold 3px 'Trebuchet MS',sans-serif"; g.fillStyle = "#5b2418"; g.textBaseline = "middle"; g.fillText("ITACHI", 294, 59.8);
   });
+  // Estación de Clima de Sora (en la Sala Analítica y BI)
+  desk(455, 372, 22, (g, t) => {
+    rect(g, 445, 379, 20, 5, "#7fb6e0"); rect(g, 446, 380, 18, 3, "#cfe6f7");
+    g.font = "bold 3px 'Trebuchet MS',sans-serif"; g.fillStyle = "#1f3f66"; g.textBaseline = "middle"; g.fillText("CLIMA", 448.5, 381.8);
+    const sp = Math.floor(t * 3) % 2;                                                    // anemómetro girando
+    rect(g, 474, 352, 1, 10, OUT); rect(g, sp ? 471 : 473, sp ? 352 : 349, sp ? 7 : 3, sp ? 1 : 7, "#3f5f9a");
+  });
   // Consola de mezcla de Oto (Audio y Sonido)
   desk(246, 364, 28, (g, t) => {
     rect(g, 254, 356, 20, 11, OUT); rect(g, 255, 357, 18, 9, "#3a3a4c"); rect(g, 255, 357, 18, 1, "#5a5a70");
@@ -986,6 +1018,17 @@ function drawAnimatedDecor(g, t) {
   // LEDs del servidor
   const rx = an.x + an.w - 8 - 16;
   for (let i = 0; i < 5; i++) rect(g, rx + 11, an.y + 14 + i * 6, 2, 2, Math.sin(t * 5 + i * 1.3) > 0 ? "#5fff8a" : "#2c5a3a");
+  // pantalla del clima de Sora: sol, nube que pasa y lluvia
+  { const wx = an.x + 76, wy = an.y + 8;
+    rect(g, wx, wy, 34, 24, OUT); rect(g, wx + 1, wy + 1, 32, 22, "#2b4a78");
+    const sx2 = wx + 10, sy2 = wy + 9;
+    rect(g, sx2 - 3, sy2 - 3, 6, 6, "#ffd24a"); rect(g, sx2 - 2, sy2 - 4, 4, 8, "#ffd24a"); rect(g, sx2 - 4, sy2 - 2, 8, 4, "#ffd24a");
+    if (Math.sin(t * 2) > 0) { rect(g, sx2 - 6, sy2, 2, 1, "#ffe9a0"); rect(g, sx2 + 4, sy2, 2, 1, "#ffe9a0"); rect(g, sx2, sy2 - 6, 1, 2, "#ffe9a0"); }
+    const cx2 = wx + 12 + Math.round((Math.sin(t * 0.6) + 1) * 5);
+    rect(g, cx2, sy2 + 1, 11, 4, "#e9eef7"); rect(g, cx2 + 2, sy2 - 1, 6, 2, "#e9eef7");
+    for (let i = 0; i < 3; i++) { const dy = Math.floor((t * 8 + i * 3) % 7); rect(g, cx2 + 2 + i * 3, sy2 + 6 + dy, 1, 2, "#7fc8ff"); }
+    rect(g, wx + 28, wy + 4, 2, 15, "#f6f1e3"); rect(g, wx + 28, wy + 12 + Math.round(Math.sin(t * 0.8) * 2), 2, 7 - Math.round(Math.sin(t * 0.8) * 2), "#d9343a");
+  }
   // aro de luz de Marketing
   const mk = ROOMS.marketing, lx = mk.x + mk.w - 128 - 2;
   const glow = 0.55 + Math.sin(t * 2) * 0.15;
@@ -1175,6 +1218,7 @@ const DEMO_TAREAS = {
   "especialista-diseno": ["Flyer de convocatoria", "Paleta de color de campaña", "Prompts de generación visual", "Presentación ejecutiva", "Comunicado gráfico interno"],
   "coordinador-idiomas": ["Ronda de coordinación entre áreas", "Glosario bilingüe ES⇄中文", "Traducción de propuesta al chino", "Acta de coordinación: quién hace qué", "Revisión de traducción ES→EN"],
   "especialista-audio": ["Grabación de locución en off", "Limpieza de ruido y respiraciones", "Mezcla y masterización del video", "Selección de música libre de derechos", "Diseño sonoro del Reel 9:16"],
+  "especialista-clima": ["Encuesta de clima laboral anónima", "Cálculo de eNPS por área", "Plan de acción de clima con Talento", "Pronóstico SENAMHI para grabación en exteriores", "Pulso trimestral de clima"],
   "analista-datos": ["Limpieza de base de personal", "Dashboard de rotación y ausentismo", "Medidas DAX de costo de planilla", "Consulta Power Query de tareos", "Automatización Python de reportes"],
 };
 const DEMO_JUNTAS = ["Junta: campaña de reclutamiento", "Junta: cierre de planilla mensual", "Junta: propuesta para nuevo cliente", "Junta: tablero de indicadores"];

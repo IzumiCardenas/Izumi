@@ -1,7 +1,7 @@
 {
   "oficina": "Oficina de Izumi Cárdenas",
-  "actualizado": "2026-12-12T12:48:40-05:00",
-  "cliente_activo": "corporacion-aji",
+  "actualizado": "2026-12-23T12:48:27-05:00",
+  "cliente_activo": "oficina-interna",
   "agentes": [
     {
       "id": "maki-directora",
@@ -74,6 +74,14 @@
       "tarea": "Feriado: día libre",
       "cliente": "corporacion-aji",
       "desde": "2026-12-09T14:00:15-05:00"
+    },
+    {
+      "id": "especialista-clima",
+      "nombre": "Sora",
+      "estado": "trabajando",
+      "tarea": "Incorporación a la oficina: Estación de Clima",
+      "cliente": "oficina-interna",
+      "desde": "2026-12-23T12:48:27-05:00"
     }
   ],
   "historial": [
